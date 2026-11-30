@@ -670,7 +670,8 @@
   <span class="diete-sec">Les poses Classic (WNBF)</span>
   <div class="diete-intro">
     Quarts de tour, puis : <b>double biceps de face</b>, une jambe en avant · <b>pec de profil</b> · <b>triceps de profil</b> · <b>double biceps de dos</b> · <b>abdos et cuisses</b> · <b>une ou deux poses classiques</b> au choix. <b>Pas de most muscular</b> en Classic.<br>
-    Le posing se travaille comme un exercice : 3 fois par semaine dès le début de la sèche, tous les jours sur les 8 dernières semaines, 20 à 30 min, filmé. Le vacuum aussi. Envoie-moi les vidéos.
+    Le posing se travaille comme un exercice. <b>Dès maintenant</b> : 10 min, 2 fois par semaine après la séance, quarts de tour et vacuum, plus le vacuum 2 min par jour. Puis 3 fois par semaine dès le début de la sèche, tous les jours sur les 8 dernières semaines, 20 à 30 min, filmé. Envoie-moi les vidéos.<br>
+    <b>Le vacuum</b> : le matin à jeun de préférence. Allongé sur le dos, genoux pliés, tu souffles tout ton air, puis sans reprendre d'air tu aspires le nombril vers la colonne et sous les côtes. 10 à 15 s, 5 fois. Quand c'est facile, à quatre pattes, puis assis, puis debout. Si la tête tourne, tu arrêtes et tu respires.
   </div>
 
   <span class="diete-sec">La dernière semaine : ce qu'on sait</span>
@@ -722,6 +723,9 @@ const PR_DEPUIS = 5;
 const PROGRAMME = {
   'upperA': {
     nom:'UPPER A', couleur:'ua', tag:'Haut du corps · accent dos',
+    // 30/11 : l'incliné passe en premier (il stagne à 8-8-6, la charge monte plus vite sur l'exercice fait en premier).
+    // Seul l'affichage change : le stockage garde l'ordre d'origine des exos.
+    ordre:[2,0,1,3,4,5,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       // 19/10 : tractions prévues dès la S2. En S2, pas de ceinture de lest : il a fait le tirage vertical.
@@ -750,6 +754,8 @@ const PROGRAMME = {
   },
   'upperB': {
     nom:'UPPER B', couleur:'ub', tag:'Haut du corps · accent pecs',
+    // 30/11 : couché en premier, haussements après les tirages (S7)
+    ordre:[1,0,2,3,7,4,5,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Développé couché machine', series:3, target:"Pectoraux · RIR 1-2 · 4 à 5 min · Omoplates serrées contre le dossier, tu descends jusqu&rsquo;à l&rsquo;étirement", pres:'3 × 8-12', repos:'4,5 min'},
@@ -758,6 +764,9 @@ const PROGRAMME = {
       {nom:'Pec fly à la machine', series:2, target:"Pectoraux · RIR 0-1 · 2 min · Siège réglé pour que tes mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, grand étirement à l&rsquo;ouverture", pres:'2 × 10-15', repos:'2 min'},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Extension triceps au-dessus de la tête à la poulie', series:2, target:"Triceps · RIR 0-1 · 2 min · Coudes fixes, tu descends loin derrière la tête", pres:'2 × 10-15', repos:'2 min'},
+      // 30/11 : haussements ajoutés dès la S7 (trapèzes, point faible). Mis en fin de liste pour ne pas
+      // décaler les données déjà saisies (le stockage suit le numéro de l'exercice) ; l'ordre affiché est dans ordre.
+      {nom:'Haussements (Smith ou machine)', series:3, target:"Trapèzes · RIR 1-2 · 2 min 30 à 3 min · Lourd, avec des sangles pour que ta prise ne lâche pas avant. Tu descends bien bas pour étirer, tu montes les épaules vers les oreilles et tu tiens une seconde en haut. Pas de rotation des épaules. Toujours le même matériel", pres:'3 × 6-10', repos:'3 min', des:7},
     ]
   },
   'lowerB': {
@@ -774,6 +783,8 @@ const PROGRAMME = {
   },
   'posterieur': {
     nom:'POSTÉRIEUR', couleur:'post', tag:'Fessiers · Ischios · Arrière d&rsquo;épaule · Haut du dos',
+    // 30/11 : haussements après le rowing (S7)
+    ordre:[0,1,2,3,7,4,5,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Presse à cuisses, pieds hauts et écartés', series:3, target:"Fessiers et adducteurs · RIR 1-2 · 4 à 5 min · Pieds en haut de la plateforme, un peu plus larges que le bassin. Tu descends les genoux vers les épaules aussi bas que possible sans que le bassin décolle du dossier. La charge sera différente de la presse du Lower B, c&rsquo;est normal", pres:'3 × 8-12', repos:'4,5 min'},
@@ -782,6 +793,9 @@ const PROGRAMME = {
       {nom:'Hyperextension buste très penché', series:3, target:"Fessiers · RIR 0-1 · 2 à 3 min · Haut du dos arrondi, menton rentré, pieds tournés vers l&rsquo;extérieur : tu montes avec les fessiers, pas avec le bas du dos. Un disque contre la poitrine pour charger", pres:'3 × 10-15', repos:'2,5 min'},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Mollets debout à la machine', series:3, target:"Mollets · RIR 0-1 · 2 min · Une seconde de pause en bas, talons au plus bas", pres:'3 × 10-15', repos:'2 min'},
+      // 30/11 : haussements ajoutés dès la S7 (trapèzes, point faible). Mis en fin de liste pour ne pas
+      // décaler les données déjà saisies (le stockage suit le numéro de l'exercice) ; l'ordre affiché est dans ordre.
+      {nom:'Haussements (Smith ou machine)', series:3, target:"Trapèzes · RIR 1-2 · 2 min 30 à 3 min · Lourd, avec des sangles pour que ta prise ne lâche pas avant. Tu descends bien bas pour étirer, tu montes les épaules vers les oreilles et tu tiens une seconde en haut. Pas de rotation des épaules. Toujours le même matériel", pres:'3 × 6-10', repos:'3 min', des:7},
     ]
   },
 };
@@ -789,6 +803,9 @@ const PROGRAMME = {
 const MENSURATIONS = ['Poitrine','Taille','Hanches','Bras G','Bras D','Cuisse G','Cuisse D','Mollet G'];
 const BILAN_FIELDS = ['poids','calories','taille','pas','nutrition','sommeil','energie','fatigue','ecarts','ressenti','difficultes','modifs','question'];
 const SESSIONS = Object.keys(PROGRAMME);
+// Ordre d'affichage des exercices (indices du stockage), et ceux qui n'existent pas encore cette semaine
+const ordreExos = sid => PROGRAMME[sid].ordre || PROGRAMME[sid].exos.map((_,i)=>i);
+const exoActif = (sid,ei,w) => !(PROGRAMME[sid].exos[ei].des && w<PROGRAMME[sid].exos[ei].des);
 let currentWeek = 1;
 
 function getKey(s,exoIdx,serie,field,week){ return `${s}-e${exoIdx}-s${serie}-${field}-w${week}`; }
@@ -848,13 +865,14 @@ function buildSessions(){
       <div class="session-header">
         <div class="session-tag tag-${s.couleur}">${s.tag}</div>
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
-        <div class="session-sub">${s.exos.map(e=>e.nom.split(' ')[0]).join(' · ')}</div>
+        <div class="session-sub">${ordreExos(sid).map(i=>s.exos[i].nom.split(' ')[0]).join(' · ')}</div>
       </div>
       <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis RIR 1-2 sur les gros, RIR 0-1 sur l'isolation. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans l'onglet <b>Consignes</b>.</div>`;
-    s.exos.forEach((exo,ei)=>{
-      html+=`<div class="exo-card">
+    ordreExos(sid).forEach((ei,pos)=>{
+      const exo=s.exos[ei];
+      html+=`<div class="exo-card" id="card-${sid}-e${ei}">
         <div class="exo-top">
-          <div class="exo-num">${String(ei+1).padStart(2,'0')}</div>
+          <div class="exo-num" id="num-${sid}-e${ei}">${String(pos+1).padStart(2,'0')}</div>
           <div class="exo-info">
             <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
             <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
@@ -1055,6 +1073,15 @@ function exoVu(sid,ei,w){
   return (e.depuis && w<e.depuis) ? Object.assign({},e,e.avant) : e;
 }
 function majNomsSemaine(){
+  // un exercice ajouté en cours de cycle (des) est caché avant sa semaine, et la numérotation suit
+  SESSIONS.forEach(sid=>{
+    let n=0;
+    ordreExos(sid).forEach(ei=>{
+      const actif=exoActif(sid,ei,currentWeek);
+      const card=document.getElementById(`card-${sid}-e${ei}`); if(card) card.style.display=actif?'':'none';
+      const num=document.getElementById(`num-${sid}-e${ei}`); if(actif){ n++; if(num) num.textContent=String(n).padStart(2,'0'); }
+    });
+  });
   SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
     if(!exo.depuis) return;
     const v=exoVu(sid,ei,currentWeek);

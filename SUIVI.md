@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **16/11/2026**
+Dernière mise à jour : **30/11/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -675,6 +675,43 @@ sur eux, c'est la même raison, et la piste de la fatigue s'éloigne.
   moyenne S6 :** moins de +0,1 sur la S5 → palier +150 dès la S7 (3 440 ; l'appli seule attendrait la S8,
   elle compte la S5 dans la cible) · +0,1 à +0,3 → on garde · au-dessus → tour de taille d'abord
 - 🏁 PR de l'appli repartis de la S5 (`PR_DEPUIS`) : il ne cherche plus à battre ceux de l'ancienne technique
+
+### Franz · semaine 6 · bilan complété le 29/11
+
+5 séances sur 5. **Sommeil 8 · énergie 9 · fatigue 6 (3 en S5) · nutrition 8.** Tour de taille
+mesuré le 29/11 (chiffre dans la Sheet) : **le même qu'en S3**, alors que le poids monte au rythme
+visé depuis la S3. Poids et calories : dans la Sheet.
+→ **Calories : on garde 3 290.** La moyenne S6 tombe dans « au-dessus → tour de taille d'abord »,
+et il n'a pas bougé. Une seule semaine rapide, la règle −150 en demande deux avec le tour de taille.
+Ressenti : le Lower B, 4e jour d'affilée, est « nerveusement » la séance la plus dure. Ses perfs
+y tiennent quand même (hip thrust en hausse, presse et leg extension stables).
+Gros exercices **remontés** : couché 120 8-8-7 → 9-9-9, tractions, RDL, presse pieds hauts.
+Incliné 100 × 8-8-6 deux semaines de suite. → **Arbre : on garde le volume, pec fly reste à 2.**
+⚠️ Il voulait baisser le couché (« je n'arrive pas à rentrer dans la fourchette ») : 9 est dans 8-12,
+charge gardée, expliqué dans le message.
+À clarifier avec lui : rowing appui poitrine à 130 lundi, 110 samedi ; rowing prise serrée monté
+120 → 130 sans 12 partout (autre machine ?) ; leg curl du jeudi fait **allongé** (machine assise
+cassée) mais noté sous l'assis : séance hors comparaison. Relevé de jambes toujours sans haltère.
+Mollets debout du samedi 15-15-15 → un cran.
+Photos du 29/11 dans la page privée, comparées au 18/10 (même distance, en pied) : haut plus plein,
+taille stable, le haut reste en avance sur le bas. À suivre pour la Classic : haut des pecs, bras,
+largeur et épaisseur du dos, trapèzes.
+
+### Franz · changements de la S7 (30/11, validés par Alexandre)
+
+Idées reprises de la méthode Hersovyac, passées au filtre de `methode-alex` :
+- **Haussements 3 × 6-10** (Smith ou machine, sangles, 1 s en haut, 3 min de repos) en **Upper B,
+  après les tirages, et en Postérieur, après le rowing** : trapèzes, point faible. Pas au Lower B,
+  à cause de la fatigue du 4e jour. Range plus bas que 12 : choix d'Alexandre (charges lourdes,
+  amplitude courte). En Classic, on surveille le haut des trapèzes sur les photos de dos.
+- **Incliné en premier en Upper A, couché en premier en Upper B** : la charge monte plus vite sur
+  l'exercice fait en premier (pas d'effet prouvé sur l'hypertrophie).
+- **Posing dès maintenant** : 10 min 2 fois par semaine + vacuum 2 min par jour (il ne sait pas
+  le faire, mode d'emploi dans l'onglet Prépa).
+- Code : le stockage de l'appli suit le **numéro** de l'exercice, pas son nom. Donc rien n'est
+  déplacé dans `exos` : l'ordre affiché est dans `ordre`, et les haussements sont ajoutés en fin de
+  liste avec `des:7` (cachés avant la S7).
+- Bloc suivant (S11, 21/12) proposé : pecs à 12 séries, 2e créneau bras. À construire.
 
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
