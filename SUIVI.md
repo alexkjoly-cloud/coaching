@@ -642,7 +642,9 @@ A du 23/11 de 13 h 46 à 15 h 30, B du 25/11 de 14 h 07 à 16 h 04, sans compter
 - **Ses séries en plus** : on lui demande de s'en tenir au programme tant qu'il récupère mal
 - **Latérales** à 5 kg en S4 : rappel du geste du coach dans l'appli, sans imposer de charge
 - **Tirage vertical large** : 50 × 8 et 45 × 10 en S4 → l'appli propose 45
-- Séance C de la S4 pas faite : il passe directement à Haut 1
+- **C du 28/11 faite** (dernière séance A/B/C) : presse 90 × 15 ×3, tirage vertical serré 40 × 15 ×3,
+  tirage coudes écartés **à la poulie, 15 × 12** (il a compris que la LOW ROW n'était pas le même
+  exercice), mollets à la presse **60 × 12**. Sa prochaine séance : Haut 1. Mis en ligne le 30/11
 
 ### Philippe · semaine 3 · ses notes lues le 22/11, réponse écrite pour Alexandre
 
