@@ -815,13 +815,26 @@ const BLOCS = [
       {exo:"exo2", nom:"Leg curl assis", cible:"Ischio-jambiers · séance facultative, hors rotation, pour les jours où tu as du temps en plus : elle ne décale pas l'ordre Pull, Push, Legs, Upper. Pas la veille du Legs. Elle compte comme un jour d'entraînement pour la règle des 3 jours d'affilée. Tu la notes dans la semaine du tour en cours. Ischios d'abord, après le leg curl allongé : c'est ta priorité, ils passent de 9 à 14 séries les semaines où tu la fais", pres:"3 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:3, adapte:1, rp:1, special:"<b>Descente en 2-3 s, une pause en bas et en haut</b>, les mollets ne tirent pas."},
       {exo:"exo8", nom:"Leg extension", cible:"Quadriceps · au Membres B aussi depuis le 30/11 : tes cuisses font partie de l'écart avec ton modèle, quadris à 6 séries par semaine. 2 séries depuis le 26/10 : tes quadris sont un point fort, les séries vont aux ischios. avant la presse, comme le pec fly avant le développé : tu y arrives déjà fatigué, donc plus léger, et c'est voulu. Siège reculé, hanche moins fléchie : c'est ce qui va chercher le droit fémoral, que la presse touche peu. Unilatéral ou bilatéral, mais toujours le même. Si le genou tire en haut, tu t'arrêtes juste avant le verrouillage : les partielles côté genou plié font aussi bien que l'amplitude complète", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:2, adapte:1, rp:1},
       {exo:"exo3", nom:"Abducteurs machine, dos droit", cible:"Moyen fessier · dos droit depuis le 01/12 : penché en avant te gênait. Dos calé contre le dossier, bassin fixe, tu ouvres sans te soulever du siège. Une seconde de pause jambes ouvertes, retour contrôlé. Nom à part : tes charges penché en avant ne s'y mélangent pas. Première fois : RIR 1-2 pour trouver ta charge", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"90 s", series:2, adapte:1, special:"<b>Dos droit, calé au dossier</b>, toujours le même cran.", rp:1},
-      {exo:"exo4", nom:"Curl pupitre", cible:"Biceps · bras calés sur le pupitre, pas de triche", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:2, rp:1},
-      {exo:"exo5", nom:"Extension triceps unilatérale à la poulie", cible:"Triceps · coude fixe le long du corps, tu ne le laisses pas partir en avant", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:2, rp:1},
+      {exo:"exo4", nom:"Curl pupitre", cible:"Biceps · bras calés sur le pupitre, pas de triche · 3 séries depuis le 01/12 : en torse / membres, tes bras arrivent frais, sans pré-fatigue du dos ou des pecs, donc ces séries rapportent plus. Prise de masse : c'est le moment. Coude qui tire : retour à 2", pres:"3 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:3, rp:1},
+      {exo:"exo5", nom:"Extension triceps unilatérale à la poulie", cible:"Triceps · coude fixe le long du corps, tu ne le laisses pas partir en avant · 3 séries depuis le 01/12 : en torse / membres, tes bras arrivent frais, sans pré-fatigue du dos ou des pecs, donc ces séries rapportent plus. Prise de masse : c'est le moment. Coude qui tire : retour à 2", pres:"3 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"2 min", series:3, rp:1},
       {exo:"exo6", nom:"Mollets", cible:"Mollets · ici plutôt qu'au leg day, pour alléger la séance la plus lourde et garder 14 séries partout. En milieu de séance exprès : en fin de séance, les mollets sautaient. Plus de restriction tibia depuis le 25/10 : amplitude complète, une seconde de pause en bas, en étirement, puis tu montes le plus haut possible. Pas de rebond", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"90 s", series:2, adapte:1, rp:1, special:"<b>Pause en haut et en bas, jamais de rebond</b>."},
       {exo:"exo7", nom:"Crunch lesté", cible:"Grand droit · tu enroules le buste, tu ne plies pas à la hanche. Charge tenue pour rester dans la fourchette de reps", pres:"2 × 6–10", presclass:"pres-upper", rpe:"RIR 0–1", repos:"90 s", series:2}
     ]}
   }}
 ];
+
+/* Depuis S7 (01/12) : 3 séries aux bras du Membres A aussi. Le Membres A de S6,
+   déjà noté à 2 séries, n'est pas réécrit : bloc copié à partir de la semaine 17. */
+(()=>{
+  const b=JSON.parse(JSON.stringify(BLOCS[BLOCS.length-1]));
+  b.desDe=17;
+  b.note+=" Depuis S7 : 3 séries aux bras, dans les deux séances Membres.";
+  for(const nom of ["Extension triceps au-dessus de la tête à la poulie","Curl marteau"]){
+    const e=b.sessions.membresA.exos.find(x=>x.nom===nom);
+    e.series=3; e.pres="3 × 6–10"; e.cible+=" · 3 séries depuis le 01/12 : en torse / membres, tes bras arrivent frais, sans pré-fatigue du dos ou des pecs, donc ces séries rapportent plus. Prise de masse : c'est le moment. Coude qui tire : retour à 2";
+  }
+  BLOCS.push(b);
+})();
 
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
