@@ -63,10 +63,13 @@ tout seul à partir du bilan.
 
 À faire le **lundi**, pour chaque client actif.
 
-1. **Lire la Sheet.** `SUIVI FINAL !`, id `1KVVjEU4onfNoesgMpgqpj7ZghiggfGJ9j_MreO7CbDQ`.
-   ⚠️ `read_file_content` tronque vers 226 lignes par onglet : passer par
-   `download_file_content` en `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`,
-   décoder le base64, lire avec openpyxl.
+1. **Lire la Sheet avec l'outil de bilan (depuis le 02/12).** Export par
+   `download_file_content` en `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+   (id `1KVVjEU4onfNoesgMpgqpj7ZghiggfGJ9j_MreO7CbDQ` ; `read_file_content` tronque vers
+   226 lignes par onglet), puis `node outils/bilan.js <fichier.xlsx> <client>`. Le rapport
+   applique déjà la règle exo par exo, donne les repos réels, la récupération, le poids
+   face à la cible de l'appli, le volume par muscle, le point des 4-6 semaines et toutes
+   les notes en entier. La procédure complète est dans `CLAUDE.md`.
    Format des clés : `perf|WW|séance|exo|série` · `bilan|WW|OO-champ` · `note|séance|WW`
    · `corp|WW` · `poids|WW` · `mens|ZZ|col`.
    📌 **Le tour de taille de certains clients est une ligne `perf` sur la séance `corps`**,
@@ -817,6 +820,14 @@ les notes. Il lit la Sheet par l'Apps Script avec une clé qui ne vit que sur le
 appareils d'Alexandre. 🔴 **La clé ne s'écrit jamais ici ni ailleurs dans le dépôt.**
 Tant que la lecture n'est pas collée dans l'Apps Script (`outils/espace-coach.gs`,
 une fois, depuis Réglages), la page lit un export .xlsx de la Sheet.
+
+**`commun/analyse.js` et `outils/bilan.js`** (02/12, demandés pour que toute conversation
+fasse un bilan cohérent sans qu'Alexandre ait à tout réexpliquer) : un seul moteur pour
+l'espace coach et pour le rapport de bilan des conversations Claude. Il ajoute les repos
+réels (écart entre deux séries notées, à la minute près), la durée des séances, le volume
+par muscle, le poids face à la cible de l'appli, la tendance du bloc et la branche de
+l'arbre de décision, et relie une note (« machine cassée ») à l'exo dont elle parle.
+`CLAUDE.md`, à la racine, est lu par toute nouvelle conversation sur ce dépôt.
 
 **`commun/plus.js`**, une ligne en bas des applis de Franz, Julie, Jean et Alexia.
 Sous chaque exercice, « Aujourd'hui » applique la double progression stricte à la

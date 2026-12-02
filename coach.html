@@ -209,32 +209,18 @@
 <input type="file" id="fichier" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 
 <script src="commun/plus.js"></script>
+<script src="commun/analyse.js"></script>
 <script>
 'use strict';
 const R = window.SuiviPlus.Regle, esc = R.esc, fr = R.fr;
+// Le moteur d'analyse est commun avec l'outil de bilan des conversations Claude (outils/bilan.js) :
+// la page et Claude lisent exactement les mêmes chiffres.
+const A = window.SuiviAnalyse;
+const {CLIENTS, ACTIF_JOURS, J, JOURS, deux, jj, hm, jour, debutSemaine, txt, norm} = A;
 
 /* ============================== RÉGLAGES ============================== */
 // L'adresse des applis (le même Apps Script que celui qui reçoit les séances).
 const URL_DEFAUT = "https://script.google.com/macros/s/AKfycbwk80wp47P-Yz0EpFcBj7vsWHWjCWssV7zNV4Og4TrqQtcSTv5u7kHVVsnXe0Opluj_/exec";
-// Un onglet de la Sheet par appli. bilan:false = on ne réclame pas de bilan (pas de relance affichée).
-// Nouveau client : ajouter sa ligne ici (sinon il apparaît quand même, avec l'appli suivi_<id>.html).
-const CLIENTS = {
-  franz:          {nom:'Franz',    appli:'suivi_franz.html',  bilan:true},
-  philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false},
-  julie:          {nom:'Julie',    appli:'suivi_julie.html',  bilan:false},
-  jean:           {nom:'Jean',     appli:'suivi_jean.html',   bilan:true},
-  alexia:         {nom:'Alexia',   appli:'suivi_alexia.html', bilan:true},
-  leo:            {nom:'Léo',      appli:'suivi_leo.html'},
-  max:            {nom:'Max',      appli:'suivi_max_8semaines.html'},
-  theo:           {nom:'Théo',     appli:'suivi_theo.html'},
-  romain:         {nom:'Romain',   appli:'suivi_romain.html'},
-  'archive max':  {nom:'Max · cycle 1', appli:null},
-  alexandre_test: {nom:'Toi',      appli:'suivi_alexandre_fbeod.html', moi:true},
-};
-const IGNORES = new Set(['feuille 1','formules']);
-const ACTIF_JOURS = 21;
-const J = 864e5;
-
 /* ============================== STOCKAGE ============================== */
 // Préfixe « coach- » : toutes les applis partagent le même stockage (même adresse).
 const ST = {
@@ -244,12 +230,6 @@ const ST = {
 };
 
 /* ============================== OUTILS ============================== */
-const JOURS = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
-const deux = n => String(n).padStart(2,'0');
-const jj = d => `${deux(d.getDate())}/${deux(d.getMonth()+1)}`;
-const hm = d => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
-const jour = d => `${JOURS[d.getDay()]} ${jj(d)}`;
-function debutSemaine(d){ const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
 function ilya(d){
   if(!d) return '';
   const s=(Date.now()-d)/1000;
@@ -262,31 +242,18 @@ function ilya(d){
   return n<7 ? `${JOURS[d.getDay()]} ${hm(d)}` : `il y a ${n} j`;
 }
 function quand(d){ if(!d) return ''; const auj=new Date(); auj.setHours(0,0,0,0); return d>=auj ? hm(d) : (d>=auj-6*J ? `${JOURS[d.getDay()]} ${hm(d)}` : jj(d)); }
-function versDate(v){
-  if(v===null || v===undefined || v==='') return null;
-  if(typeof v==='number' || /^\d+(\.\d+)?$/.test(String(v).trim())){
-    const x=parseFloat(v); if(!(x>20000 && x<80000)) return null;
-    const j=Math.floor(x), s=Math.round((x-j)*86400);
-    return new Date(1899,11,30+j,0,0,s);
-  }
-  const d=new Date(v); return isNaN(d) ? null : d;
-}
-const txt = v => (v===null||v===undefined) ? '' : String(v).trim();
 const nb = v => R.nombre(v);
-function norm(s){
-  return String(s||'').replace(/&rsquo;|&#39;|&#8217;|’/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
-    .normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
-}
-function nomClient(id){ return (CLIENTS[id] && CLIENTS[id].nom) || (id.charAt(0).toUpperCase()+id.slice(1)); }
 function kgTxt(raw){ const n=nb(raw); return n===null ? esc(txt(raw)||'?') : fr(n); }
+// « 15.0 » (export .xlsx) s'affiche « 15 ».
+const repsTxt = v => { const n=nb(v); return esc(n===null ? (txt(v)||'?') : fr(n)); };
 function seriesTxt(series){
-  return series.map(s=>`${kgTxt(s.kg)} × ${esc(txt(s.reps)||'?')}`).join(' · ');
+  return series.map(s=>`${kgTxt(s.kg)} × ${repsTxt(s.reps)}`).join(' · ');
 }
 // « 120 kg · 8 · 8 · 7 » quand la charge est la même partout, sinon série par série.
 function seriesCourt(series){
   const ch=[...new Set(series.map(s=>R.charge(s.kg)).filter(Boolean))];
   if(ch.length===1 && series.every(s=>R.charge(s.kg)===ch[0] || !txt(s.kg)))
-    return `${kgTxt(ch[0])}${nb(ch[0])!==null?' kg':''} <span class="muted">·</span> ${series.map(s=>esc(txt(s.reps)||'?')).join(' · ')}`;
+    return `${kgTxt(ch[0])}${nb(ch[0])!==null?' kg':''} <span class="muted">·</span> ${series.map(s=>repsTxt(s.reps)).join(' · ')}`;
   return seriesTxt(series);
 }
 
@@ -362,217 +329,20 @@ async function lireXlsx(buf){
   return onglets;
 }
 
-/* ============================== LES PROGRAMMES (fourchettes) ============================== */
-// La Sheet ne contient pas les fourchettes de répétitions : on les relit dans le code de
-// chaque appli (même site), pour appliquer la règle. Si une appli change, ça suit tout seul.
+/* ============================== LES PROGRAMMES ==============================
+   Fourchettes, repos prescrits et muscles : relus dans le code de chaque appli (même site). */
 const PROGS = {};
-function unq(s){ return String(s).replace(/\\(['"\\])/g,'$1').replace(/\\n/g,' '); }
-function lireProgramme(html){
-  const res={seances:{}, verrou:/const\s+CLIENT_LOCKED\s*=\s*true/.test(html)};
-  const onglets={}; let m;
-  const reTab=/id="tab-([\w-]+)"[^>]*>\s*([^<]+?)\s*</g;
-  while((m=reTab.exec(html))) onglets[m[1]]=m[2];
-  const reSes=/(?:['"]([\w-]+)['"]|\b([A-Za-z][\w-]*))\s*:\s*\{/g, debuts=[];
-  while((m=reSes.exec(html))){
-    const a=m.index+m[0].length, iEx=html.indexOf('exos',a);
-    if(iEx<0) break;
-    const entre=html.slice(a,iEx);
-    if(entre.length>2500 || entre.includes('{') || !/^exos\s*:\s*\[/.test(html.slice(iEx,iEx+14))) continue;
-    debuts.push({sid:m[1]||m[2], pos:m.index, ex:iEx, tete:entre});
-  }
-  const reStr=k=>new RegExp('\\b'+k+'\\s*:\\s*([\'"])((?:\\\\.|(?!\\1)[^\\\\])*)\\1');
-  debuts.forEach((d,i)=>{
-    const corps=html.slice(d.ex, i+1<debuts.length ? debuts[i+1].pos : html.length);
-    const lab=reStr('titre').exec(d.tete)||reStr('onglet').exec(d.tete)||reStr('nom').exec(d.tete);
-    const s=res.seances[d.sid]||(res.seances[d.sid]={label:onglets[d.sid]||(lab?unq(lab[2]):d.sid), exos:new Map(), ordre:[]});
-    const reNom=/\bnom\s*:\s*(['"])((?:\\.|(?!\1)[^\\])*)\1/g, noms=[]; let n;
-    while((n=reNom.exec(corps))) noms.push({nom:unq(n[2]), pos:n.index, fin:n.index+n[0].length});
-    noms.forEach((x,j)=>{
-      const bloc=corps.slice(x.fin, j+1<noms.length ? noms[j+1].pos : corps.length);
-      const pres=reStr('pres').exec(bloc), reps=/\breps\s*:\s*\[\s*(\d+)\s*,\s*(\d+)\s*\]/.exec(bloc);
-      const series=/\bseries\s*:\s*(\d+)/.exec(bloc), min=/\bmin\s*:\s*(\d+)/.exec(bloc);
-      let f=pres ? R.fourchette(unq(pres[2])) : null;
-      if(!f && reps) f={series:series?+series[1]:0, bas:+reps[1], haut:+reps[2]};
-      if(!f && !series) return;
-      const requis=min ? +min[1] : (series ? +series[1] : (f?f.series:0));
-      const k=norm(x.nom);
-      if(!s.exos.has(k)) s.ordre.push(k);
-      s.exos.set(k,{nom:x.nom, f, requis});
-    });
-  });
-  return res;
-}
 async function chargerProgramme(id){
   if(id in PROGS) return PROGS[id];
-  const conf=CLIENTS[id], fichier=conf ? conf.appli : `suivi_${id}.html`;
+  const fichier=A.fichierAppli(id);
   PROGS[id]=null;
   if(!fichier) return null;
-  try{ const r=await fetch(fichier,{cache:'no-cache'}); if(r.ok) PROGS[id]=lireProgramme(await r.text()); }catch(e){}
+  try{ const r=await fetch(fichier,{cache:'no-cache'}); if(r.ok) PROGS[id]=A.lireProgramme(await r.text(), CLIENTS[id]); }catch(e){}
   return PROGS[id];
 }
-function defExo(id,sid,nom){
-  const p=PROGS[id]; if(!p) return null;
-  const k=norm(nom), s=p.seances[sid];
-  if(s && s.exos.has(k)) return s.exos.get(k);
-  const autres=Object.values(p.seances).map(x=>x.exos.get(k)).filter(x=>x && x.f);
-  if(autres.length && autres.every(a=>a.f.bas===autres[0].f.bas && a.f.haut===autres[0].f.haut)) return autres[0];
-  return null;
-}
-function labelSeance(id,sid,defaut){ const p=PROGS[id]; return (p && p.seances[sid] && p.seances[sid].label) || defaut || sid; }
-function rangExo(id,sid,nom){ const p=PROGS[id]; if(!p||!p.seances[sid]) return 999; const i=p.seances[sid].ordre.indexOf(norm(nom)); return i<0?999:i; }
-
-/* ============================== LE MODÈLE ============================== */
-function colonnes(h){
-  const def={sem:0,sea:1,exo:2,ser:3,kg:4,reps:5,rir:6,fait:7,note:8,maj:9,cle:10};
-  if(!h) return def;
-  const n=h.map(x=>norm(x));
-  const f=(re,d)=>{ const i=n.findIndex(x=>re.test(x)); return i>=0?i:d; };
-  return {sem:f(/^semaine/,0),sea:f(/^s[ée]ance/,1),exo:f(/^exercice/,2),ser:f(/^s[ée]rie/,3),kg:f(/^kg/,4),reps:f(/^reps?$/,5),
-          rir:f(/^(rir|rpe)/,6),fait:f(/^fait/,7),note:f(/remarque|^note/,8),maj:f(/^maj/,9),cle:f(/^cl[ée]/,10)};
-}
-function construire(onglets){
-  const clients={};
-  for(const [nomOnglet,lignes] of Object.entries(onglets||{})){
-    const id=nomOnglet.trim().toLowerCase();
-    if(IGNORES.has(id)) continue;
-    const c=clients[id]={id, nom:nomClient(id), conf:CLIENTS[id]||{}, perf:[], notes:[], bilans:{}, mens:[], corps:[], derniere:null, n:0};
-    const tete=lignes[0] && norm(lignes[0][0])==='semaine' ? lignes[0] : null;
-    const ix=colonnes(tete);
-    for(const r of (tete?lignes.slice(1):lignes)){
-      const cle=txt(r[ix.cle]); if(!cle) continue;
-      const t=versDate(r[ix.maj]); const p=cle.split('|'); const type=p[0];
-      if(t && (!c.derniere || t>c.derniere)) c.derniere=t;
-      c.n++;
-      if(type==='perf' && p.length>=5){
-        const kg=txt(r[ix.kg]), reps=txt(r[ix.reps]);
-        if(kg==='' && reps==='') continue;          // ligne fantôme : série effacée
-        c.perf.push({w:parseInt(p[1],10), sid:p[2], seance:txt(r[ix.sea]), exo:p.slice(3,-1).join('|'), serie:parseInt(p[p.length-1],10),
-                     kg, reps, rir:txt(r[ix.rir]), fait:txt(r[ix.fait]), t});
-      } else if(type==='note'){
-        const texte=txt(r[ix.note]); if(!texte) continue;
-        c.notes.push({w:parseInt(p[2],10), sid:p[1], seance:txt(r[ix.sea]), texte, t});
-      } else if(type==='bilan'){
-        const w=parseInt(p[1],10), champ=(p[2]||'').replace(/^\d+-/,''), val=txt(r[ix.kg]), texte=txt(r[ix.note]);
-        if(val==='' && texte==='') continue;
-        const b=c.bilans[w]||(c.bilans[w]={w, champs:{}, t0:null, t1:null});
-        b.champs[champ]={label:txt(r[ix.exo]), val:nb(val), brut:val, texte};
-        if(t){ if(!b.t0||t<b.t0) b.t0=t; if(!b.t1||t>b.t1) b.t1=t; }
-      } else if(type==='mens'){
-        const v=nb(r[ix.kg]); if(v===null) continue;
-        c.mens.push({zone:txt(r[ix.exo]), w:parseInt(String(p[2]||'').replace(/\D/g,''),10), v, t});
-      } else if(type==='corp' || type==='poids'){
-        const v=nb(r[ix.kg]); if(v===null) continue;
-        c.corps.push({w:parseInt(p[1],10), v, t});
-      }
-    }
-    analyser(c);
-  }
-  return clients;
-}
-function analyser(c){
-  // Les séances : un (semaine, séance) avec au moins une série notée.
-  const m=new Map();
-  for(const p of c.perf){
-    const k=p.w+'|'+p.sid;
-    let s=m.get(k); if(!s){ s={k, w:p.w, sid:p.sid, seance:p.seance, t0:null, t1:null, exos:new Map(), note:null}; m.set(k,s); }
-    if(p.t){ if(!s.t0||p.t<s.t0) s.t0=p.t; if(!s.t1||p.t>s.t1) s.t1=p.t; }
-    let e=s.exos.get(p.exo); if(!e){ e={nom:p.exo, series:[], t0:null}; s.exos.set(p.exo,e); }
-    if(p.t && (!e.t0||p.t<e.t0)) e.t0=p.t;
-    e.series.push(p);
-  }
-  c.notesSeules=[];
-  for(const n of c.notes){ const s=m.get(n.w+'|'+n.sid); if(s) s.note=n; else c.notesSeules.push(n); }
-  c.seances=[...m.values()];
-  c.seances.forEach(s=>s.exos.forEach(e=>e.series.sort((a,b)=>a.serie-b.serie)));
-  // Un seul exercice, le même jour qu'une séance complète : sans doute le mauvais onglet ou la mauvaise semaine.
-  c.seances.forEach(s=>{
-    s.doute = s.exos.size<=1 && !!s.t0 && c.seances.some(o=>o!==s && o.exos.size>=2 && o.t0 && o.t0.toDateString()===s.t0.toDateString());
-  });
-  c.seances.sort((a,b)=>a.w-b.w || (a.t0||0)-(b.t0||0));
-  c.semaines=[...new Set(c.seances.map(s=>s.w).concat(Object.keys(c.bilans).map(Number)))].filter(w=>!isNaN(w)).sort((a,b)=>a-b);
-  verdicts(c);
-}
-// Recalculé quand les fourchettes (le code des applis) arrivent.
-function verdicts(c){
-  const h=new Map();
-  for(const s of c.seances){
-    for(const e of s.exos.values()){
-      const k=s.sid+'|'+norm(e.nom);
-      let L=h.get(k); if(!L){ L={k, sid:s.sid, seance:s.seance, nom:e.nom, occ:[]}; h.set(k,L); }
-      const d=defExo(c.id,s.sid,e.nom);
-      e.def=d; e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis);
-      e.tr=null; e.prec=null;
-      L.occ.push({w:s.w, t:s.t0, e, s});
-    }
-  }
-  for(const L of h.values()){
-    L.occ.sort((a,b)=>a.w-b.w || (a.t||0)-(b.t||0));
-    for(let i=1;i<L.occ.length;i++){ L.occ[i].e.tr=R.transition(L.occ[i-1].e.v, L.occ[i].e.v); L.occ[i].e.prec=L.occ[i-1]; }
-  }
-  // Programme changé (nouvelle séance, nouveau bloc) : la première fois dans la nouvelle séance se
-  // compare à la dernière fois du même exercice ailleurs, sans compter dans sa série de stagnation.
-  const parNom=new Map();
-  for(const L of h.values()){ const k=norm(L.nom); (parNom.get(k)||parNom.set(k,[]).get(k)).push(L); }
-  for(const L of h.values()){
-    const o=L.occ[0]; if(!o || o.e.prec) continue;
-    // De préférence la même fourchette (un même nom peut être une version plus légère ailleurs).
-    const f=o.e.v.f, memeF=x=>f && x.e.v.f && x.e.v.f.bas===f.bas && x.e.v.f.haut===f.haut;
-    let best=null;
-    for(const A of parNom.get(norm(L.nom))) if(A!==L) for(const x of A.occ){
-      const avant = (x.t && o.t) ? x.t<o.t : x.w<o.w;
-      if(!avant) continue;
-      const mieux = !best || (memeF(x) && !memeF(best)) || (memeF(x)===memeF(best) && (x.t&&best.t ? x.t>best.t : x.w>best.w));
-      if(mieux) best=x;
-    }
-    if(best){
-      o.e.prec=best; o.e.tr=R.transition(best.e.v, o.e.v); o.e.precAilleurs=true;
-      if(o.e.tr && !memeF(best)) o.e.tr.regle=null;   // fourchettes différentes : la règle ne se juge pas
-    }
-  }
-  for(const L of h.values()){
-    let n=0; for(let i=L.occ.length-1;i>=1;i--){ const sens=L.occ[i].e.tr && L.occ[i].e.tr.sens; if(sens==='charge+'||sens==='reps+') break; n++; }
-    L.stagne=n; L.der=L.occ[L.occ.length-1];
-  }
-  c.histo=h;
-}
-
-/* ============================== CE QUI MÉRITE TON ŒIL ============================== */
-const DOULEUR=/douleur|douloureu|\bmal\b|bless|tendin|tendon|\bgêne\b|\bgene\b|pincement|claqu|déchir|dechir|entorse|lumbago|sciatique|engourdi|fourmill|\bkiné|\bkine\b|médecin|medecin|inflamm|craque/i;
-function extrait(texte){
-  // « pas mal », « du mal à », « un peu de mal à » : une difficulté, pas une douleur.
-  const t=texte.replace(/\b(pas|du|de)\s+mal\b/gi,m=>m.replace(/mal$/i,'m_l'));
-  const i=t.search(DOULEUR); if(i<0) return null;
-  const a=Math.max(0, texte.lastIndexOf('.', i-1)+1, i-90), b=texte.indexOf('.', i);
-  return (a>0?'…':'')+texte.slice(a, b<0?Math.min(texte.length,i+120):Math.min(b+1,i+140)).trim()+(b<0&&texte.length>i+120?'…':'');
-}
-function signaux(c){
-  const maint=Date.now(), recent=t=>t && maint-t<14*J;
-  const sig={douleurs:[], monter:[], tot:[], pasMonte:[], unifier:[], stagnent:[], baisses:[]};
-  for(const n of c.notes) if(recent(n.t)){ const x=extrait(n.texte); if(x) sig.douleurs.push({t:n.t, x, ou:`note ${labelSeance(c.id,n.sid,n.seance)} S${n.w}`}); }
-  for(const b of Object.values(c.bilans)) if(recent(b.t1)) for(const ch of Object.values(b.champs)) if(ch.texte){ const x=extrait(ch.texte); if(x) sig.douleurs.push({t:b.t1, x, ou:`bilan S${b.w}`}); }
-  for(const L of c.histo.values()){
-    const d=L.der; if(!d || !(maint-d.t<ACTIF_JOURS*J)) continue;
-    if(d.e.v.etat==='monter') sig.monter.push(L);
-    if(d.e.v.plusieursCharges && maint-d.t<10*J) sig.unifier.push(L);
-    if(d.e.tr && maint-d.t<10*J){
-      if(d.e.tr.regle==='tot') sig.tot.push(L);
-      if(d.e.tr.regle==='pasMonte') sig.pasMonte.push(L);
-      if(d.e.tr.sens==='charge-') sig.baisses.push(L);
-    }
-    if(L.stagne>=3) sig.stagnent.push(L);
-  }
-  sig.douleurs.sort((a,b)=>b.t-a.t);
-  return sig;
-}
-function semaineApp(c){
-  const rec=c.seances.filter(s=>s.t0 && Date.now()-s.t0<10*J);
-  const l=(rec.length?rec:c.seances).map(s=>s.w);
-  return l.length ? Math.max(...l) : (c.semaines.length ? c.semaines[c.semaines.length-1] : null);
-}
-// Un bilan « complet » a au moins une note sur 10 ou un ressenti : le poids seul se note en cours de semaine.
-const SCORES=['sommeil','energie','fatigue','nutrition'];
-function complet(b){ return !!b && (SCORES.some(k=>b.champs[k] && b.champs[k].val!==null) || !!(b.champs.ressenti && b.champs.ressenti.texte)); }
-function dernierBilan(c, seulementComplet){ const ws=Object.keys(c.bilans).map(Number).sort((a,b)=>b-a).filter(w=>!seulementComplet || complet(c.bilans[w])); return ws.length ? c.bilans[ws[0]] : null; }
+const labelSeance=(id,sid,d)=>A.labelSeance(PROGS[id],sid,d);
+const rangExo=(id,sid,nom)=>A.rangExo(PROGS[id],sid,nom);
+const signaux=c=>A.signaux(c), semaineApp=c=>A.semaineApp(c), dernierBilan=(c,x)=>A.dernierBilan(c,x);
 
 /* ============================== ÉTAT DE LA PAGE ============================== */
 let DATA=null, M={}, CHARGEMENT=false;
@@ -588,12 +358,12 @@ function majEtat(msg, cls){
 }
 function installer(donnees, garder=true){
   DATA=donnees; DATA.recu=DATA.recu||new Date();
-  M=construire(DATA.onglets);
+  M=A.construire(DATA.onglets, PROGS);
   if(garder){ try{ ST.set('cache', JSON.stringify({source:DATA.source, recu:DATA.recu.toISOString(), onglets:DATA.onglets})); }catch(e){} }
   majEtat();
   rendre();
   // Les fourchettes arrivent ensuite : on recalcule la règle et on réaffiche.
-  Promise.all(Object.keys(M).map(id=>chargerProgramme(id).catch(()=>null))).then(()=>{ Object.values(M).forEach(verdicts); rendre(); });
+  Promise.all(Object.keys(M).map(id=>chargerProgramme(id).catch(()=>null))).then(()=>{ Object.values(M).forEach(c=>A.evaluer(c, PROGS[c.id])); rendre(); });
 }
 async function actualiser(){
   if(CHARGEMENT) return;
@@ -698,6 +468,7 @@ function carteClient(c){
   if(sig.pasMonte.length) chips.push(`<span class="chip warn">${sig.pasMonte.length} pouvai${sig.pasMonte.length>1?'en':''}t monter</span>`);
   if(sig.unifier.length) chips.push(`<span class="chip warn">${sig.unifier.length} à plusieurs charges</span>`);
   if(sig.stagnent.length) chips.push(`<span class="chip">${sig.stagnent.length} stagne${sig.stagnent.length>1?'nt':''}</span>`);
+  if(sig.reposCourt.length) chips.push(`<span class="chip warn">${sig.reposCourt.length} repos écourté${sig.reposCourt.length>1?'s':''}</span>`);
   if(sig.baisses.length) chips.push(`<span class="chip bad">${sig.baisses.length} en baisse</span>`);
   const d0=sig.douleurs[0];
   const muet=c.derniere && Date.now()-c.derniere>6*J ? `<div class="c-ligne" style="color:var(--gold)">Rien de noté depuis ${Math.round((Date.now()-c.derniere)/J)} jours</div>` : '';
@@ -760,11 +531,14 @@ function puces(e){
   else if(v.sousBas && v.f) out.push(`<span class="chip warn">sous ${v.f.bas} reps</span>`);
   if(v.typo) out.push(`<span class="chip warn">faute de frappe sur une charge ?</span>`);
   if(tr){
-    if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout</span>`);
+    if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout${tr.incertain?' ?':''}</span>`);
     if(tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
     const s={'charge+':['up','charge ↑'],'reps+':['up','reps ↑'],'charge-':['bad','charge ↓'],'reps-':['bad','reps ↓']}[tr.sens];
     if(s && !(tr.regle==='tot' && tr.sens==='charge+')) out.push(`<span class="chip ${s[0]}">${s[1]}</span>`);
+    if(tr.bloc) out.push(`<span class="chip">nouveau bloc</span>`);
   }
+  if(e.noteChangement) out.push(`<span class="chip info">sa note parle d'un changement</span>`);
+  else if(e.noteParle) out.push(`<span class="chip info">sa note en parle</span>`);
   return out.length ? `<div class="chips">${out.join('')}</div>` : '';
 }
 function vueSeances(c, r){
@@ -779,15 +553,15 @@ function vueSeances(c, r){
   if(!ses.length) h+=`<div class="card vide">Pas de séance notée en semaine ${w}.</div>`;
   for(const s of ses){
     const exos=[...s.exos.values()].sort((a,b)=>rangExo(c.id,s.sid,a.nom)-rangExo(c.id,s.sid,b.nom) || (a.t0||0)-(b.t0||0));
-    const memeJour=s.t0 && s.t1 && s.t0.toDateString()===s.t1.toDateString();
-    const date=s.t0 ? `${jour(s.t0)} · ${hm(s.t0)}${memeJour&&s.t1-s.t0>60000?` → ${hm(s.t1)}`:''}` : '';
+    const d0=s.debut||s.t0, d1=s.fin||s.t1;
+    const date=d0 ? `${jour(d0)} · ${hm(d0)}${d1&&d1-d0>60000?` → ${hm(d1)}`:''}${s.duree>=600?` · ${dureeSeance(s.duree)}`:''}` : '';
     h+=`<div class="card"><div class="seance-t"><span class="seance-nom">${esc(labelSeance(c.id,s.sid,s.seance))}</span><span class="seance-date">${date}</span></div>`;
     if(s.doute) h+=`<div class="chips" style="margin-bottom:6px"><span class="chip warn">un seul exo, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ?</span></div>`;
     for(const e of exos){
-      const f=e.v.f, rir=e.series.map(x=>x.rir).filter(x=>x!=='');
+      const f=e.v.f, rir=e.series.map(x=>x.rir).filter(x=>x!=='').map(repsTxt);
       const av=e.prec ? `<div class="exo-av">S${e.prec.w}${e.precAilleurs?` · ${esc(labelSeance(c.id,e.prec.s.sid,e.prec.s.seance))}`:''} : ${seriesCourt(e.prec.e.series)}</div>` : '';
       h+=`<div class="exo"><div class="exo-l1"><span class="exo-nom">${esc(e.nom)}</span><span class="exo-f">${f?`${e.def&&e.def.requis?e.def.requis+' × ':''}${f.bas}-${f.haut}`:''}</span></div>
-        <div class="exo-s">${seriesCourt(e.series)}${rir.length?` <span class="rir">RIR ${esc(rir.join(' · '))}</span>`:''}</div>${av}${puces(e)}</div>`;
+        <div class="exo-s">${seriesCourt(e.series)}${rir.length?` <span class="rir">RIR ${rir.join(' · ')}</span>`:''}</div>${av}${ligneRepos(e)}${puces(e)}</div>`;
     }
     if(s.note) h+=`<div class="note"><span class="k">Sa note · ${s.note.t?jour(s.note.t):''}</span>${esc(s.note.texte)}</div>`;
     h+=`</div>`;
@@ -796,6 +570,17 @@ function vueSeances(c, r){
   for(const n of seules) h+=`<div class="card"><div class="note" style="margin-top:0"><span class="k">Note · ${esc(labelSeance(c.id,n.sid,n.seance))}${n.t?' · '+jour(n.t):''}</span>${esc(n.texte)}</div></div>`;
   if(b) h+=carteBilan(c,b);
   return h;
+}
+
+function dureeSeance(sec){ const m=Math.round(sec/60); return m>=60 ? `${Math.floor(m/60)} h ${deux(m%60)}` : `${m} min`; }
+// Repos réel : écart entre deux séries notées (à la minute près, série comprise), comparé au repos prescrit.
+function ligneRepos(e){
+  const r=e.repos; if(!r) return '';
+  if(r.classe==='groupe') return `<div class="exo-av">Repos : séries notées d'un coup, pas mesurable</div>`;
+  if(r.med===null) return '';
+  const cls={court:'color:var(--gold)',long:'color:var(--ink2)',ok:''}[r.classe||'ok']||'';
+  const mot={court:' · écourté',long:' · long'}[r.classe]||'';
+  return `<div class="exo-av" style="${cls}">Repos ≈ ${A.duree(r.med)}${r.prescrit?` (prévu ${A.duree(r.prescrit)})`:''}${mot}</div>`;
 }
 
 /* ---------- Progression ---------- */
@@ -816,9 +601,32 @@ function etatLigne(L){
   if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
   if(tr && tr.sens==='charge-') out.push(`<span class="chip bad">charge ↓</span>`);
   if(L.stagne>=3) out.push(`<span class="chip">stagne · ${L.stagne} séances</span>`);
+  if(L.yoyo) out.push(`<span class="chip">yo-yo</span>`);
   if(v.etat==='monter') out.push(`<span class="chip up">prêt à monter</span>`);
   if(!out.length && tr && (tr.sens==='charge+'||tr.sens==='reps+')) out.push(`<span class="chip up">${tr.sens==='charge+'?'charge ↑':'reps ↑'}</span>`);
   return out.slice(0,2).join(' ');
+}
+// L'arbre de décision de la méthode, sur les 4 dernières semaines, et le volume de la dernière semaine complète.
+function blocTendance(c){
+  const wApp=semaineApp(c); if(wApp===null) return '';
+  const lundi=A.debutSemaine(new Date());
+  const enCours=c.seances.some(s=>s.w===wApp && s.t0 && s.t0>=lundi);
+  const wFin=enCours ? wApp-1 : wApp;
+  const t=A.tendance(c,wFin,4), r=A.recup(c,wFin)||A.recup(c,wFin-1), br=A.branche(t,r);
+  let h='';
+  if(t.n){
+    const bloc = t.debutBloc>1 ? ` · bloc commencé en S${t.debutBloc}, ${t.semainesBloc} semaine${t.semainesBloc>1?'s':''}${t.semainesBloc<4?` : le point des 4-6 semaines tombe en S${t.debutBloc+3} à S${t.debutBloc+5}`:''}` : '';
+    h+=`<div class="card"><div class="champ" style="margin-top:0"><span class="k">S${t.fenetre[0]} → S${t.fenetre[1]}${bloc}</span>
+      <div class="v"><b style="color:var(--green)">${t.monte.length}</b> exos en hausse · <b>${t.stagne.length}</b> stables · <b style="color:var(--red)">${t.baisse.length}</b> en baisse${r&&r.lecture?` · récupération <b>${r.lecture}</b>`:''}</div>
+      ${br?`<div class="v" style="margin-top:6px">${esc(br)}</div>`:''}</div></div>`;
+  }
+  const vol=A.volume(c,wFin);
+  if(vol.length){
+    h+=`<details class="card"><summary class="ink2" style="cursor:pointer;font-size:13px">Séries faites par muscle · semaine ${wFin} <span class="muted">(repère : 10 à 20, plancher 12 pour un muscle prioritaire)</span></summary>
+      <table class="tab-scores" style="margin-top:8px"><tbody>${vol.map(([m,n])=>`<tr><td>${esc(m)}</td><td style="text-align:right">${fr(n)}</td></tr>`).join('')}</tbody></table>
+      <div class="vide" style="font-size:11px">Premier muscle de la cible = 1 série, second muscle cité = 0,5.</div></details>`;
+  }
+  return h;
 }
 function priorite(L){
   const d=L.der, v=d.e.v, tr=d.e.tr;
@@ -835,7 +643,8 @@ function vueProgression(c, r){
   const recents=L.filter(x=>x.der.t && Date.now()-x.der.t<35*J);
   const liste=recents.length ? recents : L;
   const tri=r.s==='tout' ? 'tout' : 'regarder';
-  let h=`<div class="filtre"><a class="chip${tri==='regarder'?' info':''}" href="${esc(lien({c:c.id,v:'progression'}))}">À regarder d'abord</a>
+  let h=blocTendance(c);
+  h+=`<div class="filtre"><a class="chip${tri==='regarder'?' info':''}" href="${esc(lien({c:c.id,v:'progression'}))}">À regarder d'abord</a>
     <a class="chip${tri==='tout'?' info':''}" href="${esc(lien({c:c.id,v:'progression',s:'tout'}))}">Par séance</a></div>`;
   if(recents.length<L.length) h+=`<div class="vide" style="padding-top:8px">Exercices faits ces 5 dernières semaines (${recents.length} sur ${L.length}).</div>`;
   const ligne=(x,avecSeance)=>{

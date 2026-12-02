@@ -6,7 +6,7 @@
   est interdite et constitue une contrefaçon (art. L335-3).
 
   MODULE COMMUN DES APPLIS DE SUIVI · chargé par une ligne en bas de chaque appli,
-  et par l'espace coach (coach.html).
+  par l'espace coach (coach.html) et par l'outil de bilan (outils/bilan.js, sous Node).
 
   - SuiviPlus.Regle : la double progression stricte de la méthode, écrite une seule
     fois. L'espace coach et les applis lisent les séries avec le même calcul.
@@ -65,17 +65,18 @@ function seriesAff(series){
    Une charge laissée vide après une série chargée est lue comme la même charge :
    beaucoup ne retapent pas le poids à chaque série. */
 function verdict(series, f, requis){
-  let derniere = '';
+  let derniere = '', nonNotees = 0;
   const faites = [];
   (series||[]).forEach(s=>{
     const reps = nombre(s && s.reps);
+    if((reps===null || reps<=0) && s && String(s.kg===null||s.kg===undefined?'':s.kg).trim()!=='') nonNotees++;
     let kg = charge(s && s.kg);
     if(kg==='' && derniere!=='') kg = derniere;
     if(kg!=='') derniere = kg;
     if(reps!==null && reps>0) faites.push({kg, reps});
   });
   const out = {etat:'vide', charge:null, chargeNum:null, faites, toutesEnHaut:false, sousBas:false,
-               plusieursCharges:false, typo:false, f:f||null, requis:0};
+               plusieursCharges:false, typo:false, nonNotees, f:f||null, requis:0};
   if(!faites.length) return out;
   // Un chiffre oublié ou doublé (« 6 » au lieu de « 65 ») n'est pas une autre charge : on le lit
   // comme la charge des autres séries, et on le signale. Il faut que cette charge revienne au moins deux fois.
@@ -124,7 +125,11 @@ function transition(avant, apres){
   if(!avant || !apres || avant.etat==='vide' || apres.etat==='vide') return null;
   const a = avant.chargeNum, b = apres.chargeNum;
   const r = {sens:'=', regle:null};
-  if(a!==null && b!==null && b>a){ r.sens='charge+'; if(avant.etat!=='monter') r.regle='tot'; return r; }
+  if(a!==null && b!==null && b>a){
+    r.sens='charge+';
+    if(avant.etat!=='monter'){ r.regle='tot'; if(avant.nonNotees) r.incertain=true; }   // une série non notée la fois d'avant : peut-être faite
+    return r;
+  }
   if(a!==null && b!==null && b<a){ r.sens='charge-'; return r; }
   if(a===null || b===null){ if(avant.charge!==apres.charge && avant.charge && apres.charge){ r.sens='autre'; return r; } }
   const sa = avant.faites.reduce((x,s)=>x+s.reps,0), sb = apres.faites.reduce((x,s)=>x+s.reps,0);
@@ -159,7 +164,9 @@ function esc(s){
 }
 
 const Regle = {nombre, charge, fourchette, verdict, transition, consigne, fr, esc, kgAff, seriesAff};
-window.SuiviPlus = {Regle};
+if(typeof window!=='undefined') window.SuiviPlus = {Regle};
+if(typeof module==='object' && module.exports) module.exports = {Regle};
+if(typeof document==='undefined') return;   // sous Node (outil de bilan) : la règle seulement
 
 /* =====================================================================
    DANS LES APPLIS CLIENTS (modèle « classique » : PROGRAMME, getKey, currentWeek)

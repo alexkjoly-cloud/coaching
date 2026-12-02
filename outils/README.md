@@ -48,6 +48,50 @@ Ajouter sa ligne dans `CLIENTS` en haut du script de `coach.html` (prénom, fich
 de l'appli, `bilan:true` s'il a un bilan à rendre). Sans ça, il apparaît quand même,
 avec l'appli supposée `suivi_<onglet>.html`.
 
+## `bilan.js` : le rapport de bilan des conversations Claude
+
+    node outils/bilan.js <export.xlsx>                tous les clients actifs, en bref
+    node outils/bilan.js <export.xlsx> franz          le bilan complet de Franz
+    node outils/bilan.js <export.xlsx> franz --semaine 6
+
+L'export vient du connecteur Google Drive (`download_file_content`, format xlsx). Le
+programme est relu dans l'appli du client, dans le dépôt. Rien n'est écrit : le rapport
+sort à l'écran. Sa semaine par défaut : celle du dernier bilan complet s'il date de
+moins de 8 jours, sinon la dernière semaine terminée.
+
+Le rapport : l'essentiel (règle exo par exo, repos, récupération, poids, point des 4-6
+semaines, alertes), le bilan du client en entier, chaque séance en tableau (prévu, fait,
+la fois d'avant, lecture de la règle, repos réel), chaque exo depuis le début du bloc,
+le volume par muscle, toutes les notes des 14 derniers jours, la semaine en cours, et
+les règles d'interprétation (methode-alex qui décide, Hersovyac en lecture secondaire).
+
+## `../commun/analyse.js` : le moteur commun
+
+Utilisé par `coach.html` et par `bilan.js` : les deux voient les mêmes chiffres.
+
+- **Repos réels** : l'écart entre les heures de saisie de deux séries qui se suivent
+  (colonne MAJ, à la minute près). Il contient la série elle-même. Moins d'une minute :
+  séries notées d'un coup, non mesurable. Plus de 15 min : écarté. Écourté sous 70 % du
+  repos prescrit dans l'appli, long au-dessus de 150 % (comme l'onglet de Franz).
+- **Durée d'une séance** : le plus gros groupe de séries notées à moins de 30 min
+  d'intervalle ; une série notée des heures plus tard ne l'allonge pas.
+- **Début de bloc** : `desDe:N` (programme en blocs) ou `PR_DEPUIS = N` (technique revue)
+  dans l'appli. À travers un début de bloc, la règle ne se juge pas et la tendance
+  repart de là.
+- **Tendance du bloc** : chaque exo fait au moins deux fois sur les 4 dernières semaines
+  du bloc, première fois contre dernière (charge, sinon répétitions moyennes). La
+  majorité monte (60 %) : « ça monte » ; la moitié stagne ou baisse : « ça stagne ».
+  Croisé avec la récupération du bilan, ça donne la branche de l'arbre de décision.
+- **Récupération** (repère de l'outil, pas de la méthode) : bonne si sommeil ≥ 7,
+  énergie ≥ 7 et fatigue ≤ 5 ; mauvaise si sommeil ≤ 5, énergie ≤ 5 ou fatigue ≥ 7.
+- **Volume par muscle** : séries avec au moins une répétition notée ; le muscle est le
+  début de la cible écrite dans l'appli (premier muscle = 1, second = 0,5).
+- **Poids** : pente des 4 dernières semaines du bilan, comparée à `gainMin`/`gainMax`
+  quand l'appli en a.
+- **Notes** : une note qui nomme l'exo (« leg curl ») et parle de machine, de salle ou de
+  remplacement est rattachée à l'exo ; l'écart n'est alors plus compté comme un signal.
+- **Yo-yo** (idée Hersovyac) : au moins 3 changements de sens sur les dernières fois.
+
 ## `espace-coach.gs`
 
 La lecture côté Google, à coller une fois dans le projet Apps Script de la Sheet
