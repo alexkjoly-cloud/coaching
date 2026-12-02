@@ -26,7 +26,8 @@ Ce qu'elle montre :
 - La règle vient de `../commun/plus.js`, la même que dans les applis : on ne
   monte que quand le haut de la fourchette est atteint sur toutes les séries, avec
   une seule charge. Une charge laissée vide après la première série compte comme
-  la même charge.
+  la même charge, et un chiffre oublié ou doublé (« 6 » au milieu de « 65 ») est lu
+  comme la charge des autres séries, avec la puce « faute de frappe ? ».
 - Les fourchettes ne sont pas dans la Sheet : la page les relit dans le code de
   chaque appli (`pres:'3 × 8-12'` ou `reps:[10,15]`). Une appli modifiée est donc
   suivie toute seule.

@@ -758,6 +758,7 @@ function puces(e){
   if(v.etat==='monter') out.push(`<span class="chip up">haut partout · prêt à monter</span>`);
   if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
   else if(v.sousBas && v.f) out.push(`<span class="chip warn">sous ${v.f.bas} reps</span>`);
+  if(v.typo) out.push(`<span class="chip warn">faute de frappe sur une charge ?</span>`);
   if(tr){
     if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout</span>`);
     if(tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);

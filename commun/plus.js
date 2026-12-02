@@ -75,8 +75,21 @@ function verdict(series, f, requis){
     if(reps!==null && reps>0) faites.push({kg, reps});
   });
   const out = {etat:'vide', charge:null, chargeNum:null, faites, toutesEnHaut:false, sousBas:false,
-               plusieursCharges:false, f:f||null, requis:0};
+               plusieursCharges:false, typo:false, f:f||null, requis:0};
   if(!faites.length) return out;
+  // Un chiffre oublié ou doublé (« 6 » au lieu de « 65 ») n'est pas une autre charge : on le lit
+  // comme la charge des autres séries, et on le signale. Il faut que cette charge revienne au moins deux fois.
+  const freq = {}; faites.forEach(s=>{ if(s.kg!=='') freq[s.kg]=(freq[s.kg]||0)+1; });
+  const principale = Object.keys(freq).sort((a,b)=>freq[b]-freq[a])[0];
+  const P = nombre(principale);
+  if(P!==null && P>0 && freq[principale]>=2){
+    faites.forEach(s=>{
+      const n = nombre(s.kg);
+      if(n===null || n<=0 || n===P) return;
+      const a = String(n).replace('.',''), b = String(P).replace('.','');
+      if((b.startsWith(a) && n<P/2) || (a.startsWith(b) && n>P*2)){ s.kg = principale; out.typo = true; }
+    });
+  }
   const charges = [...new Set(faites.map(s=>s.kg).filter(k=>k!==''))];
   out.plusieursCharges = charges.length>1;
   out.requis = requis || (f && f.series) || faites.length;
