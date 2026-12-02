@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **16/11/2026**
+Dernière mise à jour : **02/12/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -767,6 +767,39 @@ nom de client). Sans conséquence pour les clients, qui n'ouvrent que la leur.
 
 ---
 
+## L'ESPACE COACH ET LE MODULE COMMUN (02/12/2026)
+
+Sa demande du 02/12 : des applis « mieux, plus intelligentes, plus pratiques », un
+espace coach plus simple, des données lisibles autrement.
+
+**`coach.html`**, le tableau de bord en direct (détail dans `outils/README.md`) :
+une carte par client actif (jours de séance, bilan rendu ou dû, note à vérifier,
+exos où la règle n'a pas été suivie), le fil de ce qui est nouveau, puis par client
+les séances comparées à la fois d'avant, la progression exo par exo, les bilans et
+les notes. Il lit la Sheet par l'Apps Script avec une clé qui ne vit que sur les
+appareils d'Alexandre. 🔴 **La clé ne s'écrit jamais ici ni ailleurs dans le dépôt.**
+Tant que la lecture n'est pas collée dans l'Apps Script (`outils/espace-coach.gs`,
+une fois, depuis Réglages), la page lit un export .xlsx de la Sheet.
+
+**`commun/plus.js`**, une ligne en bas des applis de Franz, Julie, Jean et Alexia.
+Sous chaque exercice, « Aujourd'hui » applique la double progression stricte à la
+dernière fois où l'exo a été fait ; le bouton « Courbe » montre l'exo semaine par
+semaine. Il ne fait que lire : aucune clé, aucun envoi, aucun format de données ne
+change.
+
+🔧 **Pour les sessions qui modifient une appli** : le module s'appuie sur
+`PROGRAMME` (avec `pres:'N × bas-haut'`), `getKey`, `currentWeek`, `SESSIONS`,
+`updateRef` et les éléments `ref-<séance>-e<n>` / `pres-<séance>-e<n>`. En renommer
+un le désactive, sans rien casser. `exoVu`, `depuis`, `des` et `PREMIERE_SEMAINE`
+sont pris en compte. Philippe a déjà son guide « Aujourd'hui » : pas de module chez
+lui. L'appli d'Alexandre non plus (une autre session s'en occupe).
+
+📌 **La règle n'est écrite qu'à un endroit** : `SuiviPlus.Regle`, dans
+`commun/plus.js`, pour les applis ET l'espace coach. Une série sous le bas de la
+fourchette : on garde la charge (pas de règle écrite, à trancher par Alexandre).
+
+---
+
 ## LA TABLE CIQUAL
 
 Les diètes sont calculées sur la **table CIQUAL 2025 officielle** fournie par
@@ -1074,6 +1107,11 @@ Ce qu'il faut faire, avec l'accord d'Alexandre :
    anciennes versions restent consultables.
 3. Les applis clientes publiques ne doivent contenir ni nom de famille ni chiffre de
    santé dans leur texte (Jean : « ta balance dit 74,9 kg » est à reformuler).
+
+02/12 : `outils/tableau_coaches.html` gardait des poids, des bilans et des notes de
+clients figés dans le fichier, donc publiés par GitHub Pages. **Vidé** : il renvoie
+vers `coach.html`, qui ne contient aucune donnée. Les anciennes versions restent dans
+l'historique (point 2).
 
 ---
 

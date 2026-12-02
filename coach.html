@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<!--
+  © 2026 Alexandre Joly. Tous droits réservés.
+  Ce code est une œuvre protégée par le droit d'auteur (Code de la propriété
+  intellectuelle, art. L112-2 et L122-6). Toute reproduction, adaptation ou
+  réutilisation, totale ou partielle, sans l'autorisation écrite de l'auteur
+  est interdite et constitue une contrefaçon (art. L335-3).
+
+  ESPACE COACH. La page ne contient AUCUNE donnée : elle lit la Sheet « SUIVI FINAL ! »
+  au moment où tu l'ouvres, avec une clé qui reste sur ton téléphone (jamais dans ce
+  dépôt, qui est public). Sans clé, on peut aussi lui donner un export .xlsx de la Sheet.
+  La règle de progression vient de commun/plus.js, la même que dans les applis.
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<title>Espace coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a; --dark:#111; --card:#161616; --card2:#1b1b1b; --border:#232323; --line:#1c1c1c;
+    --red:#e63232; --red-dim:rgba(230,50,50,0.10);
+    --gold:#c9a84c; --gold-dim:rgba(201,168,76,0.10);
+    --green:#3eb87a; --green-dim:rgba(62,184,122,0.10);
+    --blue:#4a9fe8; --blue-dim:rgba(74,159,232,0.10);
+    --white:#f0ede8; --ink2:#a39d96; --muted:#6f6a66; --muted2:#3a3634;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--black)}
+  body{background:var(--black);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.5;
+       min-height:100vh;padding-bottom:calc(40px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;color:inherit}
+  a{color:inherit;text-decoration:none}
+  summary{list-style:none} summary::-webkit-details-marker{display:none}
+  .num,.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em;font-weight:400}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* En-tête */
+  .top{position:sticky;top:0;z-index:50;background:var(--black);border-bottom:1px solid var(--border);
+       padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .eyebrow{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;line-height:1;font-weight:400}
+  h1 span{color:var(--red)}
+  .top-actions{display:flex;gap:6px}
+  .ibtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;
+        display:inline-flex;align-items:center;justify-content:center}
+  .ibtn svg{width:17px;height:17px}
+  .ibtn:active{transform:scale(0.94)}
+  .ibtn.tourne svg{animation:tourne 0.9s linear infinite}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  .etat{font-size:11px;color:var(--muted);padding:8px 16px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .etat .pt{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+  .etat.direct .pt{background:var(--green)} .etat.erreur{color:var(--gold)} .etat.erreur .pt{background:var(--gold)}
+
+  main{max-width:760px;margin:0 auto;padding:6px 12px 0}
+  .sec{font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin:22px 4px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .sec .lien{letter-spacing:0.06em;text-transform:none;font-size:12px;color:var(--ink2);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:9px}
+  .vide{color:var(--muted);font-size:13px;padding:6px 2px}
+  .muted{color:var(--muted)} .ink2{color:var(--ink2)}
+  .bouton{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:4px;border:1px solid var(--border);
+          background:var(--card2);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--white)}
+  .bouton.rouge{background:var(--red);border-color:var(--red);color:#fff}
+  .bouton:active{transform:scale(0.97)}
+  .bouton[disabled]{opacity:0.5}
+
+  /* Puces d'état */
+  a.chip{cursor:pointer}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;letter-spacing:0.02em;padding:2px 8px;border-radius:20px;
+        border:1px solid var(--border);color:var(--ink2);white-space:nowrap;line-height:1.6}
+  .chip.up{color:var(--green);border-color:rgba(62,184,122,0.35);background:var(--green-dim)}
+  .chip.warn{color:var(--gold);border-color:rgba(201,168,76,0.35);background:var(--gold-dim)}
+  .chip.bad{color:var(--red);border-color:rgba(230,50,50,0.35);background:var(--red-dim)}
+  .chip.info{color:var(--blue);border-color:rgba(74,159,232,0.35);background:var(--blue-dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+
+  /* Nouveautés */
+  .fil{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  .fil-item{display:flex;gap:10px;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0}
+  .fil-item:first-child{border-top:0}
+  .fil-item:active{background:var(--card2)}
+  .fil-qui{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0.05em;color:var(--red);width:64px;flex:0 0 auto;padding-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fil-quoi{flex:1;min-width:0;font-size:13px}
+  .fil-quoi .q{color:var(--ink2);font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+  .fil-quand{font-size:11px;color:var(--muted);white-space:nowrap;flex:0 0 auto;padding-top:2px}
+
+  /* Cartes clients */
+  .client{display:block;width:100%;text-align:left;cursor:pointer}
+  .client:active{background:var(--card2)}
+  .c-tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .c-nom{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.05em;line-height:1}
+  .c-quand{font-size:11.5px;color:var(--ink2);text-align:right}
+  .c-quand b{color:var(--white);font-weight:500}
+  .jours{display:flex;gap:5px;margin:11px 0 9px}
+  .jour{flex:1;max-width:44px;text-align:center;font-size:9.5px;color:var(--muted);letter-spacing:0.05em}
+  .jour i{display:block;height:7px;border-radius:2px;background:var(--line);margin-bottom:3px}
+  .jour.fait i{background:var(--red)} .jour.auj{color:var(--white)} .jour.auj i{outline:1px solid var(--muted);outline-offset:1px}
+  .c-ligne{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .c-ligne b{color:var(--white);font-weight:500}
+  .c-alerte{margin-top:8px;padding:8px 10px;border-radius:4px;background:var(--gold-dim);border:1px solid rgba(201,168,76,0.25);font-size:12px;color:var(--white)}
+  .c-alerte .k{color:var(--gold);font-weight:500;margin-right:4px}
+  .c-chips{margin-top:9px}
+  .inactifs{background:var(--card);border:1px solid var(--border);border-radius:6px}
+  .inactif{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;text-align:left}
+  .inactif:first-child{border-top:0}
+
+  /* Vue client */
+  .retour{display:inline-flex;align-items:center;gap:6px;margin:14px 2px 4px;background:none;border:0;color:var(--ink2);font-size:13px;cursor:pointer;padding:4px 0}
+  .fiche-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 2px 12px}
+  .fiche-nom{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:0.04em;line-height:0.95}
+  .fiche-sous{font-size:12px;color:var(--ink2);text-align:right}
+  .onglets{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--haut,70px);z-index:40;background:var(--black);padding:8px 0;margin:0 -12px;padding-left:12px;padding-right:12px}
+  .onglets::-webkit-scrollbar{display:none}
+  .onglet{flex:0 0 auto;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer}
+  .onglet[aria-current="page"]{background:var(--red-dim);border-color:rgba(230,50,50,0.4);color:var(--red)}
+  .semaines{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:4px 0 10px}
+  .semaines::-webkit-scrollbar{display:none}
+  .sem{flex:0 0 auto;min-width:50px;padding:6px 8px;border-radius:3px;border:1px solid var(--border);background:transparent;cursor:pointer;text-align:center;color:var(--muted)}
+  .sem b{display:block;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.05em;font-weight:400;color:var(--ink2);line-height:1.1}
+  .sem small{font-size:9.5px}
+  .sem[aria-current="page"]{background:var(--red-dim);border-color:rgba(230,50,50,0.4)}
+  .sem[aria-current="page"] b{color:var(--red)}
+
+  .seance-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .seance-nom{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.05em}
+  .seance-date{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+  .exo{padding:9px 0;border-top:1px solid var(--line)}
+  .exo-l1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .exo-nom{font-size:13px;font-weight:500;line-height:1.35}
+  .exo-f{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .exo-s{font-size:13.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .exo-s .rir{font-size:11px;color:var(--muted)}
+  .exo-av{font-size:11.5px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+  .exo .chips{margin-top:5px}
+  .note{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--card2);border-left:2px solid var(--gold);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .note .k{display:block;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;white-space:normal}
+
+  .prog-grp{font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin:16px 2px 6px}
+  .prog{display:block;width:100%;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:11px 12px;margin-bottom:6px}
+  .prog-l1{display:flex;align-items:center;gap:10px}
+  .prog-nom{flex:1;min-width:0;font-size:13px;font-weight:500;line-height:1.3}
+  .prog-spark{flex:0 0 92px;height:30px}
+  .prog-l2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:5px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .prog-detail{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+  .hl{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums;align-items:baseline}
+  .hl:first-child{border-top:0}
+  .hl .w{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--muted);width:30px;flex:0 0 auto}
+  .hl .s{flex:1}
+  .filtre{display:flex;gap:6px;margin:4px 0 2px;flex-wrap:wrap}
+
+  .graph{width:100%;height:auto;display:block}
+  .tab-scores{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .tab-scores th{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:center;padding:6px 2px;border-bottom:1px solid var(--border)}
+  .tab-scores th:first-child,.tab-scores td:first-child{text-align:left}
+  .tab-scores td{text-align:center;padding:7px 2px;border-bottom:1px solid var(--line)}
+  .sc{display:inline-block;min-width:26px;padding:1px 4px;border-radius:3px}
+  .sc.b{background:var(--green-dim);color:var(--green)} .sc.m{background:var(--gold-dim);color:var(--gold)} .sc.f{background:var(--red-dim);color:var(--red)}
+  .champ{margin-top:9px}
+  .champ .k{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+  .champ .v{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:9px}
+  .stat > div{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+  .stat .k{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.03em;line-height:1.1}
+  .stat .s{font-size:11px;color:var(--ink2)}
+
+  /* Réglages */
+  .etape{display:flex;gap:12px;margin-top:14px}
+  .etape .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--red-dim);border:1px solid rgba(230,50,50,0.4);color:var(--red);
+            font-family:'Bebas Neue',sans-serif;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .etape .t{flex:1;min-width:0;font-size:13px}
+  .etape .t b{font-weight:500}
+  .etape ol{margin:6px 0 0 18px;color:var(--ink2)} .etape li{margin:3px 0}
+  textarea.code{width:100%;height:130px;margin-top:8px;background:var(--black);color:var(--ink2);border:1px solid var(--border);border-radius:4px;
+                font:11px/1.45 ui-monospace,Menlo,monospace;padding:8px;resize:vertical}
+  input.champ-t{width:100%;margin-top:6px;background:var(--black);color:var(--white);border:1px solid var(--border);border-radius:4px;padding:10px;font-size:13px}
+  .rangee{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .msg{font-size:12.5px;margin-top:8px}
+  .msg.ok{color:var(--green)} .msg.ko{color:var(--gold)}
+  .accueil{text-align:left}
+  .accueil h2{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.04em;font-weight:400;margin-bottom:6px}
+  .accueil p{color:var(--ink2);font-size:13.5px;margin-bottom:8px}
+  .pied{font-size:10px;color:var(--muted2);text-align:center;padding:28px 0 0;letter-spacing:0.04em}
+  @media (min-width:700px){ main{padding:6px 20px 0} .onglets{margin:0 -20px;padding-left:20px;padding-right:20px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="eyebrow">Alexandre Joly · coaching</div>
+    <h1>Espace <span>coach</span></h1>
+  </div>
+  <div class="top-actions">
+    <button class="ibtn" id="b-maj" type="button" aria-label="Relire la Sheet" title="Relire la Sheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+    <button class="ibtn" id="b-reglages" type="button" aria-label="Réglages" title="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="etat" id="etat" role="status" aria-live="polite"></div>
+<main id="vue"></main>
+<input type="file" id="fichier" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+
+<script src="commun/plus.js"></script>
+<script>
+'use strict';
+const R = window.SuiviPlus.Regle, esc = R.esc, fr = R.fr;
+
+/* ============================== RÉGLAGES ============================== */
+// L'adresse des applis (le même Apps Script que celui qui reçoit les séances).
+const URL_DEFAUT = "https://script.google.com/macros/s/AKfycbwk80wp47P-Yz0EpFcBj7vsWHWjCWssV7zNV4Og4TrqQtcSTv5u7kHVVsnXe0Opluj_/exec";
+// Un onglet de la Sheet par appli. bilan:false = on ne réclame pas de bilan (pas de relance affichée).
+// Nouveau client : ajouter sa ligne ici (sinon il apparaît quand même, avec l'appli suivi_<id>.html).
+const CLIENTS = {
+  franz:          {nom:'Franz',    appli:'suivi_franz.html',  bilan:true},
+  philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false},
+  julie:          {nom:'Julie',    appli:'suivi_julie.html',  bilan:false},
+  jean:           {nom:'Jean',     appli:'suivi_jean.html',   bilan:true},
+  alexia:         {nom:'Alexia',   appli:'suivi_alexia.html', bilan:true},
+  leo:            {nom:'Léo',      appli:'suivi_leo.html'},
+  max:            {nom:'Max',      appli:'suivi_max_8semaines.html'},
+  theo:           {nom:'Théo',     appli:'suivi_theo.html'},
+  romain:         {nom:'Romain',   appli:'suivi_romain.html'},
+  'archive max':  {nom:'Max · cycle 1', appli:null},
+  alexandre_test: {nom:'Toi',      appli:'suivi_alexandre_fbeod.html', moi:true},
+};
+const IGNORES = new Set(['feuille 1','formules']);
+const ACTIF_JOURS = 21;
+const J = 864e5;
+
+/* ============================== STOCKAGE ============================== */
+// Préfixe « coach- » : toutes les applis partagent le même stockage (même adresse).
+const ST = {
+  get(k,d=null){ try{ const v=localStorage.getItem('coach-'+k); return v===null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('coach-'+k,v); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem('coach-'+k); }catch(e){} },
+};
+
+/* ============================== OUTILS ============================== */
+const JOURS = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const deux = n => String(n).padStart(2,'0');
+const jj = d => `${deux(d.getDate())}/${deux(d.getMonth()+1)}`;
+const hm = d => `${deux(d.getHours())}:${deux(d.getMinutes())}`;
+const jour = d => `${JOURS[d.getDay()]} ${jj(d)}`;
+function debutSemaine(d){ const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
+function ilya(d){
+  if(!d) return '';
+  const s=(Date.now()-d)/1000;
+  if(s<90) return 'à l’instant';
+  if(s<3600) return `il y a ${Math.round(s/60)} min`;
+  const auj=new Date(); auj.setHours(0,0,0,0);
+  if(d>=auj) return `il y a ${Math.round(s/3600)} h`;
+  if(d>=auj-J) return `hier ${hm(d)}`;
+  const n=Math.round((auj-new Date(d).setHours(0,0,0,0))/J);
+  return n<7 ? `${JOURS[d.getDay()]} ${hm(d)}` : `il y a ${n} j`;
+}
+function quand(d){ if(!d) return ''; const auj=new Date(); auj.setHours(0,0,0,0); return d>=auj ? hm(d) : (d>=auj-6*J ? `${JOURS[d.getDay()]} ${hm(d)}` : jj(d)); }
+function versDate(v){
+  if(v===null || v===undefined || v==='') return null;
+  if(typeof v==='number' || /^\d+(\.\d+)?$/.test(String(v).trim())){
+    const x=parseFloat(v); if(!(x>20000 && x<80000)) return null;
+    const j=Math.floor(x), s=Math.round((x-j)*86400);
+    return new Date(1899,11,30+j,0,0,s);
+  }
+  const d=new Date(v); return isNaN(d) ? null : d;
+}
+const txt = v => (v===null||v===undefined) ? '' : String(v).trim();
+const nb = v => R.nombre(v);
+function norm(s){
+  return String(s||'').replace(/&rsquo;|&#39;|&#8217;|’/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
+    .normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
+}
+function nomClient(id){ return (CLIENTS[id] && CLIENTS[id].nom) || (id.charAt(0).toUpperCase()+id.slice(1)); }
+function kgTxt(raw){ const n=nb(raw); return n===null ? esc(txt(raw)||'?') : fr(n); }
+function seriesTxt(series){
+  return series.map(s=>`${kgTxt(s.kg)} × ${esc(txt(s.reps)||'?')}`).join(' · ');
+}
+// « 120 kg · 8 · 8 · 7 » quand la charge est la même partout, sinon série par série.
+function seriesCourt(series){
+  const ch=[...new Set(series.map(s=>R.charge(s.kg)).filter(Boolean))];
+  if(ch.length===1 && series.every(s=>R.charge(s.kg)===ch[0] || !txt(s.kg)))
+    return `${kgTxt(ch[0])}${nb(ch[0])!==null?' kg':''} <span class="muted">·</span> ${series.map(s=>esc(txt(s.reps)||'?')).join(' · ')}`;
+  return seriesTxt(series);
+}
+
+/* ============================== LECTURE : EN DIRECT ============================== */
+async function lireEnDirect(){
+  const url=ST.get('url',URL_DEFAUT), cle=ST.get('cle');
+  if(!cle) throw new Error('pas-de-cle');
+  const ctrl=new AbortController(); const minuteur=setTimeout(()=>ctrl.abort(),45000);
+  let rep;
+  try{
+    rep=await fetch(url+(url.includes('?')?'&':'?')+'cle='+encodeURIComponent(cle)+'&_='+Date.now(),{signal:ctrl.signal,cache:'no-store',credentials:'omit'});
+  }catch(e){ throw new Error(e.name==='AbortError'?'delai':'reseau'); }
+  finally{ clearTimeout(minuteur); }
+  const corps=await rep.text();
+  let j; try{ j=JSON.parse(corps); }catch(e){ throw new Error(/doGet/i.test(corps)?'pas-installe':'reponse'); }
+  if(!j || !j.ok) throw new Error(j && j.erreur==='cle' ? 'cle' : 'reponse');
+  return {source:'direct', genere:j.genere?new Date(j.genere):new Date(), onglets:j.onglets||{}};
+}
+const ERREURS = {
+  'pas-de-cle':"La Sheet n'est pas encore connectée.",
+  'cle':"La Sheet refuse la clé de ce téléphone. Recopie le code des Réglages dans ton Apps Script, ou ouvre le lien de connexion.",
+  'pas-installe':"La lecture n'est pas encore installée dans ton Apps Script (Réglages, étape 2).",
+  'reseau':"Impossible de joindre la Sheet : pas de réseau, ou la lecture n'est pas encore installée.",
+  'delai':"La Sheet met trop de temps à répondre. Réessaie dans un instant.",
+  'reponse':"Réponse inattendue de la Sheet. Vérifie l'étape 2 des Réglages.",
+};
+
+/* ============================== LECTURE : FICHIER .XLSX ============================== */
+// Un .xlsx est un zip de fichiers XML : on le lit sans bibliothèque (DecompressionStream).
+async function lireXlsx(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf), dec=new TextDecoder();
+  let e=u8.length-22; while(e>=0 && dv.getUint32(e,true)!==0x06054b50) e--;
+  if(e<0) throw new Error('Ce fichier n’est pas un export .xlsx.');
+  const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true); const zip={};
+  for(let i=0;i<n && dv.getUint32(p,true)===0x02014b50;i++){
+    const meth=dv.getUint16(p+10,true), taille=dv.getUint32(p+20,true), ln=dv.getUint16(p+28,true), lx=dv.getUint16(p+30,true), lc=dv.getUint16(p+32,true), loc=dv.getUint32(p+42,true);
+    zip[dec.decode(u8.subarray(p+46,p+46+ln))]={meth,taille,loc}; p+=46+ln+lx+lc;
+  }
+  async function fichier(nom){
+    const f=zip[nom]; if(!f) return null;
+    const d=f.loc+30+dv.getUint16(f.loc+26,true)+dv.getUint16(f.loc+28,true), brut=u8.subarray(d,d+f.taille);
+    if(f.meth===0) return dec.decode(brut);
+    if(typeof DecompressionStream==='undefined') throw new Error('Navigateur trop ancien pour lire un .xlsx.');
+    return await new Response(new Blob([brut]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=[]; const tss=await fichier('xl/sharedStrings.xml');
+  if(tss){ for(const si of xml(tss).getElementsByTagName('si')) ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')); }
+  const wb=xml(await fichier('xl/workbook.xml')), rels=xml(await fichier('xl/_rels/workbook.xml.rels'));
+  const cible={}; for(const r of rels.getElementsByTagName('Relationship')) cible[r.getAttribute('Id')]=r.getAttribute('Target');
+  const col=ref=>{ let k=0; for(const ch of ref.replace(/\d+/g,'')) k=k*26+ch.charCodeAt(0)-64; return k-1; };
+  const onglets={};
+  for(const sh of wb.getElementsByTagName('sheet')){
+    const nom=sh.getAttribute('name'), t=cible[sh.getAttribute('r:id')]; if(!t) continue;
+    const chemin=t.startsWith('/') ? t.slice(1) : 'xl/'+t.replace(/^\.\//,'');
+    const doc=await fichier(chemin); if(!doc) continue;
+    const lignes=[];
+    for(const row of xml(doc).getElementsByTagName('row')){
+      const l=[];
+      for(const c of row.getElementsByTagName('c')){
+        const ty=c.getAttribute('t'), v=c.getElementsByTagName('v')[0];
+        let val='';
+        if(ty==='s' && v) val=ss[+v.textContent]||'';
+        else if(ty==='inlineStr') val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+        else if(v) val=v.textContent;
+        l[col(c.getAttribute('r'))]=val;
+      }
+      for(let i=0;i<l.length;i++) if(l[i]===undefined) l[i]='';
+      if(l.some(x=>x!=='')) lignes.push(l);
+    }
+    onglets[nom]=lignes;
+  }
+  return onglets;
+}
+
+/* ============================== LES PROGRAMMES (fourchettes) ============================== */
+// La Sheet ne contient pas les fourchettes de répétitions : on les relit dans le code de
+// chaque appli (même site), pour appliquer la règle. Si une appli change, ça suit tout seul.
+const PROGS = {};
+function unq(s){ return String(s).replace(/\\(['"\\])/g,'$1').replace(/\\n/g,' '); }
+function lireProgramme(html){
+  const res={seances:{}, verrou:/const\s+CLIENT_LOCKED\s*=\s*true/.test(html)};
+  const onglets={}; let m;
+  const reTab=/id="tab-([\w-]+)"[^>]*>\s*([^<]+?)\s*</g;
+  while((m=reTab.exec(html))) onglets[m[1]]=m[2];
+  const reSes=/(?:['"]([\w-]+)['"]|\b([A-Za-z][\w-]*))\s*:\s*\{/g, debuts=[];
+  while((m=reSes.exec(html))){
+    const a=m.index+m[0].length, iEx=html.indexOf('exos',a);
+    if(iEx<0) break;
+    const entre=html.slice(a,iEx);
+    if(entre.length>2500 || entre.includes('{') || !/^exos\s*:\s*\[/.test(html.slice(iEx,iEx+14))) continue;
+    debuts.push({sid:m[1]||m[2], pos:m.index, ex:iEx, tete:entre});
+  }
+  const reStr=k=>new RegExp('\\b'+k+'\\s*:\\s*([\'"])((?:\\\\.|(?!\\1)[^\\\\])*)\\1');
+  debuts.forEach((d,i)=>{
+    const corps=html.slice(d.ex, i+1<debuts.length ? debuts[i+1].pos : html.length);
+    const lab=reStr('titre').exec(d.tete)||reStr('onglet').exec(d.tete)||reStr('nom').exec(d.tete);
+    const s=res.seances[d.sid]||(res.seances[d.sid]={label:onglets[d.sid]||(lab?unq(lab[2]):d.sid), exos:new Map(), ordre:[]});
+    const reNom=/\bnom\s*:\s*(['"])((?:\\.|(?!\1)[^\\])*)\1/g, noms=[]; let n;
+    while((n=reNom.exec(corps))) noms.push({nom:unq(n[2]), pos:n.index, fin:n.index+n[0].length});
+    noms.forEach((x,j)=>{
+      const bloc=corps.slice(x.fin, j+1<noms.length ? noms[j+1].pos : corps.length);
+      const pres=reStr('pres').exec(bloc), reps=/\breps\s*:\s*\[\s*(\d+)\s*,\s*(\d+)\s*\]/.exec(bloc);
+      const series=/\bseries\s*:\s*(\d+)/.exec(bloc), min=/\bmin\s*:\s*(\d+)/.exec(bloc);
+      let f=pres ? R.fourchette(unq(pres[2])) : null;
+      if(!f && reps) f={series:series?+series[1]:0, bas:+reps[1], haut:+reps[2]};
+      if(!f && !series) return;
+      const requis=min ? +min[1] : (series ? +series[1] : (f?f.series:0));
+      const k=norm(x.nom);
+      if(!s.exos.has(k)) s.ordre.push(k);
+      s.exos.set(k,{nom:x.nom, f, requis});
+    });
+  });
+  return res;
+}
+async function chargerProgramme(id){
+  if(id in PROGS) return PROGS[id];
+  const conf=CLIENTS[id], fichier=conf ? conf.appli : `suivi_${id}.html`;
+  PROGS[id]=null;
+  if(!fichier) return null;
+  try{ const r=await fetch(fichier,{cache:'no-cache'}); if(r.ok) PROGS[id]=lireProgramme(await r.text()); }catch(e){}
+  return PROGS[id];
+}
+function defExo(id,sid,nom){
+  const p=PROGS[id]; if(!p) return null;
+  const k=norm(nom), s=p.seances[sid];
+  if(s && s.exos.has(k)) return s.exos.get(k);
+  const autres=Object.values(p.seances).map(x=>x.exos.get(k)).filter(x=>x && x.f);
+  if(autres.length && autres.every(a=>a.f.bas===autres[0].f.bas && a.f.haut===autres[0].f.haut)) return autres[0];
+  return null;
+}
+function labelSeance(id,sid,defaut){ const p=PROGS[id]; return (p && p.seances[sid] && p.seances[sid].label) || defaut || sid; }
+function rangExo(id,sid,nom){ const p=PROGS[id]; if(!p||!p.seances[sid]) return 999; const i=p.seances[sid].ordre.indexOf(norm(nom)); return i<0?999:i; }
+
+/* ============================== LE MODÈLE ============================== */
+function colonnes(h){
+  const def={sem:0,sea:1,exo:2,ser:3,kg:4,reps:5,rir:6,fait:7,note:8,maj:9,cle:10};
+  if(!h) return def;
+  const n=h.map(x=>norm(x));
+  const f=(re,d)=>{ const i=n.findIndex(x=>re.test(x)); return i>=0?i:d; };
+  return {sem:f(/^semaine/,0),sea:f(/^s[ée]ance/,1),exo:f(/^exercice/,2),ser:f(/^s[ée]rie/,3),kg:f(/^kg/,4),reps:f(/^reps?$/,5),
+          rir:f(/^(rir|rpe)/,6),fait:f(/^fait/,7),note:f(/remarque|^note/,8),maj:f(/^maj/,9),cle:f(/^cl[ée]/,10)};
+}
+function construire(onglets){
+  const clients={};
+  for(const [nomOnglet,lignes] of Object.entries(onglets||{})){
+    const id=nomOnglet.trim().toLowerCase();
+    if(IGNORES.has(id)) continue;
+    const c=clients[id]={id, nom:nomClient(id), conf:CLIENTS[id]||{}, perf:[], notes:[], bilans:{}, mens:[], corps:[], derniere:null, n:0};
+    const tete=lignes[0] && norm(lignes[0][0])==='semaine' ? lignes[0] : null;
+    const ix=colonnes(tete);
+    for(const r of (tete?lignes.slice(1):lignes)){
+      const cle=txt(r[ix.cle]); if(!cle) continue;
+      const t=versDate(r[ix.maj]); const p=cle.split('|'); const type=p[0];
+      if(t && (!c.derniere || t>c.derniere)) c.derniere=t;
+      c.n++;
+      if(type==='perf' && p.length>=5){
+        const kg=txt(r[ix.kg]), reps=txt(r[ix.reps]);
+        if(kg==='' && reps==='') continue;          // ligne fantôme : série effacée
+        c.perf.push({w:parseInt(p[1],10), sid:p[2], seance:txt(r[ix.sea]), exo:p.slice(3,-1).join('|'), serie:parseInt(p[p.length-1],10),
+                     kg, reps, rir:txt(r[ix.rir]), fait:txt(r[ix.fait]), t});
+      } else if(type==='note'){
+        const texte=txt(r[ix.note]); if(!texte) continue;
+        c.notes.push({w:parseInt(p[2],10), sid:p[1], seance:txt(r[ix.sea]), texte, t});
+      } else if(type==='bilan'){
+        const w=parseInt(p[1],10), champ=(p[2]||'').replace(/^\d+-/,''), val=txt(r[ix.kg]), texte=txt(r[ix.note]);
+        if(val==='' && texte==='') continue;
+        const b=c.bilans[w]||(c.bilans[w]={w, champs:{}, t0:null, t1:null});
+        b.champs[champ]={label:txt(r[ix.exo]), val:nb(val), brut:val, texte};
+        if(t){ if(!b.t0||t<b.t0) b.t0=t; if(!b.t1||t>b.t1) b.t1=t; }
+      } else if(type==='mens'){
+        const v=nb(r[ix.kg]); if(v===null) continue;
+        c.mens.push({zone:txt(r[ix.exo]), w:parseInt(String(p[2]||'').replace(/\D/g,''),10), v, t});
+      } else if(type==='corp' || type==='poids'){
+        const v=nb(r[ix.kg]); if(v===null) continue;
+        c.corps.push({w:parseInt(p[1],10), v, t});
+      }
+    }
+    analyser(c);
+  }
+  return clients;
+}
+function analyser(c){
+  // Les séances : un (semaine, séance) avec au moins une série notée.
+  const m=new Map();
+  for(const p of c.perf){
+    const k=p.w+'|'+p.sid;
+    let s=m.get(k); if(!s){ s={k, w:p.w, sid:p.sid, seance:p.seance, t0:null, t1:null, exos:new Map(), note:null}; m.set(k,s); }
+    if(p.t){ if(!s.t0||p.t<s.t0) s.t0=p.t; if(!s.t1||p.t>s.t1) s.t1=p.t; }
+    let e=s.exos.get(p.exo); if(!e){ e={nom:p.exo, series:[], t0:null}; s.exos.set(p.exo,e); }
+    if(p.t && (!e.t0||p.t<e.t0)) e.t0=p.t;
+    e.series.push(p);
+  }
+  c.notesSeules=[];
+  for(const n of c.notes){ const s=m.get(n.w+'|'+n.sid); if(s) s.note=n; else c.notesSeules.push(n); }
+  c.seances=[...m.values()];
+  c.seances.forEach(s=>s.exos.forEach(e=>e.series.sort((a,b)=>a.serie-b.serie)));
+  // Un seul exercice, le même jour qu'une séance complète : sans doute le mauvais onglet ou la mauvaise semaine.
+  c.seances.forEach(s=>{
+    s.doute = s.exos.size<=1 && !!s.t0 && c.seances.some(o=>o!==s && o.exos.size>=2 && o.t0 && o.t0.toDateString()===s.t0.toDateString());
+  });
+  c.seances.sort((a,b)=>a.w-b.w || (a.t0||0)-(b.t0||0));
+  c.semaines=[...new Set(c.seances.map(s=>s.w).concat(Object.keys(c.bilans).map(Number)))].filter(w=>!isNaN(w)).sort((a,b)=>a-b);
+  verdicts(c);
+}
+// Recalculé quand les fourchettes (le code des applis) arrivent.
+function verdicts(c){
+  const h=new Map();
+  for(const s of c.seances){
+    for(const e of s.exos.values()){
+      const k=s.sid+'|'+norm(e.nom);
+      let L=h.get(k); if(!L){ L={k, sid:s.sid, seance:s.seance, nom:e.nom, occ:[]}; h.set(k,L); }
+      const d=defExo(c.id,s.sid,e.nom);
+      e.def=d; e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis);
+      e.tr=null; e.prec=null;
+      L.occ.push({w:s.w, t:s.t0, e, s});
+    }
+  }
+  for(const L of h.values()){
+    L.occ.sort((a,b)=>a.w-b.w || (a.t||0)-(b.t||0));
+    for(let i=1;i<L.occ.length;i++){ L.occ[i].e.tr=R.transition(L.occ[i-1].e.v, L.occ[i].e.v); L.occ[i].e.prec=L.occ[i-1]; }
+  }
+  // Programme changé (nouvelle séance, nouveau bloc) : la première fois dans la nouvelle séance se
+  // compare à la dernière fois du même exercice ailleurs, sans compter dans sa série de stagnation.
+  const parNom=new Map();
+  for(const L of h.values()){ const k=norm(L.nom); (parNom.get(k)||parNom.set(k,[]).get(k)).push(L); }
+  for(const L of h.values()){
+    const o=L.occ[0]; if(!o || o.e.prec) continue;
+    // De préférence la même fourchette (un même nom peut être une version plus légère ailleurs).
+    const f=o.e.v.f, memeF=x=>f && x.e.v.f && x.e.v.f.bas===f.bas && x.e.v.f.haut===f.haut;
+    let best=null;
+    for(const A of parNom.get(norm(L.nom))) if(A!==L) for(const x of A.occ){
+      const avant = (x.t && o.t) ? x.t<o.t : x.w<o.w;
+      if(!avant) continue;
+      const mieux = !best || (memeF(x) && !memeF(best)) || (memeF(x)===memeF(best) && (x.t&&best.t ? x.t>best.t : x.w>best.w));
+      if(mieux) best=x;
+    }
+    if(best){
+      o.e.prec=best; o.e.tr=R.transition(best.e.v, o.e.v); o.e.precAilleurs=true;
+      if(o.e.tr && !memeF(best)) o.e.tr.regle=null;   // fourchettes différentes : la règle ne se juge pas
+    }
+  }
+  for(const L of h.values()){
+    let n=0; for(let i=L.occ.length-1;i>=1;i--){ const sens=L.occ[i].e.tr && L.occ[i].e.tr.sens; if(sens==='charge+'||sens==='reps+') break; n++; }
+    L.stagne=n; L.der=L.occ[L.occ.length-1];
+  }
+  c.histo=h;
+}
+
+/* ============================== CE QUI MÉRITE TON ŒIL ============================== */
+const DOULEUR=/douleur|douloureu|\bmal\b|bless|tendin|tendon|\bgêne\b|\bgene\b|pincement|claqu|déchir|dechir|entorse|lumbago|sciatique|engourdi|fourmill|\bkiné|\bkine\b|médecin|medecin|inflamm|craque/i;
+function extrait(texte){
+  // « pas mal », « du mal à », « un peu de mal à » : une difficulté, pas une douleur.
+  const t=texte.replace(/\b(pas|du|de)\s+mal\b/gi,m=>m.replace(/mal$/i,'m_l'));
+  const i=t.search(DOULEUR); if(i<0) return null;
+  const a=Math.max(0, texte.lastIndexOf('.', i-1)+1, i-90), b=texte.indexOf('.', i);
+  return (a>0?'…':'')+texte.slice(a, b<0?Math.min(texte.length,i+120):Math.min(b+1,i+140)).trim()+(b<0&&texte.length>i+120?'…':'');
+}
+function signaux(c){
+  const maint=Date.now(), recent=t=>t && maint-t<14*J;
+  const sig={douleurs:[], monter:[], tot:[], pasMonte:[], unifier:[], stagnent:[], baisses:[]};
+  for(const n of c.notes) if(recent(n.t)){ const x=extrait(n.texte); if(x) sig.douleurs.push({t:n.t, x, ou:`note ${labelSeance(c.id,n.sid,n.seance)} S${n.w}`}); }
+  for(const b of Object.values(c.bilans)) if(recent(b.t1)) for(const ch of Object.values(b.champs)) if(ch.texte){ const x=extrait(ch.texte); if(x) sig.douleurs.push({t:b.t1, x, ou:`bilan S${b.w}`}); }
+  for(const L of c.histo.values()){
+    const d=L.der; if(!d || !(maint-d.t<ACTIF_JOURS*J)) continue;
+    if(d.e.v.etat==='monter') sig.monter.push(L);
+    if(d.e.v.plusieursCharges && maint-d.t<10*J) sig.unifier.push(L);
+    if(d.e.tr && maint-d.t<10*J){
+      if(d.e.tr.regle==='tot') sig.tot.push(L);
+      if(d.e.tr.regle==='pasMonte') sig.pasMonte.push(L);
+      if(d.e.tr.sens==='charge-') sig.baisses.push(L);
+    }
+    if(L.stagne>=3) sig.stagnent.push(L);
+  }
+  sig.douleurs.sort((a,b)=>b.t-a.t);
+  return sig;
+}
+function semaineApp(c){
+  const rec=c.seances.filter(s=>s.t0 && Date.now()-s.t0<10*J);
+  const l=(rec.length?rec:c.seances).map(s=>s.w);
+  return l.length ? Math.max(...l) : (c.semaines.length ? c.semaines[c.semaines.length-1] : null);
+}
+// Un bilan « complet » a au moins une note sur 10 ou un ressenti : le poids seul se note en cours de semaine.
+const SCORES=['sommeil','energie','fatigue','nutrition'];
+function complet(b){ return !!b && (SCORES.some(k=>b.champs[k] && b.champs[k].val!==null) || !!(b.champs.ressenti && b.champs.ressenti.texte)); }
+function dernierBilan(c, seulementComplet){ const ws=Object.keys(c.bilans).map(Number).sort((a,b)=>b-a).filter(w=>!seulementComplet || complet(c.bilans[w])); return ws.length ? c.bilans[ws[0]] : null; }
+
+/* ============================== ÉTAT DE LA PAGE ============================== */
+let DATA=null, M={}, CHARGEMENT=false;
+const $vue=document.getElementById('vue'), $etat=document.getElementById('etat');
+
+function majEtat(msg, cls){
+  $etat.className='etat'+(cls?' '+cls:'');
+  if(msg!==undefined){ $etat.innerHTML=`<span class="pt"></span><span>${msg}</span>`; return; }
+  if(!DATA){ $etat.innerHTML=''; return; }
+  const src={direct:'En direct', fichier:'Export .xlsx', cache:'Copie sur ce téléphone'}[DATA.source]||'';
+  $etat.className='etat'+(DATA.source==='direct'?' direct':'');
+  $etat.innerHTML=`<span class="pt"></span><span>${src} · ${DATA.source==='fichier'?'ouvert':'lu'} ${ilya(DATA.recu)}</span>`;
+}
+function installer(donnees, garder=true){
+  DATA=donnees; DATA.recu=DATA.recu||new Date();
+  M=construire(DATA.onglets);
+  if(garder){ try{ ST.set('cache', JSON.stringify({source:DATA.source, recu:DATA.recu.toISOString(), onglets:DATA.onglets})); }catch(e){} }
+  majEtat();
+  rendre();
+  // Les fourchettes arrivent ensuite : on recalcule la règle et on réaffiche.
+  Promise.all(Object.keys(M).map(id=>chargerProgramme(id).catch(()=>null))).then(()=>{ Object.values(M).forEach(verdicts); rendre(); });
+}
+async function actualiser(){
+  if(CHARGEMENT) return;
+  if(!ST.get('cle')){ if(!DATA) rendre(); return; }
+  CHARGEMENT=true; document.getElementById('b-maj').classList.add('tourne');
+  majEtat('Lecture de la Sheet…');
+  try{
+    const d=await lireEnDirect(); d.recu=new Date(); installer(d);
+  }catch(e){
+    majEtat(ERREURS[e.message]||ERREURS.reponse,'erreur');
+    if(!DATA) rendre();
+  }finally{ CHARGEMENT=false; document.getElementById('b-maj').classList.remove('tourne'); }
+}
+
+/* ============================== ROUTES ============================== */
+function route(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  return {c:h.get('c'), v:h.get('v')||'semaine', s:h.get('s'), r:h.has('reglages')};
+}
+function lien(o){ const p=new URLSearchParams(); Object.entries(o).forEach(([k,v])=>{ if(v!==null&&v!==undefined&&v!=='') p.set(k,v); }); return '#'+p.toString(); }
+function aller(o){ location.hash=lien(o).slice(1); }
+window.addEventListener('hashchange', ()=>{ if(cleDansAdresse()) return; rendre(); window.scrollTo(0,0); });
+// Le lien de connexion (coach.html#cle=…) range la clé sur l'appareil et disparaît de l'adresse.
+function cleDansAdresse(){
+  const h=new URLSearchParams(location.hash.slice(1)), cle=h.get('cle');
+  if(!cle) return false;
+  ST.set('cle', cle); history.replaceState(null,'',location.pathname+location.search);
+  rendre(); actualiser();
+  return true;
+}
+
+function rendre(){
+  const r=route();
+  if(r.r) return rendreReglages();
+  if(!DATA) return rendreAccueil();
+  if(r.c && M[r.c]) return rendreClient(M[r.c], r);
+  return rendreTableau();
+}
+
+/* ============================== ACCUEIL (pas encore de données) ============================== */
+function rendreAccueil(){
+  $vue.innerHTML=`<div class="card accueil" style="margin-top:14px">
+    <h2>Tes clients, lisibles d'un coup d'œil</h2>
+    <p>Cette page lit la Sheet « SUIVI FINAL ! » quand tu l'ouvres : les séances, la règle de progression appliquée exo par exo, les bilans, les notes, et ce qui est nouveau depuis ta dernière visite.</p>
+    <p>Elle ne contient aucune donnée : il faut la connecter une fois à ta Sheet (5 minutes, sur ordinateur).</p>
+    <div class="rangee"><button class="bouton rouge" type="button" onclick="aller({reglages:1})">Connecter la Sheet</button>
+    <button class="bouton" type="button" onclick="document.getElementById('fichier').click()">Ouvrir un export .xlsx</button></div>
+  </div>`;
+}
+
+/* ============================== TABLEAU (page d'accueil) ============================== */
+function vuDepuis(){ const v=parseInt(ST.get('vu','0'),10); return v ? new Date(v) : new Date(Date.now()-7*J); }
+function nouveautes(depuis){
+  const ev=[];
+  for(const c of Object.values(M)){
+    for(const s of c.seances) if(s.t1 && s.t1>depuis) ev.push({t:s.t1, c, type:'seance', s});
+    for(const n of c.notes) if(n.t && n.t>depuis) ev.push({t:n.t, c, type:'note', n});
+    for(const b of Object.values(c.bilans)) if(b.t1 && b.t1>depuis) ev.push({t:b.t1, c, type:'bilan', b});
+    const mens=c.mens.filter(x=>x.t && x.t>depuis), corps=c.corps.filter(x=>x.t && x.t>depuis);
+    if(mens.length||corps.length) ev.push({t:new Date(Math.max(...mens.concat(corps).map(x=>+x.t))), c, type:'corps', n:mens.length+corps.length});
+  }
+  return ev.sort((a,b)=>b.t-a.t);
+}
+function ligneFil(ev){
+  const c=ev.c; let quoi=''; const cible={c:c.id};
+  if(ev.type==='seance'){
+    const s=ev.s, nbx=s.exos.size;
+    quoi=`<b>${esc(labelSeance(c.id,s.sid,s.seance))}</b> · semaine ${s.w} · ${nbx} exo${nbx>1?'s':''}`;
+    cible.s=s.w;
+  } else if(ev.type==='note'){
+    quoi=`Note · ${esc(labelSeance(c.id,ev.n.sid,ev.n.seance))} S${ev.n.w}<span class="q">${esc(ev.n.texte)}</span>`;
+    cible.v='notes';
+  } else if(ev.type==='bilan'){
+    const ch=ev.b.champs, sc=['sommeil','energie','fatigue','nutrition'].filter(k=>ch[k] && ch[k].val!==null).map(k=>`${({sommeil:'sommeil',energie:'énergie',fatigue:'fatigue',nutrition:'nutrition'})[k]} ${fr(ch[k].val)}`);
+    const q=ch.question && ch.question.texte;
+    quoi=`<b>Bilan semaine ${ev.b.w}</b>${sc.length?` · ${sc.join(' · ')}`:''}${q?`<span class="q">Question : ${esc(q)}</span>`:''}`;
+    cible.v='bilans';
+  } else {
+    quoi=`Poids ou mensurations mis à jour`; cible.v='bilans';
+  }
+  return `<a class="fil-item" href="${esc(lien(cible))}"><span class="fil-qui">${esc(c.nom)}</span><span class="fil-quoi">${quoi}</span><span class="fil-quand">${quand(ev.t)}</span></a>`;
+}
+function carteClient(c){
+  const conf=c.conf, sig=signaux(c), w=semaineApp(c), lundi=debutSemaine(new Date());
+  const cetteSem=c.seances.filter(s=>s.t0 && s.t0>=lundi && !s.doute);
+  const jours=[0,1,2,3,4,5,6].map(i=>{
+    const d=new Date(lundi); d.setDate(d.getDate()+i);
+    const fait=cetteSem.some(s=>s.t0.toDateString()===d.toDateString());
+    const auj=d.toDateString()===new Date().toDateString();
+    return `<span class="jour${fait?' fait':''}${auj?' auj':''}"><i></i>${'LMMJVSD'[i]}</span>`;
+  }).join('');
+  // Le bilan de la semaine en cours se remplit en fin de semaine : avant samedi, on attend celui d'avant.
+  const b=dernierBilan(c,true), enCours=dernierBilan(c,false);
+  const auj=new Date().getDay(), du=w===null ? null : ((auj===6||auj===0) ? w : w-1);
+  let lb='';
+  if(b) lb=`Bilan S${b.w} : <b>${b.t1?jour(b.t1):'rempli'}</b>`;
+  if(enCours && (!b || enCours.w>b.w)) lb+=`${lb?' · ':''}S${enCours.w} commencé`;
+  if(conf.bilan && du && (!b || b.w<du)) lb=`<b style="color:var(--gold)">Bilan S${du} pas encore rempli</b>`+(b?` · dernier : S${b.w}`:'');
+  const chips=[];
+  if(sig.monter.length) chips.push(`<span class="chip up">${sig.monter.length} prêt${sig.monter.length>1?'s':''} à monter</span>`);
+  if(sig.tot.length) chips.push(`<span class="chip warn">${sig.tot.length} monté${sig.tot.length>1?'s':''} trop tôt</span>`);
+  if(sig.pasMonte.length) chips.push(`<span class="chip warn">${sig.pasMonte.length} pouvai${sig.pasMonte.length>1?'en':''}t monter</span>`);
+  if(sig.unifier.length) chips.push(`<span class="chip warn">${sig.unifier.length} à plusieurs charges</span>`);
+  if(sig.stagnent.length) chips.push(`<span class="chip">${sig.stagnent.length} stagne${sig.stagnent.length>1?'nt':''}</span>`);
+  if(sig.baisses.length) chips.push(`<span class="chip bad">${sig.baisses.length} en baisse</span>`);
+  const d0=sig.douleurs[0];
+  const muet=c.derniere && Date.now()-c.derniere>6*J ? `<div class="c-ligne" style="color:var(--gold)">Rien de noté depuis ${Math.round((Date.now()-c.derniere)/J)} jours</div>` : '';
+  return `<a class="card client" href="${esc(lien({c:c.id}))}">
+    <div class="c-tete"><span class="c-nom">${esc(c.nom)}</span><span class="c-quand">${w!==null?`<b>S${w}</b> · `:''}${ilya(c.derniere)}</span></div>
+    <div class="jours" aria-label="Séances de la semaine">${jours}</div>
+    <div class="c-ligne"><b>${cetteSem.length}</b> séance${cetteSem.length>1?'s':''} cette semaine${lb?` · ${lb}`:''}</div>
+    ${muet}
+    ${d0?`<div class="c-alerte"><span class="k">À vérifier</span>« ${esc(d0.x)} » <span class="muted">(${esc(d0.ou)})</span></div>`:''}
+    ${chips.length?`<div class="chips c-chips">${chips.join('')}</div>`:''}
+  </a>`;
+}
+function rendreTableau(){
+  const depuis=vuDepuis(), ev=nouveautes(depuis);
+  const tous=Object.values(M).filter(c=>c.n>0);
+  const actifs=tous.filter(c=>c.derniere && Date.now()-c.derniere<ACTIF_JOURS*J && !c.conf.archive)
+    .sort((a,b)=>(a.conf.moi?1:0)-(b.conf.moi?1:0) || b.derniere-a.derniere);
+  const autres=tous.filter(c=>!actifs.includes(c)).sort((a,b)=>(b.derniere||0)-(a.derniere||0));
+  const MAX=6;
+  let h=`<div class="sec"><span>En cours</span></div>`;
+  h+= actifs.length ? actifs.map(carteClient).join('') : `<div class="card vide">Personne n'a rien noté depuis ${ACTIF_JOURS} jours.</div>`;
+  h+=`<div class="sec"><span>${ST.get('vu')?`Nouveau depuis ${jour(depuis)} ${hm(depuis)}`:'Ces 7 derniers jours'}</span>${ev.length?`<button class="lien" type="button" id="b-vu">Tout marquer comme vu</button>`:''}</div>`;
+  if(!ev.length) h+=`<div class="card vide">Rien de nouveau depuis ta dernière visite.</div>`;
+  else {
+    h+=`<div class="fil">${ev.slice(0,MAX).map(ligneFil).join('')}</div>`;
+    if(ev.length>MAX) h+=`<details><summary class="vide" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Voir les ${ev.length-MAX} autres</summary><div class="fil" style="margin-top:6px">${ev.slice(MAX).map(ligneFil).join('')}</div></details>`;
+  }
+  if(autres.length){
+    h+=`<div class="sec"><span>Sans activité depuis ${ACTIF_JOURS} jours</span></div><div class="inactifs">`+autres.map(c=>{
+      const p=PROGS[c.id];
+      return `<a class="inactif" href="${esc(lien({c:c.id}))}"><span>${esc(c.nom)}${p&&p.verrou?' <span class="chip">appli verrouillée</span>':''}</span><span class="muted">${c.derniere?`${jj(c.derniere)} · ${ilya(c.derniere)}`:'rien'}</span></a>`;
+    }).join('')+`</div>`;
+  }
+  h+=`<div class="pied">Les données ne sont jamais écrites dans cette page. © 2026 Alexandre Joly</div>`;
+  $vue.innerHTML=h;
+  const bv=document.getElementById('b-vu');
+  if(bv) bv.addEventListener('click',()=>{ ST.set('vu', String(Date.now())); rendre(); });
+}
+
+/* ============================== FICHE CLIENT ============================== */
+function rendreClient(c, r){
+  const vues=[['semaine','Séances'],['progression','Progression'],['bilans','Bilans'],['notes','Notes']];
+  const v=vues.some(x=>x[0]===r.v) ? r.v : 'semaine';
+  const w=semaineApp(c), p=PROGS[c.id];
+  let h=`<a class="retour" href="#">← Tous les clients</a>
+  <div class="fiche-tete"><div class="fiche-nom">${esc(c.nom)}</div>
+  <div class="fiche-sous">${w!==null?`Semaine ${w} · `:''}${c.derniere?`dernière saisie ${ilya(c.derniere)}`:''}${c.conf.appli?`<br><a href="${esc(c.conf.appli)}" target="_blank" rel="noopener" style="color:var(--ink2)">ouvrir son appli</a>`:''}${p&&p.verrou?' · verrouillée':''}</div></div>
+  <nav class="onglets" aria-label="Vues">${vues.map(([k,l])=>`<a class="onglet" href="${esc(lien({c:c.id,v:k}))}"${k===v?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  if(v==='semaine') h+=vueSeances(c, r);
+  else if(v==='progression') h+=vueProgression(c, r);
+  else if(v==='bilans') h+=vueBilans(c);
+  else h+=vueNotes(c);
+  $vue.innerHTML=h;
+}
+
+function puces(e){
+  const out=[], v=e.v, tr=e.tr;
+  if(v.etat==='monter') out.push(`<span class="chip up">haut partout · prêt à monter</span>`);
+  if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
+  else if(v.sousBas && v.f) out.push(`<span class="chip warn">sous ${v.f.bas} reps</span>`);
+  if(tr){
+    if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout</span>`);
+    if(tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
+    const s={'charge+':['up','charge ↑'],'reps+':['up','reps ↑'],'charge-':['bad','charge ↓'],'reps-':['bad','reps ↓']}[tr.sens];
+    if(s && !(tr.regle==='tot' && tr.sens==='charge+')) out.push(`<span class="chip ${s[0]}">${s[1]}</span>`);
+  }
+  return out.length ? `<div class="chips">${out.join('')}</div>` : '';
+}
+function vueSeances(c, r){
+  const ws=c.semaines;
+  if(!ws.length) return `<div class="card vide">Aucune séance notée.</div>`;
+  const wsSeances=c.seances.map(s=>s.w);
+  let w=parseInt(r.s,10); if(!ws.includes(w)) w=wsSeances.length ? Math.max(...wsSeances) : ws[ws.length-1];
+  const debutW=x=>{ let s=c.seances.filter(y=>y.w===x && y.t0 && !y.doute); if(!s.length) s=c.seances.filter(y=>y.w===x && y.t0); return s.length ? new Date(Math.min(...s.map(y=>+y.t0))) : null; };
+  let h=`<nav class="semaines" id="semaines" aria-label="Semaines">${ws.map(x=>{ const d=debutW(x); return `<a class="sem" href="${esc(lien({c:c.id,s:x}))}"${x===w?' aria-current="page"':''}><b>S${x}</b><small>${d?jj(d):'bilan'}</small></a>`; }).join('')}</nav>`;
+  const ses=c.seances.filter(s=>s.w===w);
+  const b=c.bilans[w];
+  if(!ses.length) h+=`<div class="card vide">Pas de séance notée en semaine ${w}.</div>`;
+  for(const s of ses){
+    const exos=[...s.exos.values()].sort((a,b)=>rangExo(c.id,s.sid,a.nom)-rangExo(c.id,s.sid,b.nom) || (a.t0||0)-(b.t0||0));
+    const memeJour=s.t0 && s.t1 && s.t0.toDateString()===s.t1.toDateString();
+    const date=s.t0 ? `${jour(s.t0)} · ${hm(s.t0)}${memeJour&&s.t1-s.t0>60000?` → ${hm(s.t1)}`:''}` : '';
+    h+=`<div class="card"><div class="seance-t"><span class="seance-nom">${esc(labelSeance(c.id,s.sid,s.seance))}</span><span class="seance-date">${date}</span></div>`;
+    if(s.doute) h+=`<div class="chips" style="margin-bottom:6px"><span class="chip warn">un seul exo, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ?</span></div>`;
+    for(const e of exos){
+      const f=e.v.f, rir=e.series.map(x=>x.rir).filter(x=>x!=='');
+      const av=e.prec ? `<div class="exo-av">S${e.prec.w}${e.precAilleurs?` · ${esc(labelSeance(c.id,e.prec.s.sid,e.prec.s.seance))}`:''} : ${seriesCourt(e.prec.e.series)}</div>` : '';
+      h+=`<div class="exo"><div class="exo-l1"><span class="exo-nom">${esc(e.nom)}</span><span class="exo-f">${f?`${e.def&&e.def.requis?e.def.requis+' × ':''}${f.bas}-${f.haut}`:''}</span></div>
+        <div class="exo-s">${seriesCourt(e.series)}${rir.length?` <span class="rir">RIR ${esc(rir.join(' · '))}</span>`:''}</div>${av}${puces(e)}</div>`;
+    }
+    if(s.note) h+=`<div class="note"><span class="k">Sa note · ${s.note.t?jour(s.note.t):''}</span>${esc(s.note.texte)}</div>`;
+    h+=`</div>`;
+  }
+  const seules=c.notesSeules.filter(n=>n.w===w);
+  for(const n of seules) h+=`<div class="card"><div class="note" style="margin-top:0"><span class="k">Note · ${esc(labelSeance(c.id,n.sid,n.seance))}${n.t?' · '+jour(n.t):''}</span>${esc(n.texte)}</div></div>`;
+  if(b) h+=carteBilan(c,b);
+  return h;
+}
+
+/* ---------- Progression ---------- */
+function spark(L){
+  const pts=L.occ.filter(o=>o.e.v.chargeNum!==null);
+  if(pts.length<2) return `<svg class="prog-spark" viewBox="0 0 92 30"></svg>`;
+  const ks=pts.map(o=>o.e.v.chargeNum); let lo=Math.min(...ks), hi=Math.max(...ks);
+  const emp=Math.max(hi-lo, 2.5, hi*0.06), mid=(hi+lo)/2; lo=mid-emp/2; hi=mid+emp/2;
+  const x=i=>3+i*86/(pts.length-1), y=k=>3+(hi-k)*24/(hi-lo);
+  const last=pts[pts.length-1];
+  return `<svg class="prog-spark" viewBox="0 0 92 30" aria-hidden="true"><polyline fill="none" stroke="var(--red)" stroke-width="1.6" stroke-linejoin="round" points="${pts.map((o,i)=>`${x(i).toFixed(1)},${y(o.e.v.chargeNum).toFixed(1)}`).join(' ')}"/>
+    <circle cx="${x(pts.length-1).toFixed(1)}" cy="${y(last.e.v.chargeNum).toFixed(1)}" r="2.6" fill="${last.e.v.etat==='monter'?'var(--green)':'var(--red)'}"/></svg>`;
+}
+function etatLigne(L){
+  const d=L.der, v=d.e.v, tr=d.e.tr, out=[];
+  if(tr && tr.regle==='tot') out.push(`<span class="chip warn">monté trop tôt</span>`);
+  if(tr && tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
+  if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
+  if(tr && tr.sens==='charge-') out.push(`<span class="chip bad">charge ↓</span>`);
+  if(L.stagne>=3) out.push(`<span class="chip">stagne · ${L.stagne} séances</span>`);
+  if(v.etat==='monter') out.push(`<span class="chip up">prêt à monter</span>`);
+  if(!out.length && tr && (tr.sens==='charge+'||tr.sens==='reps+')) out.push(`<span class="chip up">${tr.sens==='charge+'?'charge ↑':'reps ↑'}</span>`);
+  return out.slice(0,2).join(' ');
+}
+function priorite(L){
+  const d=L.der, v=d.e.v, tr=d.e.tr;
+  if(tr && (tr.regle==='tot'||tr.regle==='pasMonte')) return 0;
+  if(v.plusieursCharges) return 1;
+  if(tr && tr.sens==='charge-') return 2;
+  if(L.stagne>=3) return 3;
+  if(v.etat==='monter') return 4;
+  return 5;
+}
+function vueProgression(c, r){
+  const L=[...c.histo.values()].filter(x=>x.der);
+  if(!L.length) return `<div class="card vide">Aucune série notée.</div>`;
+  const recents=L.filter(x=>x.der.t && Date.now()-x.der.t<35*J);
+  const liste=recents.length ? recents : L;
+  const tri=r.s==='tout' ? 'tout' : 'regarder';
+  let h=`<div class="filtre"><a class="chip${tri==='regarder'?' info':''}" href="${esc(lien({c:c.id,v:'progression'}))}">À regarder d'abord</a>
+    <a class="chip${tri==='tout'?' info':''}" href="${esc(lien({c:c.id,v:'progression',s:'tout'}))}">Par séance</a></div>`;
+  if(recents.length<L.length) h+=`<div class="vide" style="padding-top:8px">Exercices faits ces 5 dernières semaines (${recents.length} sur ${L.length}).</div>`;
+  const ligne=(x,avecSeance)=>{
+    const d=x.der, f=d.e.v.f;
+    const detail=x.occ.slice().reverse().map(o=>`<div class="hl"><span class="w">S${o.w}</span><span class="s">${seriesCourt(o.e.series)}</span>${o.e.tr?({'charge+':'<span class="chip up">charge ↑</span>','reps+':'<span class="chip up">reps ↑</span>','charge-':'<span class="chip bad">charge ↓</span>','reps-':'<span class="chip bad">reps ↓</span>','=':'<span class="chip">=</span>'})[o.e.tr.sens]||'':''}</div>`).join('');
+    return `<details class="prog"><summary style="list-style:none"><div class="prog-l1"><span class="prog-nom">${esc(x.nom)}</span>${spark(x)}</div>
+      <div class="prog-l2"><span>${avecSeance?`<span class="muted">${esc(labelSeance(c.id,x.sid,x.seance))} ·</span> `:''}S${d.w} : ${seriesCourt(d.e.series)}${f?` <span class="muted">(${f.bas}-${f.haut})</span>`:''}</span><span>${etatLigne(x)}</span></div></summary>
+      <div class="prog-detail">${detail}</div></details>`;
+  };
+  if(tri==='regarder'){
+    const groupes=[[0,'La règle n’a pas été suivie'],[1,'Plusieurs charges dans la même séance'],[2,'Charge en baisse'],[3,'Stagne depuis 3 séances ou plus'],[4,'Prêt à monter la prochaine fois'],[5,'Le reste']];
+    for(const [p,titre] of groupes){
+      const g=liste.filter(x=>priorite(x)===p).sort((a,b)=>(b.der.t||0)-(a.der.t||0));
+      if(!g.length) continue;
+      const corps=g.map(x=>ligne(x,true)).join('');
+      h+= p===5 ? `<details><summary class="prog-grp" style="cursor:pointer">${titre} · ${g.length} · afficher</summary>${corps}</details>`
+                : `<div class="prog-grp">${titre} · ${g.length}</div>${corps}`;
+    }
+  } else {
+    const parSeance={};
+    liste.forEach(x=>{ (parSeance[x.sid]=parSeance[x.sid]||[]).push(x); });
+    for(const [sid,g] of Object.entries(parSeance)){
+      g.sort((a,b)=>rangExo(c.id,sid,a.nom)-rangExo(c.id,sid,b.nom));
+      h+=`<div class="prog-grp">${esc(labelSeance(c.id,sid,g[0].seance))}</div>`+g.map(x=>ligne(x,false)).join('');
+    }
+  }
+  return h;
+}
+
+/* ---------- Bilans ---------- */
+const CHAMPS_TXT=[['ressenti','Ressenti'],['difficultes','Difficultés'],['modifs','Modifications'],['ecarts','Écarts'],['question','Question pour toi']];
+function score(champ,v){
+  if(v===null||v===undefined) return '<span class="muted">·</span>';
+  const bon = champ==='fatigue' ? v<=4 : v>=8, moyen = champ==='fatigue' ? v<=6 : v>=6;
+  return `<span class="sc ${bon?'b':moyen?'m':'f'}">${fr(v)}</span>`;
+}
+function carteBilan(c,b){
+  const ch=b.champs;
+  const nums=Object.entries(ch).filter(([k,x])=>x.val!==null && !CHAMPS_TXT.some(t=>t[0]===k));
+  let h=`<div class="card"><div class="seance-t"><span class="seance-nom">Bilan · semaine ${b.w}</span><span class="seance-date">${b.t1?jour(b.t1):''}</span></div>`;
+  if(nums.length) h+=`<div class="chips">${nums.map(([k,x])=>`<span class="chip">${esc((x.label||k).replace(/\s*\(.*?\)\s*/g,' ').trim())} <b style="color:var(--white);font-weight:500">${fr(x.val)}</b></span>`).join('')}</div>`;
+  for(const [k,l] of CHAMPS_TXT) if(ch[k] && (ch[k].texte||ch[k].brut)) h+=`<div class="champ"><span class="k">${l}</span><div class="v">${esc(ch[k].texte||ch[k].brut)}</div></div>`;
+  return h+`</div>`;
+}
+function courbe(points, o){
+  if(points.length<2) return '';
+  const W=340, H=o.h||150, g0=36, d0=10, h0=14, b0=24;
+  const ys=points.map(p=>p.y); let lo=Math.min(...ys), hi=Math.max(...ys);
+  const emp=Math.max(hi-lo, o.empan||1), mid=(hi+lo)/2; lo=mid-emp/2-emp*0.08; hi=mid+emp/2+emp*0.08;
+  const xs=points.map(p=>p.x), x0=Math.min(...xs), x1=Math.max(...xs);
+  const X=x=>g0+(x1===x0?0.5:(x-x0)/(x1-x0))*(W-g0-d0), Y=y=>h0+(hi-y)*(H-h0-b0)/(hi-lo);
+  let s=`<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.titre||'')}">`;
+  [hi-emp*0.08,(hi+lo)/2,lo+emp*0.08].forEach(v=>{ s+=`<line x1="${g0}" x2="${W-d0}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#f0ede8" stroke-opacity="0.07"/><text x="${g0-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#f0ede8" fill-opacity="0.45">${fr(Math.round(v*10)/10)}</text>`; });
+  s+=`<polyline fill="none" stroke="${o.couleur||'var(--red)'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${points.map(p=>`${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ')}"/>`;
+  points.forEach((p,i)=>{
+    s+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3.2" fill="${o.couleur||'var(--red)'}" stroke="#161616" stroke-width="1.5"><title>${esc(p.l)} : ${fr(p.y)}${o.unite||''}</title></circle>`;
+    if(points.length<=14 || i%2===points.length%2 || i===points.length-1) s+=`<text x="${X(p.x).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="#f0ede8" fill-opacity="0.5">${esc(p.l)}</text>`;
+  });
+  return s+`</svg>`;
+}
+function vueBilans(c){
+  const ws=Object.keys(c.bilans).map(Number).sort((a,b)=>a-b);
+  let h='';
+  const poids=ws.filter(w=>c.bilans[w].champs.poids && c.bilans[w].champs.poids.val!==null).map(w=>({x:w, y:c.bilans[w].champs.poids.val, l:'S'+w}));
+  if(!poids.length) c.corps.slice().sort((a,b)=>a.w-b.w).forEach(p=>{ if(!poids.some(q=>q.x===p.w)) poids.push({x:p.w,y:p.v,l:'S'+p.w}); });
+  if(poids.length){
+    const der=poids[poids.length-1], base=poids.find(p=>p.x>=der.x-4)||poids[0];
+    const dw=der.x-base.x, pct=dw>0 ? ((der.y-base.y)/base.y*100)/dw : null;
+    const kcal=ws.map(w=>c.bilans[w].champs.calories).filter(x=>x&&x.val!==null).pop();
+    h+=`<div class="stat"><div><div class="k">Poids · S${der.x}</div><div class="v">${fr(der.y)} kg</div><div class="s">${pct!==null?`${pct>=0?'+':''}${fr(Math.round(pct*100)/100)} % par semaine depuis S${base.x}`:'un seul relevé'}</div></div>
+      ${kcal?`<div><div class="k">Calories déclarées</div><div class="v">${fr(kcal.val)}</div><div class="s">kcal par jour</div></div>`:''}</div>`;
+    if(poids.length>=2) h+=`<div class="card"><div class="champ" style="margin-top:0"><span class="k">Poids de la semaine (kg)</span></div>${courbe(poids,{empan:3,unite:' kg',titre:'Poids par semaine'})}</div>`;
+  }
+  const zones=[...new Set(c.mens.map(m=>m.zone))];
+  if(zones.length){
+    const taille=c.mens.filter(m=>/taille/i.test(m.zone)).sort((a,b)=>a.w-b.w).map(m=>({x:m.w,y:m.v,l:'S'+m.w}));
+    if(taille.length>=2) h+=`<div class="card"><div class="champ" style="margin-top:0"><span class="k">Tour de taille (cm)</span></div>${courbe(taille,{empan:2,unite:' cm',titre:'Tour de taille',couleur:'var(--gold)'})}</div>`;
+    const wsM=[...new Set(c.mens.map(m=>m.w))].sort((a,b)=>b-a).slice(0,5);
+    h+=`<div class="card" style="overflow-x:auto"><div class="champ" style="margin-top:0"><span class="k">Mensurations (cm)</span></div><table class="tab-scores"><thead><tr><th>Zone</th>${wsM.map(w=>`<th>S${w}</th>`).join('')}</tr></thead><tbody>${
+      zones.map(z=>`<tr><td>${esc(z)}</td>${wsM.map(w=>{ const m=c.mens.filter(x=>x.zone===z && x.w===w).pop(); return `<td>${m?fr(m.v):'<span class="muted">·</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  if(!ws.length){ return h+`<div class="card vide">${c.conf.bilan===false?'Pas de bilan dans son appli, ou aucun rempli.':'Aucun bilan rempli.'}</div>`; }
+  const cols=[['poids','Poids'],['calories','Kcal'],['nutrition','Nutri.'],['sommeil','Som.'],['energie','Éner.'],['fatigue','Fatig.']].filter(([k])=>ws.some(w=>c.bilans[w].champs[k]&&c.bilans[w].champs[k].val!==null));
+  h+=`<div class="card" style="overflow-x:auto"><table class="tab-scores"><thead><tr><th>Sem.</th>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${
+    ws.slice().reverse().map(w=>`<tr><td class="bebas" style="font-size:15px">S${w}</td>${cols.map(([k])=>{ const x=c.bilans[w].champs[k]; const v=x?x.val:null;
+      return `<td>${['nutrition','sommeil','energie','fatigue'].includes(k)?score(k,v):(v===null?'<span class="muted">·</span>':fr(v))}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+    <div class="vide" style="font-size:11px">Fatigue : plus c'est bas, mieux c'est.</div></div>`;
+  ws.slice().reverse().forEach(w=>{ const b=c.bilans[w]; if(CHAMPS_TXT.some(([k])=>b.champs[k])) h+=carteBilan(c,b); });
+  return h;
+}
+
+/* ---------- Notes ---------- */
+function vueNotes(c){
+  const n=c.notes.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+  const q=[]; Object.values(c.bilans).forEach(b=>{ if(b.champs.question && b.champs.question.texte) q.push({t:b.t1, w:b.w, texte:b.champs.question.texte}); });
+  if(!n.length && !q.length) return `<div class="card vide">Aucune note écrite.</div>`;
+  const vu=vuDepuis();
+  const tout=n.map(x=>({t:x.t, k:`${labelSeance(c.id,x.sid,x.seance)} · semaine ${x.w}`, texte:x.texte}))
+    .concat(q.map(x=>({t:x.t, k:`Question du bilan · semaine ${x.w}`, texte:x.texte}))).sort((a,b)=>(b.t||0)-(a.t||0));
+  return tout.map(x=>`<div class="card" style="padding:12px 14px"><div class="note" style="margin-top:0;${x.t&&x.t>vu?'border-left-color:var(--red)':''}"><span class="k">${esc(x.k)}${x.t?' · '+jour(x.t)+' '+hm(x.t):''}${x.t&&x.t>vu?' · nouveau':''}</span>${esc(x.texte)}</div></div>`).join('');
+}
+
+/* ============================== RÉGLAGES ============================== */
+function nouvelleCle(){
+  const a=new Uint8Array(24); crypto.getRandomValues(a);
+  return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+let CODE_GS=null;
+async function codeAppsScript(cle){
+  if(CODE_GS===null){ try{ const r=await fetch('outils/espace-coach.gs',{cache:'no-cache'}); CODE_GS=r.ok?await r.text():''; }catch(e){ CODE_GS=''; } }
+  return CODE_GS ? CODE_GS.replace("'COLLE_LA_CLE_ICI'", `'${cle}'`) : '';
+}
+async function copier(texte, el){
+  try{ await navigator.clipboard.writeText(texte); }
+  catch(e){ if(el){ el.focus(); el.select(); try{ document.execCommand('copy'); }catch(_){} } }
+}
+function rendreReglages(){
+  const cle=ST.get('cle'), url=ST.get('url',URL_DEFAUT);
+  const lien=cle ? `${location.origin}${location.pathname}#cle=${encodeURIComponent(cle)}` : '';
+  $vue.innerHTML=`<a class="retour" href="#">← Retour</a>
+  <div class="card">
+    <div class="seance-nom" style="margin-bottom:4px">Connecter la Sheet</div>
+    <div class="ink2" style="font-size:13px">À faire une fois, sur ordinateur. La page lit la Sheet avec une clé qui reste sur tes appareils : sans elle, personne ne lit rien, même avec l'adresse de la page.</div>
+    <div class="etape"><span class="n">1</span><div class="t"><b>Ta clé</b>${cle?` est prête.`:` n'existe pas encore.`}
+      <div class="rangee"><button class="bouton${cle?'':' rouge'}" type="button" id="b-cle">${cle?'Fabriquer une autre clé':'Fabriquer ma clé'}</button></div>
+      ${cle?`<div class="msg muted">Une nouvelle clé coupe l'ancienne : il faudra recoller le code de l'étape 2.</div>`:''}</div></div>
+    <div class="etape"><span class="n">2</span><div class="t"><b>Colle ce code dans ton Apps Script</b>
+      <ol><li>Ouvre la Sheet « SUIVI FINAL ! » → Extensions → Apps Script (s'il n'y est pas, il est sur script.google.com, dans tes projets).</li>
+      <li>À gauche, « + » → Script, nomme-le <b>EspaceCoach</b>, efface ce qu'il contient et colle le code.</li>
+      <li>Enregistre, puis Déployer → Gérer les déploiements → le crayon → Version : <b>Nouvelle version</b> → Déployer. L'adresse ne change pas : les applis de tes clients continuent d'envoyer leurs séances.</li>
+      <li>Si Google demande une autorisation, accepte : c'est ton propre script.</li></ol>
+      ${cle?`<textarea class="code" id="code-gs" readonly>Chargement…</textarea><div class="rangee"><button class="bouton" type="button" id="b-copier">Copier le code</button></div>`:`<div class="msg muted">Fabrique d'abord ta clé.</div>`}</div></div>
+    <div class="etape"><span class="n">3</span><div class="t"><b>Vérifie</b>
+      <div class="rangee"><button class="bouton" type="button" id="b-test" ${cle?'':'disabled'}>Tester la connexion</button></div><div class="msg" id="m-test"></div></div></div>
+    <div class="etape"><span class="n">4</span><div class="t"><b>Sur ton téléphone</b> : copie ce lien et ouvre-le sur ton téléphone (envoie-le-toi à toi seul, il donne accès à tes clients). Ensuite, ajoute la page à l'écran d'accueil.
+      <div class="rangee"><button class="bouton" type="button" id="b-lien" ${cle?'':'disabled'}>Copier le lien de connexion</button></div><input class="champ-t" id="lien" value="${esc(lien)}" readonly ${cle?'':'hidden'}></div></div>
+  </div>
+  <div class="card">
+    <div class="seance-nom" style="margin-bottom:4px">Sans connexion</div>
+    <div class="ink2" style="font-size:13px">Dans Google Sheets : Fichier → Télécharger → Microsoft Excel (.xlsx), puis ouvre le fichier ici. Rien ne sort de ton téléphone.</div>
+    <div class="rangee"><button class="bouton" type="button" onclick="document.getElementById('fichier').click()">Ouvrir un export .xlsx</button></div>
+  </div>
+  <details class="card"><summary class="ink2" style="cursor:pointer;font-size:13px">Avancé</summary>
+    <div class="champ"><span class="k">Adresse de l'Apps Script</span><input class="champ-t" id="url" value="${esc(url)}"></div>
+    <div class="msg muted">À changer seulement si tu as fait un « Nouveau déploiement » au lieu d'une nouvelle version.</div>
+    <div class="rangee"><button class="bouton" type="button" id="b-url">Enregistrer l'adresse</button><button class="bouton" type="button" id="b-oubli">Effacer les données de ce téléphone</button></div>
+  </details>`;
+  const ta=document.getElementById('code-gs');
+  if(ta) codeAppsScript(cle).then(code=>{ ta.value=code || "Le code n'a pas pu être chargé. Il est dans le dépôt : outils/espace-coach.gs (remplace COLLE_LA_CLE_ICI par ta clé)."; });
+  document.getElementById('b-cle').addEventListener('click',()=>{
+    if(cle && !confirm("Fabriquer une nouvelle clé ? L'ancienne ne marchera plus, il faudra recoller le code dans ton Apps Script.")) return;
+    ST.set('cle', nouvelleCle()); rendreReglages();
+  });
+  const bc=document.getElementById('b-copier'); if(bc) bc.addEventListener('click',async()=>{ await copier(ta.value, ta); bc.textContent='Copié'; setTimeout(()=>bc.textContent='Copier le code',1800); });
+  const bl=document.getElementById('b-lien'); if(bl) bl.addEventListener('click',async()=>{ await copier(lien, document.getElementById('lien')); bl.textContent='Lien copié'; setTimeout(()=>bl.textContent='Copier le lien de connexion',1800); });
+  document.getElementById('b-test').addEventListener('click',async()=>{
+    const m=document.getElementById('m-test'); m.className='msg muted'; m.textContent='Lecture…';
+    try{ const d=await lireEnDirect(); d.recu=new Date(); installer(d); const n=Object.keys(d.onglets).length;
+      m.className='msg ok'; m.textContent=`Connecté : ${n} onglet${n>1?'s':''} lu${n>1?'s':''}. Tu peux revenir au tableau.`; }
+    catch(e){ m.className='msg ko'; m.textContent=ERREURS[e.message]||ERREURS.reponse; }
+  });
+  document.getElementById('b-url').addEventListener('click',()=>{ const v=document.getElementById('url').value.trim(); if(/^https:\/\/script\.google\.com\//.test(v)){ ST.set('url',v); alert('Adresse enregistrée.'); } else alert("L'adresse doit commencer par https://script.google.com/"); });
+  document.getElementById('b-oubli').addEventListener('click',()=>{ if(!confirm('Effacer la clé et la copie des données de ce téléphone ?')) return; ['cle','cache','vu','url'].forEach(ST.del); DATA=null; M={}; majEtat(); aller({}); });
+}
+
+/* ============================== ÉVÉNEMENTS ============================== */
+document.getElementById('b-maj').addEventListener('click', ()=>{ if(ST.get('cle')) actualiser(); else aller({reglages:1}); });
+document.getElementById('b-reglages').addEventListener('click', ()=>aller({reglages:1}));
+document.getElementById('fichier').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  majEtat('Lecture du fichier…');
+  try{ const onglets=await lireXlsx(await f.arrayBuffer()); installer({source:'fichier', recu:new Date(), onglets}, false); if(route().r) aller({}); }
+  catch(err){ majEtat(esc(err.message||'Fichier illisible.'),'erreur'); }
+  e.target.value='';
+});
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && DATA && DATA.source!=='fichier' && ST.get('cle') && Date.now()-DATA.recu>5*60*1000) actualiser(); });
+setInterval(()=>{ if(DATA) majEtat(); }, 60000);
+
+/* ============================== DÉMARRAGE ============================== */
+function hauteurTete(){ document.documentElement.style.setProperty('--haut', document.querySelector('.top').offsetHeight+'px'); }
+window.addEventListener('resize', hauteurTete); hauteurTete();
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('cle')){ ST.set('cle', h.get('cle')); history.replaceState(null,'',location.pathname+location.search); }
+  const cache=ST.get('cache');
+  if(cache){ try{ const d=JSON.parse(cache); installer({source:'cache', recu:new Date(d.recu), onglets:d.onglets}, false); }catch(e){ ST.del('cache'); } }
+  if(!DATA) rendre();
+  if(ST.get('cle')) actualiser();
+})();
+</script>
+</body>
+</html>

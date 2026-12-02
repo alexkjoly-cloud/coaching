@@ -1,0 +1,347 @@
+/*
+  © 2026 Alexandre Joly. Tous droits réservés.
+  Ce code est une œuvre protégée par le droit d'auteur (Code de la propriété
+  intellectuelle, art. L112-2 et L122-6). Toute reproduction, adaptation ou
+  réutilisation, totale ou partielle, sans l'autorisation écrite de l'auteur
+  est interdite et constitue une contrefaçon (art. L335-3).
+
+  MODULE COMMUN DES APPLIS DE SUIVI · chargé par une ligne en bas de chaque appli,
+  et par l'espace coach (coach.html).
+
+  - SuiviPlus.Regle : la double progression stricte de la méthode, écrite une seule
+    fois. L'espace coach et les applis lisent les séries avec le même calcul.
+  - Sous chaque exercice, « Aujourd'hui » : ce que la règle demande, calculé sur la
+    dernière fois où l'exercice a été fait (pas seulement la semaine d'avant).
+  - Le bouton « Courbe » : l'historique de l'exercice, semaine par semaine.
+
+  Le module ne fait que LIRE le stockage de l'appli et afficher. Il n'écrit rien,
+  n'envoie rien à la Sheet, et ne change ni les clés ni le format des données.
+  Si une appli ne ressemble pas à ce qu'il connaît, il ne fait rien.
+*/
+(function(){
+'use strict';
+
+/* =====================================================================
+   LA RÈGLE (methode-alex, progression.md)
+   La charge ne monte QUE quand la borne haute de la fourchette est atteinte
+   sur TOUTES les séries, avec une seule charge pour toutes les séries.
+   Jamais sur le RIR, le ressenti ou le numéro de semaine.
+   Série sous le bas de la fourchette : pas de règle écrite, on garde la charge.
+   ===================================================================== */
+function nombre(x){
+  if(x===null || x===undefined) return null;
+  const s = String(x).trim().replace(',', '.');
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+/* Charge normalisée pour comparer deux séries : « 120 », « 120,0 », « 120 kg » donnent « 120 ».
+   Une charge écrite en texte (« 2×22,5 ») est gardée telle quelle, en minuscules. */
+function charge(raw){
+  if(raw===null || raw===undefined) return '';
+  const s = String(raw).trim().toLowerCase().replace(/\s*kgs?$/,'').replace(/\s+/g,' ');
+  const n = nombre(s);
+  return n===null ? s : String(n);
+}
+/* « 3 × 8-12 », « 3 × 6–10 », « 2 × 10-12 (par jambe) » → {series, bas, haut} */
+function fourchette(pres){
+  const m = /(\d+)\s*[×xX*]\s*(\d+)\s*(?:-|–|—|à)\s*(\d+)/.exec(String(pres||''));
+  if(!m) return null;
+  const f = {series:+m[1], bas:+m[2], haut:+m[3]};
+  return (f.bas>0 && f.haut>=f.bas) ? f : null;
+}
+function fr(x){ return String(Math.round(x*100)/100).replace('.', ','); }
+/* Une charge à l'écran : « 17,5 » plutôt que « 17.5 », le texte libre tel quel. */
+function kgAff(raw){ const n=nombre(raw); return n!==null ? fr(n) : esc(String(raw===null||raw===undefined?'':raw).trim()||'?'); }
+/* « 100 kg · 9 · 9 · 6 » quand la charge est la même partout, sinon série par série. */
+function seriesAff(series){
+  const ch=[...new Set(series.map(s=>charge(s.kg)).filter(Boolean))];
+  const reps=s=>esc(s.reps!==null&&s.reps!==undefined&&String(s.reps).trim()!=='' ? String(s.reps).trim() : '?');
+  if(ch.length===1) return `${kgAff(ch[0])}${nombre(ch[0])!==null?' kg':''} · ${series.map(reps).join(' · ')}`;
+  return series.map(s=>`${kgAff(s.kg)} × ${reps(s)}`).join(' · ');
+}
+
+/* series : [{kg, reps}] dans l'ordre des séries (valeurs brutes, texte ou nombre).
+   f : la fourchette (ou null). requis : séries à faire (sinon celles de la fourchette).
+   Une charge laissée vide après une série chargée est lue comme la même charge :
+   beaucoup ne retapent pas le poids à chaque série. */
+function verdict(series, f, requis){
+  let derniere = '';
+  const faites = [];
+  (series||[]).forEach(s=>{
+    const reps = nombre(s && s.reps);
+    let kg = charge(s && s.kg);
+    if(kg==='' && derniere!=='') kg = derniere;
+    if(kg!=='') derniere = kg;
+    if(reps!==null && reps>0) faites.push({kg, reps});
+  });
+  const out = {etat:'vide', charge:null, chargeNum:null, faites, toutesEnHaut:false, sousBas:false,
+               plusieursCharges:false, f:f||null, requis:0};
+  if(!faites.length) return out;
+  const charges = [...new Set(faites.map(s=>s.kg).filter(k=>k!==''))];
+  out.plusieursCharges = charges.length>1;
+  out.requis = requis || (f && f.series) || faites.length;
+  if(f){
+    out.toutesEnHaut = !out.plusieursCharges && faites.length>=out.requis && faites.every(s=>s.reps>=f.haut);
+    out.sousBas = faites.some(s=>s.reps<f.bas);
+  }
+  // Charge de référence : la seule ; sinon la plus lourde avec laquelle le bas de la
+  // fourchette est atteint ; sinon la plus légère (même choix que l'appli de Philippe).
+  let ref = '';
+  if(charges.length===1) ref = charges[0];
+  else if(charges.length>1){
+    const nums = charges.map(nombre);
+    if(nums.every(v=>v!==null)){
+      const ok = faites.filter(s=>!f || s.reps>=f.bas).map(s=>nombre(s.kg)).filter(v=>v!==null);
+      ref = String(ok.length ? Math.max(...ok) : Math.min(...nums));
+    } else {
+      const compte = {}; faites.forEach(s=>{ if(s.kg!=='') compte[s.kg]=(compte[s.kg]||0)+1; });
+      ref = Object.keys(compte).sort((a,b)=>compte[b]-compte[a])[0];
+    }
+  }
+  out.charge = ref;
+  out.chargeNum = nombre(ref);
+  out.etat = out.toutesEnHaut ? 'monter' : (out.plusieursCharges ? 'unifier' : 'garder');
+  return out;
+}
+
+/* Ce qui a bougé entre deux fois du même exercice, et si la règle a été suivie.
+   sens : 'charge+', 'charge-', 'reps+', 'reps-', '=' ; regle : null, 'tot' (monté sans
+   avoir le haut partout), 'pasMonte' (le haut partout, et la charge n'a pas bougé). */
+function transition(avant, apres){
+  if(!avant || !apres || avant.etat==='vide' || apres.etat==='vide') return null;
+  const a = avant.chargeNum, b = apres.chargeNum;
+  const r = {sens:'=', regle:null};
+  if(a!==null && b!==null && b>a){ r.sens='charge+'; if(avant.etat!=='monter') r.regle='tot'; return r; }
+  if(a!==null && b!==null && b<a){ r.sens='charge-'; return r; }
+  if(a===null || b===null){ if(avant.charge!==apres.charge && avant.charge && apres.charge){ r.sens='autre'; return r; } }
+  const sa = avant.faites.reduce((x,s)=>x+s.reps,0), sb = apres.faites.reduce((x,s)=>x+s.reps,0);
+  r.sens = sb>sa ? 'reps+' : (sb<sa ? 'reps-' : '=');
+  if(avant.etat==='monter' && !apres.plusieursCharges) r.regle='pasMonte';
+  return r;
+}
+
+/* La phrase « Aujourd'hui », à partir du verdict de la dernière fois. */
+function consigne(v, f){
+  if(!v || v.etat==='vide'){
+    return f ? `Première fois : trouve une charge qui te fait faire entre ${f.bas} et ${f.haut} répétitions, en gardant 2 répétitions en réserve.`
+             : `Première fois : trouve ta charge en gardant 2 répétitions en réserve.`;
+  }
+  const kg = v.chargeNum!==null ? `<b>${fr(v.chargeNum)} kg</b>` : (v.charge ? `<b>${esc(v.charge)}</b>` : 'la même charge');
+  if(v.chargeNum===0 && v.etat!=='monter'){
+    if(v.sousBas && f) return `Au poids du corps : essaie de revenir dans ta fourchette, ${f.bas} à ${f.haut} répétitions, sur chaque série.`;
+    return `Au poids du corps : essaie de faire une répétition de plus sur au moins une série.`;
+  }
+  if(v.etat==='monter'){
+    return v.chargeNum===0
+      ? `Tu as fait ${f.haut} à chaque série : <b>ajoute un peu de lest</b>, sur toutes tes séries.`
+      : `Tu as fait ${f.haut} à chaque série : <b>monte la charge</b> du plus petit cran possible, sur toutes tes séries.`;
+  }
+  if(v.etat==='unifier') return `Tes charges changeaient d'une série à l'autre. Aujourd'hui, garde ${kg} sur toutes tes séries.`;
+  if(v.sousBas && f) return `Garde ${kg} et essaie de revenir dans ta fourchette, ${f.bas} à ${f.haut} répétitions, sur chaque série.`;
+  return `Garde ${kg} et essaie de faire une répétition de plus sur au moins une série.`;
+}
+
+function esc(s){
+  return String(s===null||s===undefined?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+const Regle = {nombre, charge, fourchette, verdict, transition, consigne, fr, esc, kgAff, seriesAff};
+window.SuiviPlus = {Regle};
+
+/* =====================================================================
+   DANS LES APPLIS CLIENTS (modèle « classique » : PROGRAMME, getKey, currentWeek)
+   ===================================================================== */
+/* Les applis déclarent leurs variables au niveau global (const, let, function) : on les
+   lit directement, chaque fois derrière un typeof pour ne rien casser si elles manquent. */
+function appliClassique(){
+  return typeof PROGRAMME==='object' && !!PROGRAMME && typeof getKey==='function' &&
+         typeof SESSIONS!=='undefined' && Array.isArray(SESSIONS) && typeof currentWeek==='number' &&
+         typeof updateRef==='function' && !!document.querySelector('[id^="ref-"]');
+}
+
+function demarrerAppli(){
+  if(!appliClassique()) return;
+  const NB = typeof NB_SEMAINES==='number' ? NB_SEMAINES : 12;
+  const PREMIERE = typeof PREMIERE_SEMAINE==='number' ? PREMIERE_SEMAINE : 1;
+  const semaine = () => currentWeek;
+  const vu = (sid,ei,w) => { try{ return typeof exoVu==='function' ? exoVu(sid,ei,w) : PROGRAMME[sid].exos[ei]; }catch(e){ return PROGRAMME[sid].exos[ei]; } };
+  const lire = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+
+  function seriesDe(sid,ei,w){
+    const exo = vu(sid,ei,w), out = [];
+    const n = Math.max(exo.series||0, PROGRAMME[sid].exos[ei].series||0, 1);
+    for(let s=1;s<=n;s++){
+      const kg = lire(getKey(sid,ei,s,'kg',w)), reps = lire(getKey(sid,ei,s,'reps',w));
+      if((kg!==null && kg!=='') || (reps!==null && reps!=='')) out.push({kg, reps});
+    }
+    return out;
+  }
+  // Même exercice que celui affiché cette semaine (un exercice remplacé en cours de cycle
+  // ne se compare pas à l'ancien), et déjà commencé (des).
+  function memeExo(sid,ei,w,ref){
+    const e = PROGRAMME[sid].exos[ei];
+    if(e.des && w<e.des) return false;
+    return vu(sid,ei,w).nom === ref;
+  }
+  function derniereFois(sid,ei){
+    const cw = semaine(), nom = vu(sid,ei,cw).nom;
+    for(let w=cw-1; w>=PREMIERE; w--){
+      if(!memeExo(sid,ei,w,nom)) continue;
+      const series = seriesDe(sid,ei,w);
+      if(series.some(s=>Regle.nombre(s.reps)!==null)) return {w, series};
+    }
+    return null;
+  }
+
+  /* ---------- Styles (couleurs de l'appli) ---------- */
+  const st = document.createElement('style');
+  st.textContent = `
+  .plus-guide{margin:0 14px 8px;padding:7px 10px;border-left:2px solid var(--muted2,#333);background:rgba(240,237,232,0.025);border-radius:0 3px 3px 0;font-size:11px;line-height:1.45;color:var(--white,#f0ede8)}
+  .plus-guide .pg-k{display:block;font-size:8.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted,#777);margin-bottom:1px}
+  .plus-guide .pg-l + .pg-l{margin-top:5px}
+  .plus-guide b{font-weight:500;color:var(--white,#f0ede8)}
+  .plus-guide.up{border-left-color:var(--green,#3eb87a)}
+  .plus-guide.up .pg-obj .pg-k{color:var(--green,#3eb87a)}
+  .plus-guide.warn{border-left-color:var(--gold,#c9a84c)}
+  .plus-guide.warn .pg-obj .pg-k{color:var(--gold,#c9a84c)}
+  .plus-chip{display:inline-block;margin-top:6px;margin-left:4px;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px;background:rgba(240,237,232,0.05);color:var(--white,#f0ede8);border:1px solid var(--border,#1e1e1e);cursor:pointer}
+  .plus-chip:active{transform:scale(0.94)}
+  .plus-voile{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center}
+  .plus-feuille{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--dark,#111);border-top:1px solid var(--border,#1e1e1e);border-radius:10px 10px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));color:var(--white,#f0ede8);font-family:'DM Sans',sans-serif}
+  .plus-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+  .plus-sur{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--red,#e63232)}
+  .plus-titre{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em;line-height:1.1}
+  .plus-fermer{background:none;border:1px solid var(--border,#1e1e1e);color:var(--white,#f0ede8);border-radius:50%;width:32px;height:32px;font-size:18px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .plus-graph{width:100%;height:auto;display:block;margin:4px 0 12px}
+  .plus-ligne{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--border,#1e1e1e);font-size:12px}
+  .plus-ligne .pl-w{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0.05em;color:var(--muted,#777);width:30px;flex:0 0 auto}
+  .plus-ligne .pl-s{flex:1;font-variant-numeric:tabular-nums}
+  .plus-ligne .pl-t{font-size:10px;letter-spacing:0.06em;white-space:nowrap}
+  .pl-up{color:var(--green,#3eb87a)} .pl-down{color:var(--red,#e63232)} .pl-eq{color:var(--muted,#777)} .pl-warn{color:var(--gold,#c9a84c)}
+  .plus-vide{font-size:12px;color:var(--muted,#777);padding:10px 0}
+  `;
+  document.head.appendChild(st);
+
+  /* ---------- « Aujourd'hui » sous chaque exercice ---------- */
+  function majGuide(sid,ei){
+    const ref = document.getElementById(`ref-${sid}-e${ei}`);
+    if(!ref) return;
+    let el = document.getElementById(`plus-${sid}-e${ei}`);
+    if(!el){ el = document.createElement('div'); el.id = `plus-${sid}-e${ei}`; el.className = 'plus-guide'; ref.insertAdjacentElement('afterend', el); }
+    const cw = semaine(), exo = vu(sid,ei,cw);
+    const e0 = PROGRAMME[sid].exos[ei];
+    if(e0.des && cw<e0.des){ el.style.display='none'; return; }
+    el.style.display = '';
+    const f = Regle.fourchette(exo.pres);
+    const d = derniereFois(sid,ei);
+    let html = '', cls = '';
+    if(!d){
+      if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}en gardant 2 répétitions en réserve.</div>`;
+      else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
+    } else {
+      const v = Regle.verdict(d.series, f, exo.series);
+      // La ligne de l'appli montre déjà la semaine d'avant ; on ne répète que si elle est vide.
+      if(!ref.textContent.trim() || d.w!==cw-1){
+        html += `<div class="pg-l"><span class="pg-k">La dernière fois · semaine ${d.w}</span>${seriesAff(d.series)}</div>`;
+      }
+      html += `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(v,f)}</div>`;
+      cls = v.etat==='monter' ? 'up' : ((v.etat==='unifier' || v.sousBas) ? 'warn' : '');
+    }
+    el.className = 'plus-guide' + (cls ? ' '+cls : '');
+    el.innerHTML = html;
+  }
+  function majTous(){ SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((_,ei)=>{ try{ majGuide(sid,ei); }catch(e){} })); }
+
+  const origRef = window.updateRef;
+  if(typeof origRef==='function'){
+    window.updateRef = function(sid,ei){
+      const r = origRef.apply(this, arguments);
+      try{ majGuide(sid,ei); }catch(e){}
+      return r;
+    };
+  }
+
+  /* ---------- « Courbe » : l'historique d'un exercice ---------- */
+  function historique(sid,ei){
+    const cw = semaine(), nom = vu(sid,ei,cw).nom, out = [];
+    for(let w=PREMIERE; w<=NB; w++){
+      if(!memeExo(sid,ei,w,nom)) continue;
+      const series = seriesDe(sid,ei,w);
+      if(!series.some(s=>Regle.nombre(s.reps)!==null)) continue;
+      const exo = vu(sid,ei,w);
+      out.push({w, series, v:Regle.verdict(series, Regle.fourchette(exo.pres), exo.series)});
+    }
+    for(let i=1;i<out.length;i++) out[i].t = Regle.transition(out[i-1].v, out[i].v);
+    return out;
+  }
+  function graphe(h){
+    const pts = h.filter(x=>x.v.chargeNum!==null);
+    if(pts.length<2) return '';
+    const W=320, H=150, g0=34, d0=12, h0=18, b0=26;
+    const ks = pts.map(p=>p.v.chargeNum);
+    let lo = Math.min(...ks), hi = Math.max(...ks);
+    const emp = Math.max(hi-lo, Math.max(2.5, hi*0.08));
+    const mid = (hi+lo)/2; lo = mid-emp/2; hi = mid+emp/2;
+    const x = i => g0 + (pts.length===1 ? (W-g0-d0)/2 : i*(W-g0-d0)/(pts.length-1));
+    const y = k => h0 + (hi-k)*(H-h0-b0)/(hi-lo);
+    let s = `<svg class="plus-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Charge par semaine">`;
+    [hi, (hi+lo)/2, lo].forEach(k=>{ s += `<line x1="${g0}" x2="${W-d0}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" stroke-opacity="0.08"/><text x="${g0-6}" y="${y(k)+3}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.45">${fr(Math.round(k*2)/2)}</text>`; });
+    s += `<polyline fill="none" stroke="var(--red,#e63232)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p,i)=>`${x(i)},${y(p.v.chargeNum)}`).join(' ')}"/>`;
+    pts.forEach((p,i)=>{
+      const top = p.v.etat==='monter';
+      s += `<circle cx="${x(i)}" cy="${y(p.v.chargeNum)}" r="${top?4.5:3.5}" fill="${top?'var(--green,#3eb87a)':'var(--red,#e63232)'}" stroke="var(--dark,#111)" stroke-width="1.5"/>`;
+      s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">S${p.w}</text>`;
+    });
+    return s + `</svg>`;
+  }
+  function libelle(t){
+    if(!t) return '';
+    if(t.regle==='tot') return `<span class="pl-t pl-warn">monté trop tôt</span>`;
+    if(t.regle==='pasMonte') return `<span class="pl-t pl-warn">pouvait monter</span>`;
+    return ({'charge+':'<span class="pl-t pl-up">charge ↑</span>','reps+':'<span class="pl-t pl-up">reps ↑</span>',
+             'charge-':'<span class="pl-t pl-down">charge ↓</span>','reps-':'<span class="pl-t pl-down">reps ↓</span>',
+             '=':'<span class="pl-t pl-eq">=</span>'})[t.sens] || '';
+  }
+  function ouvrirCourbe(sid,ei){
+    const cw = semaine(), exo = vu(sid,ei,cw), h = historique(sid,ei);
+    const f = Regle.fourchette(exo.pres);
+    const voile = document.createElement('div');
+    voile.className = 'plus-voile';
+    let lignes = h.slice().reverse().map(x=>{
+      const txt = seriesAff(x.series);
+      const top = x.v.etat==='monter' ? ' <span class="pl-t pl-up">haut partout</span>' : '';
+      return `<div class="plus-ligne"><span class="pl-w">S${x.w}</span><span class="pl-s">${txt}${top}</span>${libelle(x.t)}</div>`;
+    }).join('');
+    if(!h.length) lignes = `<div class="plus-vide">Pas encore de série notée sur cet exercice.</div>`;
+    voile.innerHTML = `<div class="plus-feuille" role="dialog" aria-modal="true" aria-label="Courbe">
+      <div class="plus-tete"><div><div class="plus-sur">Courbe${f?` · ${f.bas} à ${f.haut} reps`:''}</div><div class="plus-titre">${esc(exo.nom)}</div></div>
+      <button class="plus-fermer" type="button" aria-label="Fermer">×</button></div>
+      ${graphe(h)}${lignes}</div>`;
+    const fermer = ()=>{ voile.remove(); document.removeEventListener('keydown', echap); };
+    const echap = e=>{ if(e.key==='Escape') fermer(); };
+    voile.addEventListener('click', e=>{ if(e.target===voile) fermer(); });
+    voile.querySelector('.plus-fermer').addEventListener('click', fermer);
+    document.addEventListener('keydown', echap);
+    document.body.appendChild(voile);
+  }
+  function boutonsCourbe(){
+    SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((_,ei)=>{
+      // L'élément de la prescription n'a pas d'id dans les applis les plus anciennes : on le cherche dans la carte de l'exo.
+      const ref = document.getElementById(`ref-${sid}-e${ei}`), carte = ref && ref.closest('.exo-card');
+      const pres = document.getElementById(`pres-${sid}-e${ei}`) || (carte && carte.querySelector('.exo-prescription'));
+      if(!pres || !pres.parentElement || document.getElementById(`courbe-${sid}-e${ei}`)) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'plus-chip'; b.id = `courbe-${sid}-e${ei}`; b.textContent = 'Courbe';
+      b.addEventListener('click', ()=>ouvrirCourbe(sid,ei));
+      pres.parentElement.appendChild(b);
+    }));
+  }
+
+  boutonsCourbe();
+  majTous();
+  window.SuiviPlus.appli = {majTous, ouvrirCourbe, historique};
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ()=>setTimeout(demarrerAppli,0));
+else setTimeout(demarrerAppli,0);
+})();
