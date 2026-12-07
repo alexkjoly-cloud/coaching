@@ -719,6 +719,8 @@ const K = cle => CLIENT_ID + '-' + cle;
 // 22/11 : technique revue après les correctifs d'Alexandre, d'où les charges en baisse à partir du
 // 10-11/11 (toutes les séances refaites comme ça en S5). Les PR repartent de la S5 : ceux d'avant
 // ont été faits avec l'ancienne technique, il n'a pas à les battre. Les semaines 1 à 4 gardent les leurs.
+// 07/12 : leg extension, nouvelle machine (Life Fitness au lieu de la Hammer) dès la S7, sa note du 01/12 :
+// depuis:7, records et référence repartent de la S7 (avant : depuis:2, changement de machine en S2).
 const PR_DEPUIS = 5;
 const PROGRAMME = {
   'upperA': {
@@ -745,7 +747,7 @@ const PROGRAMME = {
       {nom:'Soulevé de terre roumain', series:3, target:"Ischios et fessiers · RIR 1-2 · 4 à 5 min · Genoux à peine fléchis et figés, barre collée aux cuisses, tu t&rsquo;arrêtes avant que le bas du dos s&rsquo;arrondisse. Semaine 1 léger : il donne de grosses courbatures", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Leg curl assis', series:3, target:"Ischios · RIR 0-1 · 2 à 3 min · Bassin calé contre le dossier, tu contrôles la remontée", pres:'3 × 8-12', repos:'2,5 min'},
       {nom:'Fente à la Smith, pied arrière surélevé (par jambe)', series:3, target:"Fessiers et quadriceps · RIR 1-2 · 3 à 4 min · Pied avant loin du banc, buste penché en avant : c&rsquo;est ce qui met le fessier en étirement. Tu enchaînes les deux jambes, le repos se prend après", pres:'3 × 8-12', repos:'3,5 min'},
-      {nom:'Leg extension, siège reculé', series:3, target:"Quadriceps · RIR 0-1 · 2 à 3 min · Siège reculé au maximum : la hanche moins fléchie, le droit fémoral travaille mieux", pres:'3 × 10-15', repos:'2,5 min', depuis:2},
+      {nom:'Leg extension, siège reculé', series:3, target:"Quadriceps · RIR 0-1 · 2 à 3 min · Siège reculé au maximum : la hanche moins fléchie, le droit fémoral travaille mieux", pres:'3 × 10-15', repos:'2,5 min', depuis:7},
       {nom:'Abduction à la machine', series:2, target:"Moyen fessier · RIR 0-1 · 2 min · Tu ouvres sans élan et tu tiens une seconde en position ouverte", pres:'2 × 12-15', repos:'2 min'},
       {nom:'Adducteurs à la machine', series:3, target:"Adducteurs · RIR 0-1 · 2 min · Ouverture maximale au départ, tu refermes sans élan. Souvent la même machine que l&rsquo;abduction, tu enchaînes", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Mollets debout à la machine', series:3, target:"Mollets · RIR 0-1 · 2 min · Une seconde de pause en bas, talons au plus bas", pres:'3 × 10-15', repos:'2 min'},
@@ -775,7 +777,7 @@ const PROGRAMME = {
       {nom:'Hip thrust (machine ou barre)', series:3, target:"Fessiers · RIR 1-2 · 4 à 5 min · Menton rentré, tibias verticaux en haut, tu bloques une seconde en serrant. Toujours le même matériel", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Presse à cuisses', series:3, target:"Quadriceps et fessiers · RIR 1-2 · 4 à 5 min · Pieds au milieu de la plateforme, largeur de bassin, le bas du dos ne décolle jamais", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Leg curl assis', series:3, target:"Ischios · RIR 0-1 · 2 à 3 min · Bassin calé contre le dossier, tu contrôles la remontée", pres:'3 × 8-12', repos:'2,5 min'},
-      {nom:'Leg extension, siège reculé', series:3, target:"Quadriceps · RIR 0-1 · 2 à 3 min · Siège reculé au maximum : la hanche moins fléchie, le droit fémoral travaille mieux", pres:'3 × 10-15', repos:'2,5 min', depuis:2},
+      {nom:'Leg extension, siège reculé', series:3, target:"Quadriceps · RIR 0-1 · 2 à 3 min · Siège reculé au maximum : la hanche moins fléchie, le droit fémoral travaille mieux", pres:'3 × 10-15', repos:'2,5 min', depuis:7},
       {nom:'Extension lombaire (machine ou banc à 45°)', series:3, target:"Bas du dos · RIR 1-2 · 2 à 3 min · Tu descends en enroulant le dos et tu remontes en le déroulant, sans à-coup. Tu t&rsquo;arrêtes à l&rsquo;alignement, jamais au-delà. Toujours le même matériel, et léger la semaine 1", pres:'3 × 10-15', repos:'2,5 min'},
       {nom:'Mollets assis', series:3, target:"Soléaire · RIR 0-1 · 2 min · Une seconde de pause en bas, talons au plus bas", pres:'3 × 12-15', repos:'2 min'},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},

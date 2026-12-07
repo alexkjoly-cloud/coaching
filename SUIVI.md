@@ -732,6 +732,31 @@ Idées reprises de la méthode Hersovyac, passées au filtre de `methode-alex` :
   liste avec `des:7` (cachés avant la S7).
 - Bloc suivant (S11, 21/12) proposé : pecs à 12 séries, 2e créneau bras. À construire.
 
+### Franz · semaine 7 · bilan complété le 06-07/12
+
+5 séances sur 5, toutes le soir (19 h-21 h 30). **Sommeil 4 (8) · énergie 5 (9) · fatigue 6 (6) ·
+nutrition 6 (8).** *« Séances difficiles avec peu d'énergie mais j'ai donné le maximum. »* Upper B :
+biceps et pecs courbaturés, peu de force sur les tirages. Tour de taille mesuré, **inchangé**.
+Poids et calories dans la Sheet : poids plat sur la semaine, une seule semaine → **on garde 3 290**.
+Perfs : la plupart **stables**, pas de chute. En hausse : incliné en premier 8-8-6 → 9-9-6, rowing
+prise serrée, presse, hip thrust, extension lombaire, pec fly, presse pieds hauts. En baisse : tirage
+vertical (8-8), tractions, curl, abduction, adducteurs.
+→ **Arbre : récup mauvaise, mais perfs qui tiennent : on ne touche pas au volume cette semaine.**
+Si le sommeil reste bas en S8 et que les gros exercices baissent : on retire la 3e série sur
+couché, incliné, tractions, RDL et les deux presses (règle déjà écrite au 23/11). Cause du sommeil
+à lui demander.
+Haussements 80 × 10-10-10 deux fois (Smith mercredi, **barre libre samedi**, « comme préconisé »)
+→ un cran. Rear delt Upper A 15-15-15 → un cran. Mollets debout 15-15-15 aux deux séances (60 mardi,
+70 samedi) → 70 le mardi, un cran au samedi.
+Leg extension : **nouvelle machine dès la S7** (Life Fitness au lieu de la Hammer, 42,5) →
+`depuis:7` dans l'appli, références et records repartent de la S7.
+Rowing appui poitrine : baissé (120 lundi, 100 samedi), *« je sentais trop l'arrière et pas les
+trapèzes »* : la cible de l'exercice est le haut du dos et l'arrière d'épaule, à lui réexpliquer.
+Toujours deux charges différentes selon le jour, question des machines sans réponse.
+Saisie : rear delt du samedi, série 1 = la valeur tapée par erreur le 30/11 dans le mauvais onglet.
+Latérales du samedi à 20 kg au lieu de 27,5, sans explication. Il a changé l'ordre de fin du Lower B
+(latérales, mollets, lombaires) : sans incidence. Relevé de jambes toujours sans haltère.
+
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
 Elles repartaient toujours en semaine 1 : c'est ce qui a fait noter Jean et Alexia
