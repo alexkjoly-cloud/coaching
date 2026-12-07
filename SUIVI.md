@@ -757,6 +757,21 @@ Saisie : rear delt du samedi, série 1 = la valeur tapée par erreur le 30/11 da
 Latérales du samedi à 20 kg au lieu de 27,5, sans explication. Il a changé l'ordre de fin du Lower B
 (latérales, mollets, lombaires) : sans incidence. Relevé de jambes toujours sans haltère.
 
+**Message envoyé par Alexandre le 07/12** (sa version, à partir de la mienne). Ce qu'il a changé :
+- **Sommeil** : pas de questions sur la cause, une consigne. *« Il va falloir que tu reprennes un bon
+  rythme, ça va tout niquer, force-toi à dormir à la même heure. »*
+- **Nutrition 6/10** : *« va falloir être plus rigoureux là aussi »*, pas de question non plus.
+- 🔑 **Rowing appui poitrine coudes ouverts, décision d'Alexandre** : il reprend sa charge d'avant,
+  **mais s'il sent vraiment mieux le muscle plus léger, il peut rester plus léger**. La progression
+  se fait alors autrement que par la charge : **temps de repos, tempo, une seconde de pause en
+  contraction**. ⚠️ C'est une exception à la double progression stricte, choisie par Alexandre pour
+  cet exercice : à ne pas « corriger » au prochain bilan. Lire la progression sur ces paramètres
+  (et sur sa note de séance) s'il garde la charge basse.
+- **Vacuum** : *« fais-le ou tu vas te retrouver comme un zgeg le jour J »*.
+- 🗣️ **Sa voix avec Franz** : plus directe et plus familière que mes brouillons. Des consignes plutôt
+  que des questions ouvertes, de l'argot, des majuscules pour insister, de l'humour qui pique. À
+  reprendre dans les prochains messages.
+
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
 Elles repartaient toujours en semaine 1 : c'est ce qui a fait noter Jean et Alexia
