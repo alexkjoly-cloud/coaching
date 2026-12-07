@@ -56,7 +56,10 @@ L'espace coach (`coach.html`) affiche les mêmes chiffres : il utilise le même 
     repartent de là, et la 1re semaine d'un programme sert à caler les charges ;
   - un exo sur une nouvelle machine ou une nouvelle version : `depuis:N` sur l'exo (avec
     `avant:{…}` si le nom change) ;
-  - les séries qui comptent quand la dernière est facultative : `min:N` ou `decide:N` ;
+  - `min:N` : le nombre de séries à faire (la dernière est facultative), et toutes celles
+    qui sont notées comptent pour la règle (appli de Philippe) ;
+  - `decide:N` : seules les N premières séries décident de la montée, la suivante est en
+    plus (appli d'Alexandre, comme son badge « Monte la charge ») ;
   - **une exception décidée par Alexandre** sur un exo : `exception:"…"`, écrite pour le
     client (« Aujourd'hui » l'affiche à la place de la règle ; l'outil de bilan ne la compte
     plus comme une faute et la rappelle en tête du rapport).

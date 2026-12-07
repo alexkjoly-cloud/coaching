@@ -71,27 +71,47 @@ Utilisé par `coach.html` et par `bilan.js` : les deux voient les mêmes chiffre
 
 - **Repos réels** : l'écart entre les heures de saisie de deux séries qui se suivent
   (colonne MAJ, à la minute près). Il contient la série elle-même. Moins d'une minute :
-  séries notées d'un coup, non mesurable. Plus de 15 min : écarté. Écourté sous 70 % du
-  repos prescrit dans l'appli, long au-dessus de 150 % (comme l'onglet de Franz).
-- **Durée d'une séance** : le plus gros groupe de séries notées à moins de 30 min
-  d'intervalle ; une série notée des heures plus tard ne l'allonge pas.
+  séries notées d'un coup, non mesurable. Une série tapée à la même minute qu'une autre
+  série de la séance, ou que la note, a été notée en retard : écart écarté. Plus de 15 min :
+  écarté. Écourté sous 70 % du repos prescrit dans l'appli, long au-dessus de 150 %
+  (comme l'onglet de Franz).
+- **Jour et durée d'une séance** : le groupe de saisies sans trou de plus de 75 min (une
+  longue pause ne coupe pas la séance) ; un paquet tapé d'un coup (tout en moins de 2 min,
+  le lendemain par exemple) ne l'emporte pas sur des séries notées en direct. C'est ce jour
+  qui sert partout (ordre des séances, saisie douteuse, fois d'avant, semaine en cours).
 - **Lecture des programmes** : les constantes de l'appli (`PROGRAMME`, `BLOCS`, `PROG_…`,
-  `PLAN`, `PR_DEPUIS`…) sont relues telles quelles, puis parcourues : tout objet qui a un
-  tableau `exos` est une séance (programme simple, blocs de Philippe, blocs et variantes par
-  club d'Alexandre, `base_club`). Si une appli ne s'y prête pas, lecture par motifs.
+  `PLAN`, `PR_DEPUIS`…) sont relues telles quelles, avec les instructions de premier niveau
+  qui les complètent (un bloc ajouté par une fonction appelée tout de suite, la boucle qui
+  crée les variantes par club), puis parcourues : tout objet qui a un tableau `exos` est une
+  séance. Rien qui touche à la page, au stockage, au réseau ou à une fonction de l'appli
+  n'est exécuté (le moteur tourne aussi dans l'espace coach, sur le même site que les
+  applis). Chaque semaine se lit avec la version de son bloc (fourchette, séries). Si une
+  appli ne s'y prête pas, lecture par motifs.
+- **Clubs** (appli d'Alexandre) : une séance par club (`base_club`), nommée avec son club
+  (« 1 · Torse A · Bron »). Jamais de comparaison d'un club à l'autre : autres machines,
+  charges notées à part.
+- **`min` et `decide`** : `min:N` = séries à faire, toutes celles notées comptent (Philippe) ;
+  `decide:N` = seules les N premières décident de la montée (Alexandre, comme son badge).
 - **Début de bloc** : `desDe:N` (programme en blocs) ou `PR_DEPUIS = N` (technique revue)
   dans l'appli. À travers un début de bloc, la règle ne se juge pas et la tendance
   repart de là. La 1re semaine d'un programme (`1`, `desDe`, `PREMIERE_SEMAINE`) est une
-  semaine de calage : une montée juste après n'est pas une faute.
+  semaine de calage : une montée juste après n'est pas une faute. Un bloc qui garde le nom
+  du précédent (copie pour changer deux exos) continue le même programme.
+- **La fois d'avant** : dans la même séance, comme le guide de l'appli. La première fois dans
+  une séance se compare à une autre séance du même club, à titre indicatif (pas de faute de
+  règle). Une saisie douteuse (un seul exo, le même jour qu'une autre séance) n'est ni
+  comparée ni prise comme référence.
 - **Exo changé** : `depuis:N` sur un exo (nouvelle machine, même nom ou non) : ses
   comparaisons repartent de la semaine N, la baisse de charge n'est pas une baisse.
 - **Exception** : `exception:"…"` sur un exo (décision d'Alexandre) : pas de jugement de la
   règle de charge, rappel en tête du rapport, « Aujourd'hui » affiche la consigne.
-- **Charges différentes** : la référence est la plus lourde qui a atteint le bas de la
-  fourchette, ou la plus légère pour un client marqué `unifier:'legere'` dans `CLIENTS`
-  (Philippe, comme son appli depuis le 07/12).
-- **Série notée un autre jour** que le reste de sa séance (plus de 6 h avant ou après) :
-  signalée, sa valeur vient peut-être d'une autre séance.
+- **Charges différentes** : la référence des comparaisons est la plus lourde qui a atteint
+  le bas de la fourchette (une montée partielle reste une montée : « monté de 10 kg sur 2
+  séries sur 3 »). La charge conseillée pour la prochaine fois est la même, ou la plus
+  légère pour un client marqué `unifier:'legere'` dans `CLIENTS` (Philippe, comme son
+  appli depuis le 07/12). Les répétitions se comparent sur les séries communes.
+- **Série notée un autre jour** que sa séance : notée avant, sans doute une autre séance
+  (mauvais onglet) ; notée après coup, un rattrapage de mémoire. Signalée dans les deux cas.
 - **Tendance du bloc** : chaque exo fait au moins deux fois sur les 4 dernières semaines
   du bloc, première fois contre dernière (charge, sinon répétitions moyennes). La
   majorité monte (60 %) : « ça monte » ; la moitié stagne ou baisse : « ça stagne ».
@@ -102,8 +122,15 @@ Utilisé par `coach.html` et par `bilan.js` : les deux voient les mêmes chiffre
   début de la cible écrite dans l'appli (premier muscle = 1, second = 0,5).
 - **Poids** : pente des 4 dernières semaines du bilan, comparée à `gainMin`/`gainMax`
   quand l'appli en a.
-- **Notes** : une note qui nomme l'exo (« leg curl ») et parle de machine, de salle ou de
-  remplacement est rattachée à l'exo ; l'écart n'est alors plus compté comme un signal.
+- **Notes** : une phrase qui nomme l'exo (ses deux premiers mots, un mot précis, une
+  abréviation comme « rdl », « rehaussement » pour les haussements) est rattachée à l'exo.
+  Si la partie de la phrase qui en parle dit un autre matériel ou un autre lieu (machine
+  cassée, barre libre au lieu de la Smith, « pas à la Smith mais… »), ou une
+  technique, une prise, un réglage revus : la comparaison ne vaut pas, cette fois-ci et la
+  suivante, la tendance repart après, et sur un autre matériel pas de « prêt à monter ».
+- **Signaux** (tour, cartes de l'espace coach) : la dernière fois de chaque exo encore au
+  programme (pas d'un bloc terminé, pas retiré de sa séance) ; une comparaison qui ne vaut
+  pas (nouvelle machine, note, nouveau bloc, autre séance) n'en donne aucun.
 - **Yo-yo** (idée Hersovyac) : au moins 3 changements de sens sur les dernières fois.
 
 ## `espace-coach.gs`

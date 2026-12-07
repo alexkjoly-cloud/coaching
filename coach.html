@@ -526,21 +526,30 @@ function rendreClient(c, r){
 
 function puces(e){
   const out=[], v=e.v, tr=e.tr;
-  if(v.etat==='monter') out.push(`<span class="chip up">haut partout · prêt à monter</span>`);
-  if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
+  if(v.etat==='monter' && !e.exception) out.push(`<span class="chip up">haut partout · prêt à monter${e.noteMateriel?' (autre matériel : à confirmer)':''}</span>`);
+  if(v.etat==='unifier') out.push(`<span class="chip warn">plusieurs charges${v.conseil!==null&&v.conseil!==undefined?` · une seule : ${fr(v.conseil)} kg`:''}</span>`);
   else if(v.sousBas && v.f) out.push(`<span class="chip warn">sous ${v.f.bas} reps</span>`);
   if(v.typo) out.push(`<span class="chip warn">faute de frappe sur une charge ?</span>`);
   if(tr){
     if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout${tr.incertain?' ?':''}</span>`);
     if(tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
     const s={'charge+':['up','charge ↑'],'reps+':['up','reps ↑'],'charge-':['bad','charge ↓'],'reps-':['bad','reps ↓']}[tr.sens];
-    if(s && !(tr.regle==='tot' && tr.sens==='charge+') && !tr.changement) out.push(`<span class="chip ${s[0]}">${s[1]}</span>`);
-    if(tr.changement) out.push(`<span class="chip info">nouvelle machine : références repartent</span>`);
+    // une comparaison qui ne vaut pas (nouvelle machine, changement dit dans une note) ne montre pas de sens
+    if(s && !(tr.regle==='tot' && tr.sens==='charge+') && !tr.changement) out.push(e.exception && tr.sens==='charge-' ? `<span class="chip">plus léger, comme le permet l'exception</span>` : `<span class="chip ${s[0]}">${s[1]}</span>`);
+    if(tr.changement==='depuis') out.push(`<span class="chip info">nouvelle machine : références repartent</span>`);
+    else if(tr.changement==='noteAvant') out.push(`<span class="chip info">la fois d'avant, sa note parlait d'un changement : comparaison qui ne vaut pas</span>`);
+    else if(tr.changement==='noteAilleurs') out.push(`<span class="chip info">machine changée (note d'une autre séance) : références repartent</span>`);
     else if(tr.bloc) out.push(`<span class="chip">nouveau bloc</span>`);
+    if(tr.ailleurs) out.push(`<span class="chip">comparé à une autre séance : indicatif</span>`);
   }
   if(e.exception) out.push(`<span class="chip info">exception : ${esc(e.exception.length>70?e.exception.slice(0,68)+'…':e.exception)}</span>`);
-  if(e.autreJour && e.autreJour.length) out.push(`<span class="chip warn">série ${e.autreJour.map(x=>x.serie).join(', ')} notée le ${e.autreJour.map(x=>jj(x.t)).join(', ')}</span>`);
-  if(e.noteChangement) out.push(`<span class="chip info">sa note parle d'un changement</span>`);
+  if(e.autreJour && e.autreJour.length){
+    const av=e.autreJour.filter(x=>x.avant), ap=e.autreJour.filter(x=>!x.avant);
+    if(av.length) out.push(`<span class="chip warn">série ${av.map(x=>x.serie).join(', ')} notée avant la séance (${[...new Set(av.map(x=>jj(x.t)))].join(', ')}) : autre séance ?</span>`);
+    if(ap.length) out.push(`<span class="chip warn">série ${ap.map(x=>x.serie).join(', ')} notée après coup (${[...new Set(ap.map(x=>jj(x.t)))].join(', ')})</span>`);
+  }
+  if(e.noteMateriel) out.push(`<span class="chip info">sa note : autre matériel ou autre lieu, comparaison qui ne vaut pas</span>`);
+  else if(e.noteChangement) out.push(`<span class="chip info">sa note parle d'un changement (technique, réglage)</span>`);
   else if(e.noteParle) out.push(`<span class="chip info">sa note en parle</span>`);
   return out.length ? `<div class="chips">${out.join('')}</div>` : '';
 }
@@ -549,7 +558,7 @@ function vueSeances(c, r){
   if(!ws.length) return `<div class="card vide">Aucune séance notée.</div>`;
   const wsSeances=c.seances.map(s=>s.w);
   let w=parseInt(r.s,10); if(!ws.includes(w)) w=wsSeances.length ? Math.max(...wsSeances) : ws[ws.length-1];
-  const debutW=x=>{ let s=c.seances.filter(y=>y.w===x && y.t0 && !y.doute); if(!s.length) s=c.seances.filter(y=>y.w===x && y.t0); return s.length ? new Date(Math.min(...s.map(y=>+y.t0))) : null; };
+  const debutW=x=>{ let s=c.seances.filter(y=>y.w===x && y.jour && !y.doute); if(!s.length) s=c.seances.filter(y=>y.w===x && y.jour); return s.length ? new Date(Math.min(...s.map(y=>+y.jour))) : null; };
   let h=`<nav class="semaines" id="semaines" aria-label="Semaines">${ws.map(x=>{ const d=debutW(x); return `<a class="sem" href="${esc(lien({c:c.id,s:x}))}"${x===w?' aria-current="page"':''}><b>S${x}</b><small>${d?jj(d):'bilan'}</small></a>`; }).join('')}</nav>`;
   const ses=c.seances.filter(s=>s.w===w);
   const b=c.bilans[w];
@@ -559,7 +568,7 @@ function vueSeances(c, r){
     const d0=s.debut||s.t0, d1=s.fin||s.t1;
     const date=d0 ? `${jour(d0)} · ${hm(d0)}${d1&&d1-d0>60000?` → ${hm(d1)}`:''}${s.duree>=600?` · ${dureeSeance(s.duree)}`:''}` : '';
     h+=`<div class="card"><div class="seance-t"><span class="seance-nom">${esc(labelSeance(c.id,s.sid,s.seance))}</span><span class="seance-date">${date}</span></div>`;
-    if(s.doute) h+=`<div class="chips" style="margin-bottom:6px"><span class="chip warn">un seul exo, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ?</span></div>`;
+    if(s.doute) h+=`<div class="chips" style="margin-bottom:6px"><span class="chip warn">un seul exo, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ? Ni comparé, ni pris comme référence</span></div>`;
     for(const e of exos){
       const f=e.v.f, rir=e.series.map(x=>x.rir).filter(x=>x!=='').map(repsTxt);
       const av=e.prec ? `<div class="exo-av">S${e.prec.w}${e.precAilleurs?` · ${esc(labelSeance(c.id,e.prec.s.sid,e.prec.s.seance))}`:''} : ${seriesCourt(e.prec.e.series)}</div>` : '';
@@ -579,7 +588,7 @@ function dureeSeance(sec){ const m=Math.round(sec/60); return m>=60 ? `${Math.fl
 // Repos réel : écart entre deux séries notées (à la minute près, série comprise), comparé au repos prescrit.
 function ligneRepos(e){
   const r=e.repos; if(!r) return '';
-  if(r.classe==='groupe') return `<div class="exo-av">Repos : séries notées d'un coup, pas mesurable</div>`;
+  if(r.classe==='groupe') return `<div class="exo-av">Repos : séries notées d'un coup${r.tardif?' ou en retard':''}, pas mesurable</div>`;
   if(r.med===null) return '';
   const cls={court:'color:var(--gold)',long:'color:var(--ink2)',ok:''}[r.classe||'ok']||'';
   const mot={court:' · écourté',long:' · long'}[r.classe]||'';
@@ -597,16 +606,21 @@ function spark(L){
   return `<svg class="prog-spark" viewBox="0 0 92 30" aria-hidden="true"><polyline fill="none" stroke="var(--red)" stroke-width="1.6" stroke-linejoin="round" points="${pts.map((o,i)=>`${x(i).toFixed(1)},${y(o.e.v.chargeNum).toFixed(1)}`).join(' ')}"/>
     <circle cx="${x(pts.length-1).toFixed(1)}" cy="${y(last.e.v.chargeNum).toFixed(1)}" r="2.6" fill="${last.e.v.etat==='monter'?'var(--green)':'var(--red)'}"/></svg>`;
 }
+// Une comparaison qui vaut : ni nouvelle machine, ni changement dit dans une note, ni nouveau bloc, ni autre séance.
+const vaut=tr=>!!tr && !tr.changement && !tr.bloc && !tr.ailleurs;
 function etatLigne(L){
-  const d=L.der, v=d.e.v, tr=d.e.tr, out=[];
+  const d=L.der, v=d.e.v, tr=d.e.tr, out=[], exc=!!d.e.exception;
+  if(exc) out.push(`<span class="chip info">exception</span>`);
+  if(tr && tr.changement==='depuis') out.push(`<span class="chip info">nouvelle machine</span>`);
+  else if(tr && tr.changement) out.push(`<span class="chip info">changement (note)</span>`);
   if(tr && tr.regle==='tot') out.push(`<span class="chip warn">monté trop tôt</span>`);
   if(tr && tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
-  if(v.plusieursCharges) out.push(`<span class="chip warn">plusieurs charges</span>`);
-  if(tr && tr.sens==='charge-') out.push(`<span class="chip bad">charge ↓</span>`);
+  if(!exc && v.etat==='unifier') out.push(`<span class="chip warn">plusieurs charges</span>`);
+  if(!exc && vaut(tr) && tr.sens==='charge-') out.push(`<span class="chip bad">charge ↓</span>`);
   if(L.stagne>=3) out.push(`<span class="chip">stagne · ${L.stagne} séances</span>`);
   if(L.yoyo) out.push(`<span class="chip">yo-yo</span>`);
-  if(v.etat==='monter') out.push(`<span class="chip up">prêt à monter</span>`);
-  if(!out.length && tr && (tr.sens==='charge+'||tr.sens==='reps+')) out.push(`<span class="chip up">${tr.sens==='charge+'?'charge ↑':'reps ↑'}</span>`);
+  if(!exc && v.etat==='monter' && !d.e.noteMateriel) out.push(`<span class="chip up">prêt à monter</span>`);
+  if(!out.length && vaut(tr) && (tr.sens==='charge+'||tr.sens==='reps+')) out.push(`<span class="chip up">${tr.sens==='charge+'?'charge ↑':'reps ↑'}</span>`);
   return out.slice(0,2).join(' ');
 }
 // L'arbre de décision de la méthode, sur les 4 dernières semaines, et le volume de la dernière semaine complète.
@@ -631,14 +645,27 @@ function blocTendance(c){
   }
   return h;
 }
-function priorite(L){
+// Même tri que les signaux du moteur : un exo d'un bloc terminé ou retiré du programme va dans « Le reste »,
+// une exception d'Alexandre a son groupe, une comparaison qui ne vaut pas n'est pas une baisse.
+function priorite(c, L, wCour){
   const d=L.der, v=d.e.v, tr=d.e.tr;
+  if(!A.exoActuel(c, L, wCour)) return 5;
+  if(d.e.exception) return 6;
   if(tr && (tr.regle==='tot'||tr.regle==='pasMonte')) return 0;
-  if(v.plusieursCharges) return 1;
-  if(tr && tr.sens==='charge-') return 2;
+  if(v.etat==='unifier') return 1;
+  if(vaut(tr) && tr.sens==='charge-') return 2;
   if(L.stagne>=3) return 3;
-  if(v.etat==='monter') return 4;
+  if(v.etat==='monter' && !d.e.noteMateriel) return 4;
   return 5;
+}
+// La puce d'une fois dans le détail semaine par semaine.
+function puceFois(o){
+  const t=o.e.tr; if(!t) return '';
+  if(o.e.exception) return `<span class="chip info">exception</span>`;
+  if(t.changement==='depuis') return `<span class="chip info">nouvelle machine</span>`;
+  if(t.changement) return `<span class="chip info">changement (note)</span>`;
+  const s=({'charge+':'<span class="chip up">charge ↑</span>','reps+':'<span class="chip up">reps ↑</span>','charge-':'<span class="chip bad">charge ↓</span>','reps-':'<span class="chip bad">reps ↓</span>','=':'<span class="chip">=</span>'})[t.sens]||'';
+  return s+(t.bloc?'<span class="chip">nouveau bloc</span>':'')+(t.ailleurs?'<span class="chip">autre séance</span>':'');
 }
 function vueProgression(c, r){
   const L=[...c.histo.values()].filter(x=>x.der);
@@ -652,15 +679,16 @@ function vueProgression(c, r){
   if(recents.length<L.length) h+=`<div class="vide" style="padding-top:8px">Exercices faits ces 5 dernières semaines (${recents.length} sur ${L.length}).</div>`;
   const ligne=(x,avecSeance)=>{
     const d=x.der, f=d.e.v.f;
-    const detail=x.occ.slice().reverse().map(o=>`<div class="hl"><span class="w">S${o.w}</span><span class="s">${seriesCourt(o.e.series)}</span>${o.e.tr?({'charge+':'<span class="chip up">charge ↑</span>','reps+':'<span class="chip up">reps ↑</span>','charge-':'<span class="chip bad">charge ↓</span>','reps-':'<span class="chip bad">reps ↓</span>','=':'<span class="chip">=</span>'})[o.e.tr.sens]||'':''}</div>`).join('');
+    const detail=x.occ.slice().reverse().map(o=>`<div class="hl"><span class="w">S${o.w}</span><span class="s">${seriesCourt(o.e.series)}${o.s.doute?' <span class="muted">(saisie douteuse)</span>':''}</span>${puceFois(o)}</div>`).join('');
     return `<details class="prog"><summary style="list-style:none"><div class="prog-l1"><span class="prog-nom">${esc(x.nom)}</span>${spark(x)}</div>
       <div class="prog-l2"><span>${avecSeance?`<span class="muted">${esc(labelSeance(c.id,x.sid,x.seance))} ·</span> `:''}S${d.w} : ${seriesCourt(d.e.series)}${f?` <span class="muted">(${f.bas}-${f.haut})</span>`:''}</span><span>${etatLigne(x)}</span></div></summary>
       <div class="prog-detail">${detail}</div></details>`;
   };
   if(tri==='regarder'){
-    const groupes=[[0,'La règle n’a pas été suivie'],[1,'Plusieurs charges dans la même séance'],[2,'Charge en baisse'],[3,'Stagne depuis 3 séances ou plus'],[4,'Prêt à monter la prochaine fois'],[5,'Le reste']];
+    const groupes=[[0,'La règle n’a pas été suivie'],[1,'Plusieurs charges dans la même séance'],[2,'Charge en baisse'],[3,'Stagne depuis 3 séances ou plus'],[4,'Prêt à monter la prochaine fois'],[6,'Tes exceptions (la règle de charge ne s’y juge pas)'],[5,'Le reste']];
+    const wCour=semaineApp(c);
     for(const [p,titre] of groupes){
-      const g=liste.filter(x=>priorite(x)===p).sort((a,b)=>(b.der.t||0)-(a.der.t||0));
+      const g=liste.filter(x=>priorite(c,x,wCour)===p).sort((a,b)=>(b.der.t||0)-(a.der.t||0));
       if(!g.length) continue;
       const corps=g.map(x=>ligne(x,true)).join('');
       h+= p===5 ? `<details><summary class="prog-grp" style="cursor:pointer">${titre} · ${g.length} · afficher</summary>${corps}</details>`

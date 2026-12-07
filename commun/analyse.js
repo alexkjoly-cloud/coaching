@@ -90,7 +90,7 @@ function reposSec(t){
 /* Le muscle visé, lu dans la cible écrite par Alexandre (« Grand dorsal · RIR 1-2 · … »).
    Le premier muscle nommé compte 1, un second compte 0,5 (le compte indirect de la méthode). */
 const MUSCLES = [
-  [/moyen fessier|abduct/, 'Moyen fessier'], [/adduct|interieur des cuisses/, 'Adducteurs'],
+  [/moyen fessier|abduct/, 'Moyen fessier'], [/adduct|interieur des? cuisses?/, 'Adducteurs'],
   [/fessier|fessiers|glute/, 'Fessiers'], [/ischio|arriere des cuisses/, 'Ischios'],
   [/quadri|\bquad|avant des cuisses|droit femoral/, 'Quadriceps'], [/mollet|soleaire/, 'Mollets'],
   [/arriere d'epaule|arriere des epaules|deltoide posterieur|deltoide arriere|arriere d’epaule/, "Arrière d'épaule"],
@@ -102,16 +102,23 @@ const MUSCLES = [
 ];
 function musclesDe(cible){
   const t=decode(cible); if(!t) return [];
-  const morceaux=t.split(/\s*·\s*/).map(x=>x.split(/\.\s/)[0]);
-  const noms=[];
-  morceaux.slice(0,2).forEach((m,i)=>{
-    if(i===1 && (m.length>32 || /\d|rir|min\b/i.test(m))) return;
+  const segs=t.split(/\s*·\s*/), p0=segs[0].split(/\.\s+/);
+  // premier : le morceau qui nomme le muscle principal. Un nom inconnu n'est retenu que si le morceau
+  // est court et propre (pas de chiffre, pas de « : ») : sinon c'est une phrase, pas un muscle.
+  const lire=(m, premier)=>{
+    const noms=[], propre=premier && m.length<=40 && !/[:\d]/.test(m);
     m.split(/\s+et\s+|\s*,\s*|\s*\+\s*/).forEach(p=>{
       const s=sansAccent(p).replace(/\s+en position.*$/,'').trim(); if(!s || s.length>40) return;
       const trouve=MUSCLES.find(([re])=>re.test(s));
-      if(trouve) noms.push(trouve[1]); else if(i===0 && !noms.length && s.length<=28 && !/\d/.test(s)) noms.push(p.trim().charAt(0).toUpperCase()+p.trim().slice(1));
+      if(trouve) noms.push(trouve[1]); else if(propre && !noms.length && s.length<=28) noms.push(p.trim().charAt(0).toUpperCase()+p.trim().slice(1));
     });
-  });
+    return noms;
+  };
+  let noms=lire(p0[0], true);
+  // Une précision ajoutée devant le muscle (« Fourchette 6-12 depuis le 06/12 : … Dos · largeur ») :
+  // le muscle est alors la dernière phrase du premier morceau.
+  if(!noms.length && p0.length>1) noms=lire(p0[p0.length-1], true);
+  if(segs.length>1){ const m=segs[1].split(/\.\s/)[0]; if(!(m.length>32 || /\d|rir|min\b/i.test(m))) noms=noms.concat(lire(m, false)); }
   const vus=[...new Set(noms)];
   return vus.map((n,i)=>({nom:n, poids:i===0?1:0.5}));
 }
@@ -146,38 +153,77 @@ function finExpression(c, i, arret){
   }
   return arret ? -1 : c.length;
 }
-// Les constantes en majuscules déclarées au premier niveau des scripts de la page.
+// Le code sans ses chaînes ni ses commentaires (ce qui reste, ce sont les noms qu'il utilise).
+function sansTextes(c){
+  let out='';
+  for(let j=0;j<c.length;j++){
+    const ch=c[j];
+    if(ch==='"' || ch==="'"){ for(j++; j<c.length && c[j]!==ch; j++){ if(c[j]==='\\') j++; } out+=' '; continue; }
+    if(ch==='`'){
+      for(j++; j<c.length && c[j]!=='`'; j++){
+        if(c[j]==='\\'){ j++; continue; }
+        if(c[j]==='$' && c[j+1]==='{'){ const f=finExpression(c, j+2, '}'); if(f<0) return out; out+=' '+sansTextes(c.slice(j+2,f))+' '; j=f; }
+      }
+      out+=' '; continue;
+    }
+    if(ch==='/' && c[j+1]==='/'){ const k=c.indexOf('\n',j); j = k<0 ? c.length : k-1; continue; }
+    if(ch==='/' && c[j+1]==='*'){ const k=c.indexOf('*/',j+2); j = k<0 ? c.length : k+1; continue; }
+    out+=ch;
+  }
+  return out;
+}
+/* Ce moteur tourne aussi dans l'espace coach, sur le même site que les applis (même stockage du
+   navigateur) : on ne relit que du code qui ne touche ni à la page, ni au stockage, ni au réseau,
+   ni aux minuteries. Une déclaration ou une instruction qui en parle est laissée de côté. */
+const RISQUE=/(^|[^.\w$])(?:document|window|self|globalThis|parent|top|opener|frames|localStorage|sessionStorage|indexedDB|caches|cookieStore|fetch|XMLHttpRequest|WebSocket|EventSource|Worker|SharedWorker|navigator|location|history|setTimeout|setInterval|setImmediate|requestAnimationFrame|requestIdleCallback|queueMicrotask|alert|confirm|prompt|eval|Function|importScripts|postMessage|Image|Audio|require|process|module|exports|import)(?![\w$])(?!\s*:)/;
+// Et aucun appel à une fonction de l'appli (dans l'espace coach, un nom pareil pourrait être une fonction de la page) :
+// seuls les mots du langage et les objets de base de JavaScript peuvent être appelés directement.
+const APPELS_SURS=new Set(['if','for','while','switch','catch','function','return','typeof','await','new','JSON','Object','Array','Math','Number','String','Boolean','Set','Map','parseInt','parseFloat','isNaN','isFinite','Symbol','RegExp','Error','Date']);
+const sansRisque=code=>{
+  const c=sansTextes(code);
+  if(RISQUE.test(c)) return false;
+  for(const m of c.matchAll(/(^|[^.\w$])([A-Za-z_$][\w$]*)\s*\(/g)) if(!APPELS_SURS.has(m[2])) return false;
+  return true;
+};
+/* Les constantes en majuscules déclarées au premier niveau des scripts de la page, et les instructions
+   de premier niveau qui les complètent, dans l'ordre du code : une fonction appelée tout de suite qui
+   ajoute un bloc (« (()=>{ … BLOCS.push(b); })(); »), une boucle qui crée les variantes par club. */
 function declarations(html){
   const out=[];
   for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){
-    const code=m[1], re=/^(?:const|let|var)\s+([A-Z][A-Z0-9_]*)\s*=\s*/gm; let d;
+    const code=m[1], re=/^(?:(?:const|let|var)\s+([A-Z][A-Z0-9_]*)\s*=\s*|(?=\(\s*(?:\(\s*\)\s*=>|function\b)|for\s*\())/gm; let d;
     while((d=re.exec(code))){
       const debut=d.index+d[0].length, fin=finExpression(code, debut);
-      if(fin<0) continue;
-      out.push({nom:d[1], expr:code.slice(debut, fin)});
+      if(fin<=debut){ re.lastIndex=Math.max(re.lastIndex, d.index+1); continue; }
+      const expr=code.slice(debut, fin);
+      if(d[1]) out.push({nom:d[1], expr, sur:sansRisque(expr)});
+      else if(/\b[A-Z][A-Z0-9_]{2,}\b/.test(sansTextes(expr))) out.push({instr:expr, sur:sansRisque(expr)});
       re.lastIndex=fin;
     }
   }
   return out;
 }
-// Les évalue dans l'ordre (une déclaration qui échoue est sautée, les autres continuent).
+// Les évalue dans l'ordre (une déclaration ou une instruction qui échoue est sautée, les autres continuent).
 function valeurs(decls){
-  const noms=[...new Set(decls.map(d=>d.nom))];
+  const sures=decls.filter(d=>d.sur);
+  const noms=[...new Set(sures.filter(d=>d.nom).map(d=>d.nom))];
   const corps='"use strict";\n'+noms.map(n=>`var ${n};`).join('')+'\n'
-    + decls.map(d=>`try{ ${d.nom} = (${d.expr}\n); }catch(e){}`).join('\n')
+    + sures.map(d=>d.nom ? `try{ ${d.nom} = (${d.expr}\n); }catch(e){}` : `try{ ${d.instr}\n; }catch(e){}`).join('\n')
     + `\nreturn {${noms.map(n=>`${n}:${n}`).join(',')}};`;
   try{ return new Function(corps)(); }catch(e){ return null; }
 }
+/* min:N (appli de Philippe) : séries à faire, et toutes celles notées comptent.
+   decide:N (appli d'Alexandre) : seules les N premières décident de la montée, la suivante est facultative. */
 function defDepuisObjet(e, defaut){
   if(!e || typeof e!=='object' || typeof e.nom!=='string') return null;
   const series = typeof e.series==='number' ? e.series : 0;
   let f = typeof e.pres==='string' ? R.fourchette(e.pres) : null;
   if(!f && Array.isArray(e.reps) && e.reps.length===2) f={series, bas:+e.reps[0], haut:+e.reps[1]};
   if(!f && !series) return null;
-  const requis = +e.decide || +e.min || series || (f?f.series:0);
+  const requis = +e.min || series || (f?f.series:0);
   const cible = [e.target, e.cible, e.muscles].find(x=>typeof x==='string') || '';
   const repos = reposSec(typeof e.repos==='string' ? e.repos : '') || reposSec(cible) || (defaut&&defaut.reposDefaut) || null;
-  return {nom:decode(e.nom), f, requis, repos, muscles:musclesDe(typeof e.muscles==='string' ? e.muscles : cible),
+  return {nom:decode(e.nom), f, requis, decide: +e.decide || null, repos, muscles:musclesDe(typeof e.muscles==='string' ? e.muscles : cible),
           depuis: +e.depuis || null, des: +e.des || null, exception: typeof e.exception==='string' ? decode(e.exception) : null};
 }
 function programmeObjets(html, defaut){
@@ -186,33 +232,71 @@ function programmeObjets(html, defaut){
   if(v.PLAN && typeof v.PLAN.gainMin==='number' && typeof v.PLAN.gainMax==='number') res.gain={min:v.PLAN.gainMin, max:v.PLAN.gainMax};
   const onglets={}; let m; const reTab=/id="tab-([\w-]+)"[^>]*>\s*([^<]+?)\s*</g;
   while((m=reTab.exec(html))) onglets[m[1]]=decode(m[2]);
-  const ajouter=(sid, s, exos)=>{
-    const S=res.seances[sid]||(res.seances[sid]={label:onglets[sid]||decode(s.titre||s.onglet||s.nom||sid), exos:new Map(), ordre:[]});
+  const clubs=Array.isArray(v.CLUBS) ? v.CLUBS.filter(x=>Array.isArray(x) && typeof x[0]==='string') : [];
+  const nomClub=Object.fromEntries(clubs.map(x=>[x[0], decode(x[1]||x[0])]));
+  // des : la semaine où commence le bloc qui contient la séance (0 hors blocs). Un exo peut changer
+  // d'un bloc à l'autre (fourchette, séries) : chaque semaine se lit avec la version de son bloc.
+  const ajouter=(sid, s, exos, des)=>{
+    const club=typeof s.club==='string' ? s.club : null, base=typeof s.base==='string' ? s.base : null;
+    let S=res.seances[sid];
+    if(!S){
+      let label=onglets[sid]||decode(s.titre||s.onglet||s.nom||sid);
+      // une séance rattachée à un club en porte le nom : « 1 · Torse A · Jean Macé », sa variante « 1 · Torse A · Bron »
+      if(club && nomClub[club] && !label.includes(nomClub[club])) label+=` · ${nomClub[club]}`;
+      S=res.seances[sid]={label, exos:new Map(), ordre:[], versions:new Map(), ordres:new Map(), club, base:base||sid};
+    }
+    const ordre=[];
+    const poser=(k,d)=>{
+      ordre.push(k);
+      const vs=S.versions.get(k)||S.versions.set(k,[]).get(k);
+      const i=vs.findIndex(x=>x.des===des); if(i>=0) vs[i].def=d; else { vs.push({des, def:d}); vs.sort((a,b)=>a.des-b.des); }
+      S.exos.set(k, vs[vs.length-1].def);   // par défaut : la version la plus récente
+    };
     exos.forEach(e=>{
       const d=defDepuisObjet(e, defaut); if(!d) return;
-      const k=norm(d.nom); if(!S.exos.has(k)) S.ordre.push(k); S.exos.set(k,d);
+      poser(norm(d.nom), d);
       // l'ancienne version d'un exo remplacé en cours de cycle (avant) garde sa propre fourchette
-      if(e.avant && typeof e.avant==='object'){ const a=defDepuisObjet(Object.assign({}, e, e.avant, {depuis:null}), defaut); if(a){ const ka=norm(a.nom); if(!S.exos.has(ka)){ S.ordre.push(ka); S.exos.set(ka,a); } } }
+      if(e.avant && typeof e.avant==='object'){ const a=defDepuisObjet(Object.assign({}, e, e.avant, {depuis:null}), defaut); if(a && !ordre.includes(norm(a.nom))) poser(norm(a.nom), a); }
     });
+    S.ordres.set(des, ordre);
   };
   const vus=new Set();
-  const parcourir=(o, cle, prof)=>{
+  const parcourir=(o, cle, prof, des, parent)=>{
     if(!o || typeof o!=='object' || vus.has(o) || prof>7) return;
     vus.add(o);
-    if(typeof o.desDe==='number' && !res.calages.includes(o.desDe)) res.calages.push(o.desDe);
+    if(typeof o.desDe==='number') des=o.desDe;
+    if(Array.isArray(o)){
+      // Une liste de blocs : chaque début de bloc sert à caler les charges, sauf un bloc qui garde le nom
+      // du précédent (copie technique, par exemple pour passer deux exos à 3 séries) : c'est le même programme.
+      const bl=o.filter(x=>x && typeof x==='object' && typeof x.desDe==='number').sort((a,b)=>a.desDe-b.desDe);
+      bl.forEach((b,i)=>{ const p=bl[i-1]; if(!(p && typeof b.nom==='string' && b.nom===p.nom) && !res.calages.includes(b.desDe)) res.calages.push(b.desDe); });
+    } else if(typeof o.desDe==='number' && !Array.isArray(parent) && !res.calages.includes(o.desDe)) res.calages.push(o.desDe);
     if(Array.isArray(o.exos) && cle && !/^\d+$/.test(cle)){
-      ajouter(cle, o, o.exos);
-      // Variantes par club (appli d'Alexandre) : la séance « base_club » a ses remplaçants et ses ajouts.
-      if(o.parClub && typeof o.parClub==='object') for(const [club, pc] of Object.entries(o.parClub)){
-        if(!pc || typeof pc!=='object') continue;
+      ajouter(cle, o, o.exos, des||0);
+      // Variantes par club (appli d'Alexandre) : l'appli les crée elle-même (boucle relue plus haut).
+      // Si elles manquent, on les refait ici de la même façon : une par club autre que le club habituel.
+      const autres=o.base ? [] : (o.club && clubs.length ? clubs.map(x=>x[0]).filter(c=>c!==o.club) : Object.keys(o.parClub||{}));   // une variante n'a pas de variantes
+      for(const club of autres){
+        if(parent && !Array.isArray(parent) && parent[`${cle}_${club}`]) continue;
+        const pc=(o.parClub && o.parClub[club]) || {};
         const retire=Array.isArray(pc.retire)?pc.retire:[], rem=pc.remplace||{}, mod=pc.modifie||{}, ins=pc.insere||{};
         const exos=o.exos.filter(e=>!retire.includes(e.exo)).flatMap(e=>[rem[e.exo] || Object.assign({}, e, mod[e.exo]||{})].concat(Array.isArray(ins[e.exo])?ins[e.exo]:[]));
-        ajouter(`${cle}_${club}`, o, exos);
+        ajouter(`${cle}_${club}`, Object.assign({}, o, pc, {club, base:cle}), exos, des||0);
       }
     }
-    for(const [k,x] of Object.entries(o)) if(x && typeof x==='object' && k!=='exos') parcourir(x, Array.isArray(o) ? cle : k, prof+1);
+    for(const [k,x] of Object.entries(o)) if(x && typeof x==='object' && k!=='exos') parcourir(x, Array.isArray(o) ? cle : k, prof+1, des, o);
   };
-  for(const [nom,val] of Object.entries(v)) if(val && typeof val==='object') parcourir(val, nom, 0);
+  // Les listes de blocs d'abord : une séance rangée dans un bloc prend la semaine de ce bloc.
+  const aBlocs=val=>Array.isArray(val) && val.some(x=>x && typeof x==='object' && typeof x.desDe==='number');
+  const entrees=Object.entries(v).filter(([,val])=>val && typeof val==='object').sort((a,b)=>(aBlocs(b[1])?1:0)-(aBlocs(a[1])?1:0));
+  for(const [nom,val] of entrees) parcourir(val, nom, 0, 0, null);
+  for(const S of Object.values(res.seances)){
+    // l'ordre des exos : celui du bloc le plus récent, puis ceux des blocs d'avant
+    const ds=[...S.ordres.keys()].sort((a,b)=>b-a);
+    S.ordre=[...new Set(ds.flatMap(d=>S.ordres.get(d)))];
+    S.actuels=new Set(S.ordres.get(ds[0]));   // les exos de la version la plus récente de la séance
+    delete S.ordres;
+  }
   if(typeof v.PREMIERE_SEMAINE==='number' && !res.calages.includes(v.PREMIERE_SEMAINE)) res.calages.push(v.PREMIERE_SEMAINE);
   res.calages.sort((a,b)=>a-b);
   res.blocs=[...new Set(res.calages.concat(typeof v.PR_DEPUIS==='number' ? [v.PR_DEPUIS] : []))].sort((a,b)=>a-b);
@@ -275,14 +359,22 @@ function lireProgrammeMotifs(html, defaut){
   });
   return res;
 }
-function defExo(prog,sid,nom){
+// La définition d'un exo dans une séance, telle qu'elle était la semaine w (version de son bloc).
+function versionExo(S,k,w){
+  const vs=S.versions && S.versions.get(k);
+  if(!vs || !vs.length || !w) return S.exos.get(k);
+  let d=vs[0].def; for(const x of vs) if(x.des<=w) d=x.def;
+  return d;
+}
+function defExo(prog,sid,nom,w){
   if(!prog) return null;
   const k=norm(nom), s=prog.seances[sid];
-  if(s && s.exos.has(k)) return s.exos.get(k);
-  const autres=Object.values(prog.seances).map(x=>x.exos.get(k)).filter(x=>x && x.f);
+  if(s && s.exos.has(k)) return versionExo(s,k,w);
+  const autres=Object.values(prog.seances).filter(x=>x.exos.has(k)).map(x=>versionExo(x,k,w)).filter(x=>x && x.f);
   if(autres.length && autres.every(a=>a.f.bas===autres[0].f.bas && a.f.haut===autres[0].f.haut)) return autres[0];
   return null;
 }
+function clubSeance(prog,sid){ return (prog && prog.seances[sid] && prog.seances[sid].club) || null; }
 function calage(prog,w){ return ((prog&&prog.calages)||[1]).includes(w); }
 function debutBloc(prog,w){ let d=1; ((prog&&prog.blocs)||[]).forEach(b=>{ if(b<=w && b>d) d=b; }); return d; }
 function labelSeance(prog,sid,defaut){ return (prog && prog.seances[sid] && prog.seances[sid].label) || defaut || sid; }
@@ -355,13 +447,38 @@ function seances(c){
   c.notesSeules=[];
   for(const n of c.notes){ const s=m.get(n.w+'|'+n.sid); if(s) s.note=n; else c.notesSeules.push(n); }
   c.seances=[...m.values()];
-  c.seances.forEach(s=>s.exos.forEach(e=>e.series.sort((a,b)=>a.serie-b.serie)));
+  c.seances.forEach(s=>{ s.exos.forEach(e=>e.series.sort((a,b)=>a.serie-b.serie)); horaires(s); });
   // Un seul exercice, le même jour qu'une séance complète : sans doute le mauvais onglet ou la mauvaise semaine.
   c.seances.forEach(s=>{
-    s.doute = s.exos.size<=1 && !!s.t0 && c.seances.some(o=>o!==s && o.exos.size>=2 && o.t0 && o.t0.toDateString()===s.t0.toDateString());
+    s.doute = s.exos.size<=1 && !!s.jour && c.seances.some(o=>o!==s && o.exos.size>=2 && o.jour && o.jour.toDateString()===s.jour.toDateString());
   });
-  c.seances.sort((a,b)=>a.w-b.w || (a.t0||0)-(b.t0||0));
+  c.seances.sort((a,b)=>a.w-b.w || (a.jour||0)-(b.jour||0));
   c.semaines=[...new Set(c.seances.map(s=>s.w).concat(Object.keys(c.bilans).map(Number)))].filter(w=>!isNaN(w)).sort((a,b)=>a-b);
+}
+/* Le moment réel de la séance. Les séries se notent en général pendant la séance : on garde le groupe
+   de saisies sans trou de plus de 75 min (une longue pause au milieu ne coupe pas la séance). Un paquet
+   tapé d'un coup (tout en moins de 2 min, le lendemain par exemple) ne l'emporte pas sur des séries
+   notées en direct. Une série notée un autre jour (oubli rattrapé, mauvais onglet) ne déplace pas la
+   séance : elle est signalée (autreJour), avec avant:true si elle a été notée avant la séance. */
+const COUPURE=75*60e3;
+function horaires(s){
+  const ts=[...s.exos.values()].flatMap(e=>e.series.map(x=>+x.t)).filter(Boolean).sort((a,b)=>a-b);
+  const groupes=[]; let cur=[];
+  ts.forEach((x,i)=>{ if(i && x-ts[i-1]>COUPURE){ groupes.push(cur); cur=[]; } cur.push(x); });
+  if(cur.length) groupes.push(cur);
+  const direct=g=>g.length>=2 && g[g.length-1]-g[0]>2*60e3;
+  let best=[];
+  for(const g of groupes) if(!best.length || (direct(g) && !direct(best)) || (direct(g)===direct(best) && g.length>best.length)) best=g;
+  s.debut = best.length ? new Date(best[0]) : null;
+  s.fin = best.length ? new Date(best[best.length-1]) : null;
+  s.duree = best.length>1 ? (best[best.length-1]-best[0])/1000 : null;
+  s.jour = s.debut;   // le jour où la séance a vraiment eu lieu
+  s.aPart = ts.length-best.length;
+  const jourDe=t=>new Date(t).toDateString();
+  for(const e of s.exos.values()){
+    e.autreJour = !best.length ? [] : e.series.filter(x=>x.t && (+x.t<best[0] || +x.t>best[best.length-1]) && jourDe(x.t)!==jourDe(best[0]) && jourDe(x.t)!==jourDe(best[best.length-1]))
+      .map(x=>({serie:x.serie, t:x.t, avant:+x.t<best[0]}));
+  }
 }
 
 /* ============================== LE REPOS RÉEL ==============================
@@ -369,28 +486,116 @@ function seances(c){
    suivent (colonne MAJ, à la minute près). L'écart contient la série elle-même, donc
    le repos réel est plus court de 30 à 60 s. Même lecture que l'onglet de Franz :
    moins d'une minute = saisie groupée ; plus de 15 min = téléphone posé, on écarte.
+   Une série tapée à la même minute qu'une autre série de la séance, ou que la note, a été
+   notée en retard : l'écart qui y mène ne mesure pas un repos, on l'écarte aussi (tardif).
    Court sous 70 % du repos prescrit, long au-dessus de 150 %. */
-function reposExo(e, prescrit){
+const minute=t=>Math.floor(+t/60e3);
+function reposExo(e, prescrit, ctx){
   const pts=e.series.filter(x=>x.t).sort((a,b)=>a.serie-b.serie);
-  const mesures=[]; let groupe=0;
+  const mesures=[]; let groupe=0, tardif=0;
   for(let i=1;i<pts.length;i++){
     const d=(pts[i].t-pts[i-1].t)/1000;
     if(d<60){ groupe++; continue; }
+    if(ctx){ const k=minute(pts[i].t); if((ctx.parMinute.get(k)||0)>1 || k===ctx.noteMin){ tardif++; continue; } }
     if(d<=900) mesures.push(d);
   }
   const med=mediane(mesures);
   let classe=null;
   if(med!==null && prescrit){ const r=med/prescrit; classe = r<0.7 ? 'court' : (r>1.5 ? 'long' : 'ok'); }
-  else if(med===null && groupe) classe='groupe';
-  return {mesures, med, prescrit:prescrit||null, groupe, classe};
+  else if(med===null && (groupe || tardif)) classe='groupe';
+  return {mesures, med, prescrit:prescrit||null, groupe, tardif, classe};
 }
 
-/* ============================== NOTES ET EXERCICES ============================== */
+/* ============================== NOTES ET EXERCICES ==============================
+   Une note de séance parle d'un exo quand une de ses phrases le nomme : ses deux premiers mots à
+   moins de 3 mots d'écart (« leg curl », « rowing à un bras »), son premier mot s'il est assez précis,
+   même dans un mot plus long (« rehaussement » pour les haussements), un mot que seul cet exo porte
+   dans la séance (« triceps »), le nom entre parenthèses (« pec fly ») ou une abréviation courante
+   (« rdl »). Deux exos nommés au même endroit (« leg curl ») : celui dont le nom colle le mieux.
+   Le changement (autre matériel, technique ou réglage revus) se cherche dans la partie de la phrase
+   qui parle de cet exo, pas dans toute la note. */
 const VIDES=new Set(['les','des','une','avec','par','sur','pour','dans','machine','smith','barre','haltere','halteres','poulie','assis','debout']);
 // Les deux premiers mots qui désignent l'exo : « leg curl », « hip thrust », « developpe couche ».
 function motsCles(nom){ return sansAccent(nom).replace(/\(.*?\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w.length>2 && !VIDES.has(w)).slice(0,2); }
-const GENERIQUES=new Set(['developpe','tirage','rowing','extension','presse','elevations','rear','abduction']);
-const CHANGEMENT=/machine|cass|a la place|remplac|chang|occup|pas dispo|indispo|autre salle|nouvelle salle|technique|reglage|cran/;
+const GENERIQUES=new Set(['developpe','tirage','rowing','extension','presse','elevations','elevation','rear','abduction','curl','face']);
+const LIENS=new Set(['les','des','une','avec','par','sur','pour','dans','aux']);
+// mots qui ouvrent le nom de plusieurs exos (« leg extension » et « extension triceps ») : jamais seuls
+const NON_DISTINCTIFS=new Set(['extension','developpe','rear','face','curl','leg']);
+const ALIAS=[
+  [/souleve de terre roumain|jambes tendues/, /\b(?:rdl|sldl|sdt roumain|roumain)\b/g],
+  [/pec fly|ecarte/, /\b(?:pec ?fly|pecfly|ecarte|pec deck|butterfly)\b/g],
+  [/haussement/, /haussement|shrug/g],
+  [/rear delt|oiseau/, /\b(?:rear ?delt|reardelt|oiseau)\b/g],
+  [/developpe militaire/, /\b(?:ohp|militaire)\b/g],
+  [/presse a cuisses|leg press/, /\b(?:leg ?press|presse a cuisses?)\b/g],
+  [/curl marteau/, /\bmarteau\b/g],
+  [/pullover/, /\bpull ?over\b/g],
+  [/face ?pull/, /\bface ?pull\b/g],
+  [/\bdy row\b/, /\bdy ?row\b/g],
+];
+// Autre matériel ou autre lieu cette fois-ci (machine prise, barre libre au lieu de la Smith, autre club) :
+// la comparaison ne vaut pas, et « prêt à monter » non plus (la prochaine fois sera peut-être sur le matériel habituel).
+const MATERIEL=/autre machine|nouvelle machine|de machine|machine (?:prise|occupee|cassee|en panne|pas dispo|indispo|differente)|sur la machine|fai\w* a la machine|(?:pouvais|pouvait|peux) pas le faire|fai\w* (?:[a-z]+ ){0,2}(?:avec (?:des|les) |aux )h?alteres|cass|en panne|reparation|a la place|au lieu|remplac|occup|pas dispo|indispo|autre salle|nouvelle salle|autre club|change de (?:salle|club|machine)|barre libre|pas fait a la|pas a la (?:smith|barre|machine|poulie)|fait a la (?:barre|poulie|smith)|^ ?pas (?:de |d )?[a-z ]{2,40} mais /;
+// Un changement de matériel qui dure (« changement de machine », « à partir de cette semaine ») vaut pour le
+// même exo dans les autres séances du même club.
+const DURABLE=/changement de machine|nouvelle machine|a partir de|desormais|dorenavant|maintenant|je passe (?:de|a|sur)/;
+// Technique, prise ou réglage revus : la comparaison est à prendre avec prudence.
+const REVISION=/chang|technique|altern|avec la machine|reglage (?:plus|moins)|nouveau reglage|autre reglage|reglage different|autre cran|nouveau cran|cran different|autre prise|nouvelle prise|prise differente|autre position|nouvelle position/;
+const racine=w=>w.length>4 ? w.replace(/(?:es|s|x)$/,'') : w;
+// même mot, au pluriel près, ou allongé à la fin (« developper », « assisse ») ou par « re » devant (« rehaussement »)
+const colle=(w,kw)=>{ const r=racine(kw); return w===kw || racine(w)===r || (r.length>=5 && w.length>r.length && (w.startsWith(r) || (w.startsWith('re') && w.slice(2).startsWith(r)))); };
+// Les rangs où un mot (ou deux mots collés : « kick back ») correspond au mot-clé.
+function rangs(mots, kw){ const out=[]; for(let i=0;i<mots.length;i++) if(colle(mots[i],kw) || (i+1<mots.length && colle(mots[i]+mots[i+1],kw))) out.push(i); return out; }
+// Tous les endroits (rangs de mots) où la phrase nomme l'exo.
+function citeExo(nom, mots, distinctifs){
+  const n=sansAccent(nom), kws=motsCles(nom), out=new Set();
+  const proches=(a,b,d)=>{ const rb=rangs(mots,b); for(const p of rangs(mots,a)) for(const q of rb) if(p!==q && Math.abs(p-q)<=d) out.add(Math.min(p,q)); };
+  const paire=ks=>{ proches(ks[0],ks[1],3); mots.forEach((w,i)=>{ if(w===ks.join('')) out.add(i); }); };
+  if(kws.length>=2) paire(kws);
+  // un mot-clé et un autre mot du nom tout près (« curl … assis » pour le leg curl assis)
+  const autres=n.replace(/\(.*?\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w.length>3 && !LIENS.has(w) && !kws.includes(w));
+  for(const k of kws) for(const w of autres) proches(k,w,4);
+  if(kws.length && kws[0].length>=5 && !GENERIQUES.has(kws[0])) rangs(mots,kws[0]).forEach(i=>out.add(i));
+  for(const k of kws) if(distinctifs && distinctifs.has(k)) rangs(mots,k).forEach(i=>out.add(i));
+  const par=/\(([^)]*)\)/.exec(n);
+  if(par){ const pk=motsCles(par[1]); if(pk.length>=2) paire(pk); }
+  const ph=mots.join(' ');
+  for(const [reNom, reTexte] of ALIAS) if(reNom.test(n)) for(const m of ph.matchAll(reTexte)) out.add(ph.slice(0,m.index).split(' ').length-1);
+  return [...out].sort((a,b)=>a-b);
+}
+// Combien de mots du nom se trouvent à cet endroit (pour départager « leg curl assis » et « leg curl allongé »).
+function score(nom, mots, i){
+  const ns=sansAccent(nom).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w.length>2);
+  const zone=mots.slice(Math.max(0,i-1), i+5);
+  return ns.filter(w=>zone.some(z=>colle(z,w))).length;
+}
+function lierNote(s){
+  const exos=[...s.exos.values()];
+  for(const e of exos){ e.noteParle=false; e.noteChangement=false; e.noteMateriel=false; e.noteDurable=false; }
+  if(!s.note) return;
+  // un mot-clé précis que seul cet exo porte dans la séance
+  const compte=new Map(); exos.forEach(e=>new Set(motsCles(e.nom)).forEach(k=>compte.set(k,(compte.get(k)||0)+1)));
+  const distinctifs=new Set([...compte].filter(([k,n])=>n===1 && k.length>=5 && !NON_DISTINCTIFS.has(k)).map(([k])=>k));
+  // les phrases d'abord (sansAccent aplatit les retours à la ligne), les décimales gardées entières
+  const phrases=String(s.note.texte).replace(/(\d)[.,](\d)/g,'$1$2').split(/[.!?;\n\r]+|\s\/\s/)
+    .map(p=>sansAccent(p).replace(/[^a-z0-9]+/g,' ').trim()).filter(Boolean);
+  for(const ph of phrases){
+    const mots=ph.split(' ');
+    let cites=[];
+    for(const e of exos) for(const i of citeExo(e.nom, mots, distinctifs)) cites.push({e, i, sc:score(e.nom, mots, i)});
+    // au même endroit, on garde l'exo dont le nom colle le mieux
+    cites=cites.filter(x=>!cites.some(y=>y!==x && Math.abs(y.i-x.i)<=1 && y.sc>x.sc));
+    for(const x of cites){
+      x.e.noteParle=true;
+      // la partie de la phrase qui parle de cet exo : de l'exo nommé avant lui jusqu'à l'exo nommé après
+      const avant=cites.filter(y=>y.i<x.i && y.e!==x.e).map(y=>y.i), apres=cites.filter(y=>y.i>x.i && y.e!==x.e).map(y=>y.i);
+      const de=avant.length ? Math.max(...avant)+1 : 0, a=apres.length ? Math.min(...apres) : mots.length;
+      const part=(' '+mots.slice(de, a).join(' ')+' ').replace(/ordre[a-z ]{0,30}chang\w*|chang\w*[a-z ]{0,15}ordre/g,' ');
+      if(MATERIEL.test(part) || (de===0 && MATERIEL.test(' '+ph+' ') && /^ ?pas /.test(' '+ph))){ x.e.noteChangement=true; x.e.noteMateriel=true; if(DURABLE.test(part)) x.e.noteDurable=true; }
+      else if(REVISION.test(part)) x.e.noteChangement=true;
+    }
+  }
+}
 
 /* ============================== LA RÈGLE, EXO PAR EXO ============================== */
 function evaluer(c, prog){
@@ -398,80 +603,79 @@ function evaluer(c, prog){
   const h=new Map();
   for(const s of c.seances){
     s.label=labelSeance(c.prog,s.sid,s.seance);
+    s.club=clubSeance(c.prog,s.sid);
+    const parMinute=new Map();
+    for(const e of s.exos.values()) for(const x of e.series) if(x.t){ const k=minute(x.t); parMinute.set(k,(parMinute.get(k)||0)+1); }
+    const ctx={parMinute, noteMin: s.note && s.note.t ? minute(s.note.t) : null};
     for(const e of s.exos.values()){
       const k=s.sid+'|'+norm(e.nom);
       let L=h.get(k); if(!L){ L={k, sid:s.sid, seance:s.seance, nom:e.nom, occ:[]}; h.set(k,L); }
-      const d=defExo(c.prog,s.sid,e.nom);
-      e.def=d; e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis, {unifier:c.conf.unifier});
+      const d=defExo(c.prog,s.sid,e.nom,s.w);
+      e.def=d;
+      e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis, {unifier:c.conf.unifier, decide:d&&d.decide});
       e.exception=(d&&d.exception)||null;
-      e.repos=reposExo(e, d ? d.repos : (c.conf.reposDefaut||null));
-      e.tr=null; e.prec=null; e.precAilleurs=false;
-      L.occ.push({w:s.w, t:s.t0, e, s});
+      e.repos=reposExo(e, d ? d.repos : (c.conf.reposDefaut||null), ctx);
+      e.tr=null; e.prec=null; e.precAilleurs=false; e.doute=!!s.doute;
+      L.occ.push({w:s.w, t:s.jour, e, s});
     }
-    // La séance réelle : le plus gros groupe de séries notées à moins de 30 min d'intervalle.
-    // Une série notée des heures avant ou après (oubli, correction) ne l'allonge pas.
-    const ts=[...s.exos.values()].flatMap(e=>e.series.map(x=>+x.t)).filter(Boolean).sort((a,b)=>a-b);
-    let best=[], cur=[];
-    ts.forEach((x,i)=>{ if(i && x-ts[i-1]>30*60e3){ if(cur.length>best.length) best=cur; cur=[]; } cur.push(x); });
-    if(cur.length>best.length) best=cur;
-    s.debut = best.length ? new Date(best[0]) : s.t0;
-    s.fin = best.length ? new Date(best[best.length-1]) : s.t1;
-    s.duree = best.length>1 ? (best[best.length-1]-best[0])/1000 : null;
-    s.jour = s.debut || s.t0;   // le jour où la séance a vraiment eu lieu (une série notée un autre jour ne le déplace pas)
-    s.aPart = ts.length-best.length;
-    // Une série notée un autre jour que le reste de la séance (oubli rattrapé, mauvais onglet, correction) :
-    // sa valeur est peut-être celle d'une autre séance.
-    for(const e of s.exos.values()) e.autreJour = (s.debut && s.fin) ? e.series.filter(x=>x.t && (x.t < +s.debut-6*3600e3 || x.t > +s.fin+6*3600e3)).map(x=>({serie:x.serie, t:x.t})) : [];
-    // Une note de la séance qui parle de l'exo (et d'un changement : machine, salle, remplacement).
-    if(s.note){
-      const n=' '+sansAccent(s.note.texte).replace(/[^a-z0-9]+/g,' ')+' ';
-      for(const e of s.exos.values()){
-        const mots=motsCles(e.nom);
-        e.noteParle = mots.length>0 && (n.includes(' '+mots.join(' ')+' ') || (mots[0].length>=5 && !GENERIQUES.has(mots[0]) && n.includes(' '+mots[0]+' ')));
-        e.noteChangement = e.noteParle && CHANGEMENT.test(n);
-      }
-    }
+    lierNote(s);
   }
+  // La fois d'avant, dans la même séance. Une saisie douteuse ou sans répétition n'est ni comparée ni prise comme référence.
+  const compte=o=>!o.s.doute && o.e.v.etat!=='vide';
   for(const L of h.values()){
     L.occ.sort((a,b)=>a.w-b.w || (a.t||0)-(b.t||0));
-    for(let i=1;i<L.occ.length;i++){ L.occ[i].e.tr=R.transition(L.occ[i-1].e.v, L.occ[i].e.v); L.occ[i].e.prec=L.occ[i-1]; }
+    let p=null;
+    for(const o of L.occ){ if(!compte(o)) continue; if(p){ o.e.tr=R.transition(p.e.v, o.e.v); o.e.prec=p; } p=o; }
   }
-  // Programme changé (nouvelle séance, nouveau bloc) : la première fois dans la nouvelle séance se
-  // compare à la dernière fois du même exercice ailleurs, de préférence avec la même fourchette.
+  // Première fois dans une séance (nouvelle séance, nouveau bloc) : comparée à la dernière fois du même exercice
+  // dans une autre séance du même club, de préférence avec la même fourchette. Comparaison indicative : la règle
+  // se juge dans la même séance, comme le guide des applis (« Aujourd'hui » ne lit que la séance affichée).
   const parNom=new Map();
   for(const L of h.values()){ const k=norm(L.nom); (parNom.get(k)||parNom.set(k,[]).get(k)).push(L); }
   for(const L of h.values()){
-    const o=L.occ[0]; if(!o || o.e.prec) continue;
+    const o=L.occ.find(compte); if(!o || o.e.prec) continue;
     const f=o.e.v.f, memeF=x=>f && x.e.v.f && x.e.v.f.bas===f.bas && x.e.v.f.haut===f.haut;
     let best=null;
     for(const A of parNom.get(norm(L.nom))) if(A!==L) for(const x of A.occ){
+      if(!compte(x) || x.s.club!==o.s.club) continue;   // jamais un autre club : autres machines, charges notées à part
       const avant=(x.t && o.t) ? x.t<o.t : x.w<o.w;
       if(!avant) continue;
       if(!best || (memeF(x) && !memeF(best)) || (memeF(x)===memeF(best) && (x.t&&best.t ? x.t>best.t : x.w>best.w))) best=x;
     }
     if(best){
       o.e.prec=best; o.e.tr=R.transition(best.e.v, o.e.v); o.e.precAilleurs=true;
-      if(o.e.tr && !memeF(best)) o.e.tr.regle=null;   // fourchettes différentes : la règle ne se juge pas
+      if(o.e.tr){ o.e.tr.regle=null; o.e.tr.ailleurs=true; }
     }
   }
+  // Changement de matériel durable dit dans une note : vaut pour le même exo dans les autres séances du même club.
+  c.changementsDurables=[];
+  for(const L of h.values()) for(const o of L.occ) if(o.e.noteDurable && o.t) c.changementsDurables.push({k:norm(L.nom), club:o.s.club, t:o.t, w:o.w, sid:L.sid});
+  const durableEntre=(L,p,o)=>c.changementsDurables.find(d=>d.k===norm(L.nom) && d.club===o.s.club && d.sid!==L.sid && p.t && o.t && p.t<d.t && d.t<=o.t);
   for(const L of h.values()){
-    // Un début de bloc entre deux fois (nouveau programme, technique revue) : la règle ne se juge pas.
     for(const o of L.occ){
-      const p=o.e.prec; if(!p || !o.e.tr) continue;
+      const p=o.e.prec, tr=o.e.tr; if(!p || !tr) continue;
       const dep=o.e.def && o.e.def.depuis;
-      if(o.e.exception){ o.e.tr.regle=null; o.e.tr.exception=true; }   // exception décidée par Alexandre : la règle de charge ne se juge pas
-      if(dep && p.w<dep && o.w>=dep){ o.e.tr.regle=null; o.e.tr.bloc=true; o.e.tr.changement=true; }   // nouvelle machine ou version (depuis)
-      else if(p.w<debutBloc(c.prog,o.w)){ o.e.tr.regle=null; o.e.tr.bloc=true; }
+      if(o.e.exception){ tr.regle=null; tr.exception=true; }   // exception décidée par Alexandre : la règle de charge ne se juge pas
+      // Nouvelle machine ou version (depuis dans l'appli), ou changement dit dans la note de cette fois-ci
+      // ou de la fois d'avant (machine prise, autre matériel, réglage) : la comparaison ne vaut pas.
+      if(dep && p.w<dep && o.w>=dep){ tr.regle=null; tr.bloc=true; tr.changement='depuis'; }
+      else if(o.e.noteChangement || p.e.noteChangement){ tr.regle=null; tr.changement = o.e.noteChangement ? 'note' : 'noteAvant'; }
+      else if(durableEntre(L,p,o)){ tr.regle=null; tr.changement='noteAilleurs'; tr.durable=durableEntre(L,p,o); }
+      // Un début de bloc entre deux fois (nouveau programme, technique revue) : la règle ne se juge pas.
+      else if(p.w<debutBloc(c.prog,o.w)){ tr.regle=null; tr.bloc=true; }
       // La fois d'avant était la semaine de calage d'un programme (S1, ou la 1re semaine d'un bloc) : pas de faute de règle.
-      else if(o.e.tr.regle==='tot' && calage(c.prog,p.w)){ o.e.tr.regle=null; o.e.tr.calage=true; }
+      else if(tr.regle==='tot' && calage(c.prog,p.w)){ tr.regle=null; tr.calage=true; }
     }
-    const wDer=L.occ.length ? L.occ[L.occ.length-1].w : 1, depDer=L.occ.length && L.occ[L.occ.length-1].e.def ? L.occ[L.occ.length-1].e.def.depuis : null;
+    const valides=L.occ.filter(compte);
+    L.der = valides.length ? valides[valides.length-1] : L.occ[L.occ.length-1];
+    const wDer=L.der ? L.der.w : 1, depDer=L.der && L.der.e.def ? L.der.e.def.depuis : null;
     const dB=Math.max(debutBloc(c.prog, wDer), depDer && depDer<=wDer ? depDer : 1);
-    const dansBloc=L.occ.filter(o=>o.w>=dB);
-    let n=0; for(let i=dansBloc.length-1;i>=1;i--){ const sens=dansBloc[i].e.tr && dansBloc[i].e.tr.sens; if(sens==='charge+'||sens==='reps+') break; n++; }
-    L.stagne=n; L.der=L.occ[L.occ.length-1];
+    const dansBloc=valides.filter(o=>o.w>=dB);
+    // Stagne : les dernières fois sans charge ni reps en plus ; une comparaison qui ne vaut pas arrête le compte.
+    let n=0; for(let i=dansBloc.length-1;i>=1;i--){ const t=dansBloc[i].e.tr; if(!t || t.changement || t.ailleurs || t.sens==='charge+' || t.sens==='reps+') break; n++; }
+    L.stagne=n;
     // Yo-yo (Hersovyac : « quand les perfs font le yo-yo plusieurs semaines » → variante proche)
-    const signes=dansBloc.slice(1).slice(-6).map(o=>o.e.tr ? ({'charge+':1,'reps+':1,'charge-':-1,'reps-':-1})[o.e.tr.sens]||0 : 0).filter(x=>x!==0);
+    const signes=dansBloc.slice(1).slice(-6).map(o=>{ const t=o.e.tr; return t && !t.changement && !t.ailleurs ? ({'charge+':1,'reps+':1,'charge-':-1,'reps-':-1})[t.sens]||0 : 0; }).filter(x=>x!==0);
     let alt=0; for(let i=1;i<signes.length;i++) if(signes[i]!==signes[i-1]) alt++;
     L.yoyo = signes.length>=4 && alt>=3;
   }
@@ -493,17 +697,21 @@ function signaux(c, maint){
   const sig={douleurs:[], monter:[], tot:[], pasMonte:[], unifier:[], stagnent:[], baisses:[], reposCourt:[], yoyo:[], typo:[]};
   for(const n of c.notes) if(recent(n.t)){ const x=extrait(n.texte); if(x) sig.douleurs.push({t:n.t, x, ou:`note ${labelSeance(c.prog,n.sid,n.seance)} S${n.w}`}); }
   for(const b of Object.values(c.bilans)) if(recent(b.t1)) for(const ch of Object.values(b.champs)) if(ch.texte){ const x=extrait(ch.texte); if(x) sig.douleurs.push({t:b.t1, x, ou:`bilan S${b.w}`}); }
+  // Un exo d'un bloc terminé, ou retiré de sa séance depuis, n'est plus un signal. Un même exo dans deux
+  // séances garde un signal par séance : chaque séance a sa propre progression dans l'appli.
+  const wCour=semaineApp(c, maint);
   for(const L of c.histo.values()){
-    const d=L.der; if(!d || !(maint-d.t<ACTIF_JOURS*J) || d.s.doute) continue;
+    const d=L.der; if(!d || d.s.doute || !d.t || !(maint-d.t<ACTIF_JOURS*J) || !exoActuel(c, L, wCour)) continue;
     const r10=maint-d.t<10*J;
     if(d.e.exception) continue;   // exception d'Alexandre : pas un signal de règle
-    if(d.e.v.etat==='monter') sig.monter.push(L);
-    if(d.e.v.plusieursCharges && r10) sig.unifier.push(L);
+    if(d.e.v.etat==='monter' && !d.e.noteMateriel) sig.monter.push(L);   // pas sur un autre matériel que d'habitude
+    if(d.e.v.etat==='unifier' && r10) sig.unifier.push(L);
     if(d.e.v.typo && r10) sig.typo.push(L);
-    if(d.e.tr && r10 && !d.e.noteChangement){   // expliqué par une note de la séance : pas un signal
-      if(d.e.tr.regle==='tot') sig.tot.push(L);
-      if(d.e.tr.regle==='pasMonte') sig.pasMonte.push(L);
-      if(d.e.tr.sens==='charge-' && !d.e.tr.changement) sig.baisses.push(L);
+    const tr=d.e.tr;
+    if(tr && r10 && !tr.changement && !tr.bloc && !tr.ailleurs){   // une comparaison qui ne vaut pas n'est pas un signal
+      if(tr.regle==='tot') sig.tot.push(L);
+      if(tr.regle==='pasMonte') sig.pasMonte.push(L);
+      if(tr.sens==='charge-') sig.baisses.push(L);
     }
     if(d.e.repos && d.e.repos.classe==='court' && r10) sig.reposCourt.push(L);
     if(L.stagne>=3) sig.stagnent.push(L);
@@ -512,9 +720,16 @@ function signaux(c, maint){
   sig.douleurs.sort((a,b)=>b.t-a.t);
   return sig;
 }
+// L'exo fait encore partie du programme en cours : pas d'un bloc terminé, pas retiré de sa séance depuis.
+function exoActuel(c, L, wCour){
+  const d=L.der; if(!d) return false;
+  if(wCour && d.w<debutBloc(c.prog, wCour)) return false;
+  const S=c.prog && c.prog.seances[L.sid];
+  return !(S && S.actuels && !S.actuels.has(norm(L.nom)));
+}
 function semaineApp(c, maint){
   maint=maint||Date.now();
-  const rec=c.seances.filter(s=>s.t0 && maint-s.t0<10*J && !s.doute);
+  const rec=c.seances.filter(s=>s.jour && maint-s.jour<10*J && !s.doute);
   const l=(rec.length?rec:c.seances).map(s=>s.w);
   return l.length ? Math.max(...l) : (c.semaines.length ? c.semaines[c.semaines.length-1] : null);
 }
@@ -564,8 +779,15 @@ function tendance(c, wFin, nbSem){
   const dB=debutBloc(c.prog,wFin), w0=Math.max(wFin-nbSem+1, dB);
   const res={fenetre:[w0,wFin], debutBloc:dB, semainesBloc:wFin-dB+1, monte:[], stagne:[], baisse:[], n:0, lecture:null};
   for(const L of c.histo.values()){
-    const dep=L.occ.length && L.occ[L.occ.length-1].e.def ? L.occ[L.occ.length-1].e.def.depuis : null;
-    const o=L.occ.filter(x=>x.w>=w0 && x.w<=wFin && (!dep || dep>wFin || x.w>=dep) && !x.s.doute && x.e.v.etat!=='vide' && !x.e.exception);
+    const valides=L.occ.filter(x=>x.w<=wFin && !x.s.doute && x.e.v.etat!=='vide');
+    if(valides.length<2) continue;
+    const der=valides[valides.length-1], dep=der.e.def ? der.e.def.depuis : null;
+    // Un changement dit dans une note (autre machine, autre matériel) coupe la fenêtre : on ne compare que ce qui vient après.
+    // Un changement de machine durable dit dans une autre séance aussi : on repart de ce jour-là.
+    let coupe=-1; valides.forEach((x,i)=>{ if(x.e.noteChangement) coupe=i; });
+    const club=der.s.club, dur=(c.changementsDurables||[]).filter(d=>d.k===norm(L.nom) && d.club===club && d.sid!==L.sid && d.w<=wFin).map(d=>+d.t);
+    const depuisT=dur.length ? Math.max(...dur) : null;
+    const o=valides.filter((x,i)=>i>coupe && (!depuisT || (x.t && +x.t>=depuisT)) && x.w>=w0 && (!dep || dep>wFin || x.w>=dep) && !x.e.exception);
     if(o.length<2) continue;
     const a=o[0].e.v, b=o[o.length-1].e.v;
     let sens;
@@ -607,7 +829,7 @@ function poids(c, wMax){
 
 return {CLIENTS, IGNORES, ACTIF_JOURS, J, fichierAppli, nomClient,
         JOURS, deux, jj, hm, jour, debutSemaine, versDate, txt, norm, decode, mediane, duree,
-        reposSec, musclesDe, motsCles, lireProgramme, defExo, labelSeance, rangExo, debutBloc,
-        construire, evaluer, reposExo, signaux, semaineApp, complet, dernierBilan,
+        reposSec, musclesDe, motsCles, citeExo, declarations, lireProgramme, defExo, clubSeance, labelSeance, rangExo, debutBloc, calage,
+        construire, evaluer, reposExo, signaux, exoActuel, semaineApp, complet, dernierBilan,
         volume, recup, tendance, branche, poids, extrait, DOULEUR, SCORES};
 });

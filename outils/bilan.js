@@ -80,17 +80,31 @@ const fourch=e=>{
   const n=f.series||(e.def&&e.def.requis)||0, req=e.def&&e.def.requis;
   return `${n?n+' × ':''}${f.bas}-${f.haut}${req&&n&&req<n?` (${req} obligatoire${req>1?'s':''})`:''}`;
 };
+const SENS={'charge+':'charge en hausse','charge-':'charge en baisse','reps+':'reps en hausse','reps-':'reps en baisse','=':'identique','autre':'charge différente'};
+// « monté de 10 kg sur 2 séries sur 3 » quand la charge a monté sur une partie des séries seulement
+function montee(e){
+  const p=e.prec && e.prec.e.v, v=e.v; if(!p || p.chargeNum===null || !v.plusieursCharges) return '';
+  const plus=v.faites.map(s=>R.nombre(s.kg)).filter(k=>k!==null && k>p.chargeNum);
+  return plus.length ? ` (monté de ${fr(Math.max(...plus)-p.chargeNum)} kg sur ${plus.length} série${plus.length>1?'s':''} sur ${v.faites.length})` : '';
+}
+// « série 2 notée après coup (mer. 12/03) », « séries 1, 2 notées avant la séance (lun. 10/03) »
+function autreJourTexte(l){
+  const out=[];
+  for(const avant of [true,false]){
+    const x=l.filter(y=>!!y.avant===avant); if(!x.length) continue;
+    const pl=x.length>1, jours=[...new Set(x.map(y=>jour(y.t)))].join(', ');
+    out.push(`série${pl?'s':''} ${x.map(y=>y.serie).join(', ')} notée${pl?'s':''} ${avant?'avant la séance':'après coup'} (${jours})`);
+  }
+  return out.join(', ');
+}
 function lectureRegle(e){
   const v=e.v, f=v.f, out=[];
   if(v.etat==='vide') return 'aucune répétition notée';
-  if(e.exception){
-    out.push(`**exception décidée par Alexandre : ${e.exception}** (la règle de charge ne se juge pas sur cet exo)`);
-    if(e.tr) out.push(({'charge+':'charge en hausse','charge-':'charge en baisse','reps+':'reps en hausse','reps-':'reps en baisse','=':'identique'})[e.tr.sens]||'');
-    return out.filter(Boolean).join(' · ');
-  }
-  if(!f) out.push('fourchette inconnue : règle non appliquée');
-  else if(v.etat==='monter') out.push(`haut de la fourchette sur toutes les séries : monter au prochain passage${v.chargeNum===0?' (ajouter du lest)':''}`);
-  else if(v.etat==='unifier') out.push(`plusieurs charges : une seule au prochain passage, ${v.chargeNum!==null?fr(v.chargeNum)+' kg':v.charge}`);
+  if(e.doute) out.push('**saisie douteuse : ni comparée, ni prise comme référence**');
+  if(e.exception) out.push('**exception décidée par Alexandre** : la règle de charge ne se juge pas sur cet exo (texte et repos en partie 1)');
+  else if(!f) out.push('fourchette inconnue : règle non appliquée');
+  else if(v.etat==='monter') out.push(`haut de la fourchette sur ${v.decide?`les ${v.decide} séries qui comptent`:'toutes les séries'} : monter au prochain passage${v.chargeNum===0?' (ajouter du lest)':''}${e.noteMateriel?' (fait sur un autre matériel cette fois-ci : à confirmer)':''}`);
+  else if(v.etat==='unifier') out.push(`plusieurs charges : une seule au prochain passage, ${v.conseil!==null?fr(v.conseil)+' kg':v.charge}${v.conseil!==null&&v.chargeNum!==null&&v.conseil!==v.chargeNum?' (la plus légère : le choix d\'Alexandre pour ce client)':''}`);
   else {
     const manque=v.faites.length<v.requis ? `, ${v.faites.length} série${v.faites.length>1?'s':''} sur ${v.requis}` : '';
     out.push(`garder ${v.chargeNum!==null?fr(v.chargeNum)+' kg':'la charge'}${v.sousBas?`, une série sous ${f.bas}`:''}${manque}`);
@@ -98,22 +112,29 @@ function lectureRegle(e){
   if(v.typo) out.push('une charge ressemble à une faute de frappe, lue comme les autres');
   const tr=e.tr;
   if(tr){
-    if(tr.regle==='tot') out.push(`**monté sans avoir le haut partout la fois d'avant**${tr.incertain?' (une série non notée la fois d\'avant : peut-être faite, à vérifier)':''}`);
+    if(tr.regle==='tot') out.push(`**monté sans avoir le haut partout la fois d'avant**${montee(e)}${tr.incertain?' (une série non notée la fois d\'avant : peut-être faite, à vérifier)':''}`);
     if(tr.regle==='pasMonte') out.push('**pouvait monter : le haut partout la fois d\'avant, charge inchangée**');
-    if(tr.changement) out.push('**nouvelle machine ou nouvelle version depuis la fois d\'avant (depuis dans l\'appli) : la comparaison ne vaut pas, les références repartent de là**');
+    if(tr.changement==='depuis') out.push('**nouvelle machine ou nouvelle version depuis la fois d\'avant (depuis dans l\'appli) : la comparaison ne vaut pas, les références repartent de là**');
+    else if(tr.changement==='noteAvant') out.push('**la fois d\'avant, sa note parlait d\'un changement sur cet exo (autre matériel, technique, réglage) : la comparaison ne vaut pas**');
+    else if(tr.changement==='noteAilleurs') out.push(`**une note d'une autre séance dit que la machine de cet exo a changé (${tr.durable&&tr.durable.t?jour(tr.durable.t):''}) : la comparaison ne vaut pas, les références repartent de là**`);
     else if(tr.bloc) out.push('nouveau bloc depuis la fois d\'avant : comparaison indicative');
+    if(tr.ailleurs) out.push('fois d\'avant prise dans une autre séance : indicatif, la règle se juge dans la même séance (comme le guide de l\'appli)');
     if(tr.calage) out.push('la fois d\'avant était la semaine de calage du programme : la montée n\'est pas une faute de règle');
-    const sens={'charge+':'charge en hausse','charge-':'charge en baisse','reps+':'reps en hausse','reps-':'reps en baisse','=':'identique','autre':'charge différente'}[tr.sens];
-    if(sens && tr.regle!=='tot') out.push(sens);
-  } else if(!e.prec) out.push('première fois');
-  if(e.autreJour && e.autreJour.length) out.push(`**série ${e.autreJour.map(x=>x.serie).join(', ')} notée un autre jour (${e.autreJour.map(x=>jour(x.t)).join(', ')}) : peut-être la valeur d'une autre séance**`);
-  if(e.noteChangement) out.push('**sa note de la séance parle d\'un changement sur cet exo (machine, salle, remplacement) : comparaison à prendre avec prudence**');
+    if(SENS[tr.sens] && tr.regle!=='tot' && !tr.changement) out.push(e.exception && tr.sens==='charge-' ? 'charge plus légère, ce que permet l\'exception' : SENS[tr.sens]+(tr.sens==='charge+'?montee(e):''));
+  } else if(!e.prec && !e.doute) out.push('première fois');
+  if(e.autreJour && e.autreJour.length){
+    const av=e.autreJour.filter(x=>x.avant), ap=e.autreJour.filter(x=>!x.avant);
+    if(av.length) out.push(`**${autreJourTexte(av)} : sans doute la valeur d'une autre séance (mauvais onglet)**`);
+    if(ap.length) out.push(`**${autreJourTexte(ap)} : rattrapage de mémoire, valeur à confirmer**`);
+  }
+  if(e.noteMateriel) out.push('**sa note dit que cet exo a été fait sur un autre matériel ou ailleurs cette fois-ci : la comparaison ne vaut pas**');
+  else if(e.noteChangement) out.push('**sa note parle d\'un changement sur cet exo (technique, prise, réglage) : comparaison à prendre avec prudence**');
   else if(e.noteParle) out.push('sa note de la séance en parle');
   return out.join(' · ');
 }
 function lectureRepos(r){
   if(!r) return '';
-  if(r.classe==='groupe') return 'séries notées d\'un coup : non mesurable';
+  if(r.classe==='groupe') return r.tardif ? 'séries notées d\'un coup ou en retard : non mesurable' : 'séries notées d\'un coup : non mesurable';
   if(r.med===null) return r.prescrit ? `non mesuré (prévu ${duree(r.prescrit)})` : 'non mesuré';
   return `≈ ${duree(r.med)}${r.prescrit?` (prévu ${duree(r.prescrit)})`:''}${r.classe==='court'?' **écourté**':r.classe==='long'?' long':''}`;
 }
@@ -144,6 +165,7 @@ function rapport(c, maint, force, meta){
   const t=A.tendance(c,W,4), br=A.branche(t,rc), po2=null;
   const exosTous=vraies.flatMap(s=>[...s.exos.values()].map(e=>({s,e})));
   const exosW=exosTous.filter(x=>!x.e.exception);   // une exception d'Alexandre ne compte dans aucun groupe de la règle
+  const vaut=x=>x.e.tr && !x.e.tr.changement && !x.e.tr.bloc && !x.e.tr.ailleurs;   // une comparaison qui vaut
 
   p(`# Bilan de ${c.nom} · semaine ${W}`, '');
   p(`- Export lu : ${meta.fichier}${meta.date?` · données jusqu'au ${jour(meta.date)} ${hm(meta.date)}`:''}`);
@@ -158,27 +180,39 @@ function rapport(c, maint, force, meta){
   const prevues=c.conf.seancesSemaine;
   p(`- **Séances S${W}** : ${vraies.length}${prevues?` sur ${prevues} prévues`:''}${c.conf.rotation?' (séances à la suite, sans jour fixe)':''} · ${vraies.map(s=>`${s.label} ${s.jour?jour(s.jour):''}`).join(', ')||'aucune'}`);
   const dout=ses.filter(s=>s.doute);
-  if(dout.length) p(`- ⚠️ Saisie douteuse : ${dout.map(s=>`${s.label} (${s.exos.size} exo, ${s.t0?jour(s.t0):''}, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ?)`).join(' ; ')}`);
+  if(dout.length) p(`- ⚠️ Saisie douteuse : ${dout.map(s=>`${s.label} (${s.exos.size} exo, ${s.jour?jour(s.jour):''}, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ? Ni comparée, ni prise comme référence)`).join(' ; ')}`);
   const nomE=x=>`${x.s.label} · ${x.e.nom}`;
   const grp=(titre, liste, detail)=>{ if(liste.length) p(`- **${titre}** (${liste.length}) : ${liste.map(x=>nomE(x)+(detail?` ${detail(x)}`:'')).join(' ; ')}`); };
   grp('Montés sans avoir le haut partout la fois d\'avant', exosW.filter(x=>x.e.tr&&x.e.tr.regle==='tot'), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
   grp('Pouvaient monter et sont restés', exosW.filter(x=>x.e.tr&&x.e.tr.regle==='pasMonte'), x=>`(${series(x.e.series)})`);
-  grp('Plusieurs charges dans la même séance', exosW.filter(x=>x.e.v.plusieursCharges), x=>`(${series(x.e.series)})`);
-  grp('Charge en baisse', exosW.filter(x=>x.e.tr&&x.e.tr.sens==='charge-'&&!x.e.tr.changement), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
-  grp('Nouvelle machine ou nouvelle version (références repartent de là, pas une baisse)', exosW.filter(x=>x.e.tr&&x.e.tr.changement), x=>`(${series(x.e.series)})`);
-  grp('Prêts à monter au prochain passage', exosW.filter(x=>x.e.v.etat==='monter'), x=>`(${series(x.e.series)})`);
+  grp('Plusieurs charges dans la même séance', exosW.filter(x=>x.e.v.etat==='unifier'), x=>`(${series(x.e.series)}${x.e.v.conseil!==null?` → une seule : ${fr(x.e.v.conseil)} kg`:''})`);
+  grp('Charge en baisse', exosW.filter(x=>vaut(x)&&x.e.tr.sens==='charge-'), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
+  grp('Nouvelle machine ou nouvelle version, d\'après l\'appli (références repartent de là, pas une baisse)', exosW.filter(x=>x.e.tr&&x.e.tr.changement==='depuis'), x=>`(${series(x.e.series)})`);
+  grp('Changement dit dans une note, cette fois-ci ou la fois d\'avant (autre matériel, technique, réglage : la comparaison ne vaut pas)', exosW.filter(x=>!(x.e.tr&&x.e.tr.changement==='depuis') && (x.e.noteChangement || (x.e.tr&&(x.e.tr.changement==='noteAvant'||x.e.tr.changement==='noteAilleurs')))), x=>`(${series(x.e.series)}${x.e.noteMateriel?', autre matériel':''})`);
+  grp('Prêts à monter au prochain passage', exosW.filter(x=>x.e.v.etat==='monter' && !x.e.noteMateriel), x=>`(${series(x.e.series)})`);
+  // Exceptions : le texte une fois par exo, puis chaque séance avec son repos (souvent la piste de progression choisie).
   const exc=exosTous.filter(x=>x.e.exception);
-  if(exc.length) p(`- **Exceptions décidées par Alexandre** (ne pas « corriger ») : ${exc.map(x=>`${nomE(x)} : ${x.e.exception} (fait : ${series(x.e.series)}${x.e.prec?`, avant : ${series(x.e.prec.e.series)}`:''})`).join(' ; ')}`);
+  if(exc.length){
+    p(`- **Exceptions décidées par Alexandre** (ne pas « corriger » la charge) :`);
+    const parExo=new Map(); exc.forEach(x=>{ const k=A.norm(x.e.nom); (parExo.get(k)||parExo.set(k,[]).get(k)).push(x); });
+    for(const xs of parExo.values()){
+      p(`  - ${xs[0].e.nom} : « ${xs[0].e.exception} »`);
+      for(const x of xs){
+        const r=x.e.repos, rp=x.e.prec && x.e.prec.e.repos;
+        p(`    - ${x.s.label} : ${series(x.e.series)}${x.e.prec?` (la fois d'avant, S${x.e.prec.w} : ${series(x.e.prec.e.series)})`:''} · repos ${lectureRepos(r)||'non mesuré'}${rp&&rp.med!==null?` (la fois d'avant : ≈ ${duree(rp.med)})`:''}${x.e.noteParle?' · sa note en parle (partie 3)':''}`);
+      }
+    }
+  }
   const autres=exosTous.filter(x=>x.e.autreJour && x.e.autreJour.length);
-  if(autres.length) p(`- ⚠️ Séries notées un autre jour que leur séance : ${autres.map(x=>`${nomE(x)} (série ${x.e.autreJour.map(y=>`${y.serie} le ${jour(y.t)}`).join(', ')})`).join(' ; ')}. Leur valeur vient peut-être d'une autre séance.`);
+  if(autres.length) p(`- ⚠️ Séries notées un autre jour que leur séance : ${autres.map(x=>`${nomE(x)} (${autreJourTexte(x.e.autreJour)})`).join(' ; ')}. Notée avant : sans doute une autre séance (mauvais onglet). Notée après coup : rattrapage de mémoire, à confirmer.`);
   const stag=[...c.histo.values()].filter(H=>H.stagne>=3 && H.der && H.der.w<=W && H.der.w>=W-1 && !H.der.e.exception);
   if(stag.length) p(`- **Stagnent depuis 3 séances ou plus** (${stag.length}) : ${stag.map(H=>`${A.labelSeance(prog,H.sid,H.seance)} · ${H.nom} (${H.stagne} séances, ${series(H.der.e.series)})`).join(' ; ')}`);
   const yoyo=[...c.histo.values()].filter(H=>H.yoyo && H.der && H.der.w>=W-1);
   if(yoyo.length) p(`- **Perfs en yo-yo** (${yoyo.length}) : ${yoyo.map(H=>`${A.labelSeance(prog,H.sid,H.seance)} · ${H.nom}`).join(' ; ')}`);
-  const court=exosW.filter(x=>x.e.repos&&x.e.repos.classe==='court'), long=exosW.filter(x=>x.e.repos&&x.e.repos.classe==='long'), groupe=exosW.filter(x=>x.e.repos&&x.e.repos.classe==='groupe');
-  const mesures=exosW.filter(x=>x.e.repos&&x.e.repos.med!==null&&x.e.repos.prescrit), ok=mesures.filter(x=>x.e.repos.classe==='ok');
+  const court=exosTous.filter(x=>x.e.repos&&x.e.repos.classe==='court'), long=exosTous.filter(x=>x.e.repos&&x.e.repos.classe==='long'), groupe=exosTous.filter(x=>x.e.repos&&x.e.repos.classe==='groupe');
+  const mesures=exosTous.filter(x=>x.e.repos&&x.e.repos.med!==null&&x.e.repos.prescrit), ok=mesures.filter(x=>x.e.repos.classe==='ok');
   const ratioLong=long.length ? A.mediane(long.map(x=>x.e.repos.med/x.e.repos.prescrit)) : null;
-  p(`- **Repos réels** (${mesures.length} exos mesurés sur ${exosW.length}) : ${court.length?`**écourtés sur ${court.map(x=>`${x.e.nom} (≈ ${duree(x.e.repos.med)} pour ${duree(x.e.repos.prescrit)})`).join(', ')}**`:'aucun écourté'} · dans le prévu sur ${ok.length} · au-dessus sur ${long.length}${ratioLong?` (en médiane ${fr(Math.round(ratioLong*10)/10)} fois le prévu : la séance s'allonge, la progression n'en souffre pas)`:''}${groupe.length?` · non mesurables sur ${groupe.length} (séries notées d'un coup)`:''}. Détail exo par exo en partie 3.`);
+  p(`- **Repos réels** (${mesures.length} exos mesurés sur ${exosTous.length}) : ${court.length?`**écourtés sur ${court.map(x=>`${x.e.nom} (≈ ${duree(x.e.repos.med)} pour ${duree(x.e.repos.prescrit)})`).join(', ')}**`:'aucun écourté'} · dans le prévu sur ${ok.length} · au-dessus sur ${long.length}${ratioLong?` (en médiane ${fr(Math.round(ratioLong*10)/10)} fois le prévu : la séance s'allonge, la progression n'en souffre pas)`:''}${groupe.length?` · non mesurables sur ${groupe.length} (séries notées d'un coup ou en retard)`:''}. Détail exo par exo en partie 3.`);
   const courtEtChute=court.filter(x=>{ const r=x.e.v.faites.map(s=>s.reps); return r.length>=2 && r[0]-r[r.length-1]>=3; });
   if(courtEtChute.length) p(`  - Repos écourté ET reps qui chutent d'au moins 3 de la 1re à la dernière série : ${courtEtChute.map(x=>`${x.e.nom} (${series(x.e.series)})`).join(' ; ')}. Le repos est une cause probable avant la charge.`);
   if(rc && rc.lecture) p(`- **Récupération (bilan S${W})** : sommeil ${rc.sommeil??'non noté'} · énergie ${rc.energie??'non noté'} · fatigue ${rc.fatigue??'non noté'} · nutrition ${rc.nutrition??'non noté'} → **${rc.lecture}** (repère de l'outil : bonne si sommeil ≥ 7, énergie ≥ 7, fatigue ≤ 5 ; mauvaise si sommeil ≤ 5, énergie ≤ 5 ou fatigue ≥ 7)`);
@@ -242,8 +276,14 @@ function rapport(c, maint, force, meta){
     const occ=H.occ.filter(o=>o.w>=w0 && o.w<=W+1 && !o.s.doute);
     if(!occ.length) continue;
     const d=occ[occ.length-1].e, f=d.v.f;
-    const etat = d.v.etat==='monter' ? 'prêt à monter' : (d.v.plusieursCharges ? 'plusieurs charges' : (H.stagne>=3 ? `stagne depuis ${H.stagne} séances` : ''));
-    p(`- ${H.nom}${f?` (${f.bas}-${f.haut})`:''} : ${occ.map(o=>`S${o.w} ${series(o.e.series)}`).join(' → ')}${etat?` · **${etat}**`:''}${H.yoyo?' · yo-yo':''}`);
+    const etat = d.exception ? '' : d.v.etat==='monter' ? `prêt à monter${d.noteMateriel?' (fait sur un autre matériel : à confirmer)':''}` : (d.v.etat==='unifier' ? 'plusieurs charges' : (H.stagne>=3 ? `stagne depuis ${H.stagne} séances` : ''));
+    // Une nouvelle machine (depuis) ou un changement dit dans une note coupe la suite : ce qui est avant ne se compare pas.
+    const morceau=o=>{
+      const t=o.e.tr, marque = t&&t.changement==='depuis' ? '**nouvelle machine ou version →** ' : '';
+      const note = o.e.noteMateriel ? ' (note : autre matériel)' : (o.e.noteChangement ? ' (note : changement)' : '');
+      return `${marque}S${o.w} ${series(o.e.series)}${note}${o.e.exception?' (exception)':''}`;
+    };
+    p(`- ${H.nom}${f?` (${f.bas}-${f.haut})`:''} : ${occ.map(morceau).join(' → ')}${etat?` · **${etat}**`:''}${H.yoyo?' · yo-yo':''}`);
   }
   p('');
 
@@ -266,10 +306,10 @@ function rapport(c, maint, force, meta){
 
   /* ---------- 7. La semaine en cours ---------- */
   if(wApp>W){
-    const sc=c.seances.filter(s=>s.w===wApp && !s.doute).sort((a,b)=>(a.t0||0)-(b.t0||0));
+    const sc=c.seances.filter(s=>s.w===wApp && !s.doute).sort((a,b)=>(a.jour||0)-(b.jour||0));
     p(`## 7. Semaine ${wApp}, en cours`, '');
     for(const s of sc){
-      p(`- **${s.label}** ${s.t0?jour(s.t0):''} : ${[...s.exos.values()].map(e=>`${e.nom} ${series(e.series)}${e.v.etat==='monter'?' (haut partout)':''}${e.tr&&e.tr.regle==='tot'?' (monté trop tôt)':''}${e.tr&&e.tr.regle==='pasMonte'?' (pouvait monter)':''}`).join(' ; ')}`);
+      p(`- **${s.label}** ${s.jour?jour(s.jour):''} : ${[...s.exos.values()].map(e=>`${e.nom} ${series(e.series)}${e.v.etat==='monter'?' (haut partout)':''}${e.tr&&e.tr.regle==='tot'?' (monté trop tôt)':''}${e.tr&&e.tr.regle==='pasMonte'?' (pouvait monter)':''}${e.noteChangement?' (sa note parle d\'un changement)':''}`).join(' ; ')}`);
     }
     if(c.bilans[wApp]) p(`- Bilan S${wApp} commencé : ${Object.values(c.bilans[wApp].champs).filter(x=>x.val!==null).map(x=>`${x.label} ${fr(x.val)}`).join(' · ')}`);
     p('');
@@ -280,12 +320,14 @@ function rapport(c, maint, force, meta){
   p('**La méthode d\'Alexandre (skill `methode-alex`) décide. En cas de désaccord avec Hersovyac, elle gagne, ou on pose la question à Alexandre.**', '');
   p('- La charge ne monte que quand le haut de la fourchette est atteint sur toutes les séries, avec une seule charge. Jamais sur le RIR, le ressenti ou le numéro de semaine. La semaine 1 d\'un programme sert à caler les charges.');
   p('- Une série sous le bas de la fourchette : pas de règle écrite, on garde la charge ; c\'est à Alexandre de trancher.');
-  p('- Une charge qui baisse alors qu\'une note parle de machine, de salle ou de technique : ce n\'est pas une régression. Lire les notes en entier avant de conclure, et distinguer la semaine de l\'appli (colonne Semaine), la date réelle (MAJ) et une date écrite dans la note.');
+  p('- Une charge qui baisse alors qu\'une note parle de machine, de salle ou de technique : ce n\'est pas une régression. L\'outil repère ces notes (« la comparaison ne vaut pas ») mais peut en manquer une : lire les notes en entier avant de conclure, et distinguer la semaine de l\'appli (colonne Semaine), la date réelle (MAJ) et une date écrite dans la note.');
+  p('- La règle se juge dans la même séance, comme le guide de l\'appli : une comparaison avec une autre séance est indicative. Chez un client qui change de club, chaque club a ses machines et ses charges : jamais de comparaison d\'un club à l\'autre.');
+  p('- Une saisie douteuse (un seul exo, le même jour qu\'une autre séance) n\'est ni comparée ni prise comme référence. Une série notée avant sa séance vient sans doute d\'une autre séance ; notée après coup, c\'est un rattrapage de mémoire.');
   p('- Le point se fait à 4-6 semaines d\'un même bloc : ça monte → on ne touche à rien ; ça stagne et la récupération est bonne → +1 série sur un muscle prioritaire ; ça stagne et la récupération est mauvaise → on baisse le volume avant de monter l\'intensité.');
   p('- Volume : 10 à 20 séries par muscle et par semaine, plancher 12 pour un muscle prioritaire. Prise de masse : 0,25 à 0,5 % du poids par semaine, lue au mois chez un avancé. En surplus, on ne sous-estime jamais la dépense ; en déficit, on ne la surestime jamais.');
   p('- Repos : celui de l\'appli est la référence. Un repos écourté sur un gros mouvement fait perdre des répétitions à charge égale : c\'est la première chose à corriger quand les reps chutent d\'une série à l\'autre.');
   p('', '**Hersovyac (skill `methode-hersovyac`), en lecture secondaire :** la progression se lit sur des semaines, jamais un record à chaque séance ; un jour sans, on baisse la charge sans en faire un sujet ; des perfs en yo-yo plusieurs semaines ou un tendon qui proteste → une variante proche de l\'exo (gardé 4 à 6 semaines minimum) ; un plateau → des séries ajoutées temporairement ou un petit paramètre changé (angle, prise, réglage).', '');
-  p('**Limites de l\'outil :** les repos sont l\'écart entre deux séries notées, à la minute près, série comprise (le repos réel est 30 à 60 s plus court), et une série notée en retard fausse l\'écart ; un changement de machine ne se voit que dans les notes ; le volume ne compte pas l\'indirect au-delà du second muscle cité ; le repère de récupération est celui de l\'outil, pas une règle de la méthode.');
+  p('**Limites de l\'outil :** les repos sont l\'écart entre deux séries notées, à la minute près, série comprise (le repos réel est 30 à 60 s plus court) ; une série tapée à la même minute qu\'une autre ou que la note est écartée (notée en retard) ; un changement de machine ne se voit que par depuis dans l\'appli ou dans les notes ; le volume ne compte pas l\'indirect au-delà du second muscle cité ; le repère de récupération est celui de l\'outil, pas une règle de la méthode.');
   return L.join('\n');
 }
 
