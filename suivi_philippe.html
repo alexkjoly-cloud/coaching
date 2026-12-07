@@ -598,10 +598,10 @@ function majGuide(sid,ei){
   const haut=exo.reps[1];
   const charges=d.series.map(s=>s.kg).filter(k=>k!==null);
   const memeCharge = charges.length===d.series.length && charges.every(k=>k===charges[0]);
-  // Charges différentes : la plus lourde avec laquelle il a atteint le bas de la fourchette,
-  // sinon la plus légère.
+  // Charges différentes : la plus légère avec laquelle il a atteint le bas de la fourchette
+  // (prudence : s'il a changé de charge, c'est souvent qu'une charge passait mal), sinon la plus légère.
   const reussies = d.series.filter(x=>x.kg!==null && x.reps>=exo.reps[0]).map(x=>x.kg);
-  const ref = !charges.length ? null : memeCharge ? charges[0] : (reussies.length ? Math.max(...reussies) : Math.min(...charges));
+  const ref = !charges.length ? null : memeCharge ? charges[0] : (reussies.length ? Math.min(...reussies) : Math.min(...charges));
   const tousEnHaut = d.series.length>=exo.min && d.series.every(s=>s.reps>=haut);
   const fait = d.series.map(s=>`${s.kg!==null?fr(s.kg):'?'} × ${fr(s.reps)}`).join(' · ');
   let objectif, cls='g-obj';

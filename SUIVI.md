@@ -633,6 +633,20 @@ latérales 5 · presse 80 · mollets 15.
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
 
+### Philippe · semaine 5 · premier tour Haut / Bas, bilan le 07/12
+
+**4 séances sur 4** : Haut 1 le 01/12, Bas 1 le 02/12, Haut 2 + Bas 2 le même jour le 05/12
+(rattrapage d'un vendredi sauté).
+- **Durée** : Haut 1 ~1 h 35, Bas 1 ~1 h 15 + 15 min de vélo, Haut 2 ~1 h 20, Bas 2 ~30 min.
+  Entre deux séries : **4 à 5 min** d'après les heures de saisie, pas 2. C'est là que reste le temps en trop
+- **Presse** : il a sauté de 90 à 100 kg (cran prévu : 95), puis il est revenu à 90. Retour à 90
+  la prochaine fois. Détail dans la Sheet, onglet `philippe`, note Bas 1 de la S5
+- **Une seule charge partout ailleurs**, c'est acquis. Ça monte : développé 50 × 12 ×3 et LOW ROW
+  55 × 15 ×3 (haut de la fourchette, on monte) · tirage vertical serré 40 → 45 · leg extension
+  40 × 15 · abducteurs 50 → 55 · écarté et triceps 12 → 14 · adducteurs, crunch, mollets en hausse
+- Leg curl 45 × 12 depuis la S3 : à surveiller, rien d'anormal à 3 semaines
+- Latérales toujours à 5 × 12
+
 ### Philippe · semaine 4 · passage en 4 séances Haut / Bas, le 27/11
 
 Sa demande : *« trois fois par semaine… je reste à la salle facilement deux heures, parfois plus…
@@ -780,7 +794,7 @@ que le dépôt n'est pas privé. Ils iront dans la Sheet et dans son appli.
 |---|---|
 | Qui | **Le père d'Alexandre.** Débutant complet en musculation, senior, **genoux à ménager**. Son appli n'a pas d'onglet bilan : on lit ses séances dans la Sheet quand Alexandre le demande |
 | Format | 🔁 **Depuis le 27/11/2026 (fin S4) : 4 séances courtes Haut / Bas, faites à la suite sans jour fixe** : Haut 1, Bas 1, Haut 2, Bas 2. Sa demande : 3 full body = 2 h et plus avec le cardio, il récupère mal. Repère : 4 par semaine au plus, deux jours de suite possibles, un jour de repos après. Haut ~1 h, Bas 1 ~50 min, Bas 2 ~30 min + son cardio. **12 semaines**, semaine 1 = celle du lundi 02/11/2026 (`DEBUT`) |
-| Programme Haut / Bas | **Haut 1** : tirage vertical large 3 × 10-15 · développé machine 3 × 8-12 · tirage serré à la LOW ROW 3 × 10-15 · latérales 2 × 12-15 · curl 2 × 10-15. **Haut 2** : tirage vertical serré 3 · développé machine plus léger 2 × 10-15 · tirage coudes écartés ou face pull 3 · écarté machine 2 · extension triceps 2. **Bas 1** : presse pieds hauts 2-3 · leg curl 3 · adducteurs 1-2 · mollets à la presse 2 · crunch 2. **Bas 2** : leg extension léger 2-3 · leg curl 2 · abducteurs 2, puis cardio. **Mêmes exercices qu'avant**, seulement répartis : 44 séries par semaine (43 avant), dos 12 (14), pecs 7, quadriceps 6, ischios 5 (3). **L'appli est en blocs, comme celle d'Alexandre (`BLOCS`, `blocPour`)** : S1 à S4 affichent toujours A, B, C avec ses saisies et ses notes, la Haut / Bas commence en **S5 (30/11)**. « La dernière fois » va chercher dans l'ancien A/B/C (champ `suit`). Charges différentes d'une série à l'autre : l'appli propose la plus lourde qui a touché le bas de la fourchette |
+| Programme Haut / Bas | **Haut 1** : tirage vertical large 3 × 10-15 · développé machine 3 × 8-12 · tirage serré à la LOW ROW 3 × 10-15 · latérales 2 × 12-15 · curl 2 × 10-15. **Haut 2** : tirage vertical serré 3 · développé machine plus léger 2 × 10-15 · tirage coudes écartés ou face pull 3 · écarté machine 2 · extension triceps 2. **Bas 1** : presse pieds hauts 2-3 · leg curl 3 · adducteurs 1-2 · mollets à la presse 2 · crunch 2. **Bas 2** : leg extension léger 2-3 · leg curl 2 · abducteurs 2, puis cardio. **Mêmes exercices qu'avant**, seulement répartis : 44 séries par semaine (43 avant), dos 12 (14), pecs 7, quadriceps 6, ischios 5 (3). **L'appli est en blocs, comme celle d'Alexandre (`BLOCS`, `blocPour`)** : S1 à S4 affichent toujours A, B, C avec ses saisies et ses notes, la Haut / Bas commence en **S5 (30/11)**. « La dernière fois » va chercher dans l'ancien A/B/C (champ `suit`). Charges différentes d'une série à l'autre : l'appli propose **la plus légère** qui a touché le bas de la fourchette (changé le 07/12) |
 | Ancien format (S1-S4) | 3 full body A, B, C à la suite, 2 à 3 par semaine, ~1 h 15 annoncé, 2 h en réalité |
 | Séance A | **Écrite par Alexandre, reprise telle quelle** : tirage horizontal coudes ouverts ou face pull 3 × 10-15 · développé machine ou Smith 3 × 8-12 · leg extension léger 2-3 × 10-15 · adducteurs 1-2 × 10-15 · tirage vertical prise large 3 × 10-15 · élévations latérales 2 × 12-15 |
 | Séances B et C | Construites en complément, **des machines simples uniquement**. **B** : leg curl assis ou couché 3 · tirage horizontal poulie prise serrée, ou rowing machine avec appui poitrine 3 · écarté machine 2 · abducteurs 2 · curl 2 · extension triceps poulie 2. **C** : presse pieds hauts 2-3 (descente limitée à ce que les genoux acceptent) · tirage vertical prise serrée 3 · développé machine 2 × 10-15, plus léger qu'en A (développé épaules laissé en option) · tirage horizontal coudes ouverts ou face pull 2 · mollets 2 · crunch machine 2. Sur la rotation : les trois plans du dos, une poussée et un écarté pour les pecs. 🔁 **01/11, ses retouches** : leg curl assis ou couché ; « rowing poitrine en appui » trop obscur pour lui, le tirage poulie prise serrée passe devant ; **oiseau retiré** (trop compliqué, inutile pour lui) au profit du tirage coudes ouverts ou face pull ; **développé épaules remplacé, il ne l'aime pas trop**, gardé en option s'il veut essayer. Ajouté dans les principes : quand il y a deux machines au choix, il en garde une, sinon les chiffres ne se comparent plus |
