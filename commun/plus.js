@@ -64,7 +64,8 @@ function seriesAff(series){
    f : la fourchette (ou null). requis : séries à faire (sinon celles de la fourchette).
    Une charge laissée vide après une série chargée est lue comme la même charge :
    beaucoup ne retapent pas le poids à chaque série. */
-function verdict(series, f, requis){
+function verdict(series, f, requis, opts){
+  opts = opts || {};
   let derniere = '', nonNotees = 0;
   const faites = [];
   (series||[]).forEach(s=>{
@@ -98,15 +99,16 @@ function verdict(series, f, requis){
     out.toutesEnHaut = !out.plusieursCharges && faites.length>=out.requis && faites.every(s=>s.reps>=f.haut);
     out.sousBas = faites.some(s=>s.reps<f.bas);
   }
-  // Charge de référence : la seule ; sinon la plus lourde avec laquelle le bas de la
-  // fourchette est atteint ; sinon la plus légère (même choix que l'appli de Philippe).
+  // Charge de référence : la seule ; sinon, parmi celles qui ont atteint le bas de la fourchette,
+  // la plus lourde (par défaut) ou la plus légère (opts.unifier='legere' : le choix fait pour Philippe
+  // le 07/12, par prudence) ; sinon la plus légère.
   let ref = '';
   if(charges.length===1) ref = charges[0];
   else if(charges.length>1){
     const nums = charges.map(nombre);
     if(nums.every(v=>v!==null)){
       const ok = faites.filter(s=>!f || s.reps>=f.bas).map(s=>nombre(s.kg)).filter(v=>v!==null);
-      ref = String(ok.length ? Math.max(...ok) : Math.min(...nums));
+      ref = String(ok.length ? (opts.unifier==='legere' ? Math.min(...ok) : Math.max(...ok)) : Math.min(...nums));
     } else {
       const compte = {}; faites.forEach(s=>{ if(s.kg!=='') compte[s.kg]=(compte[s.kg]||0)+1; });
       ref = Object.keys(compte).sort((a,b)=>compte[b]-compte[a])[0];
@@ -199,8 +201,11 @@ function demarrerAppli(){
   // Même exercice que celui affiché cette semaine (un exercice remplacé en cours de cycle
   // ne se compare pas à l'ancien), et déjà commencé (des).
   function memeExo(sid,ei,w,ref){
-    const e = PROGRAMME[sid].exos[ei];
+    const e = PROGRAMME[sid].exos[ei], cw = semaine();
     if(e.des && w<e.des) return false;
+    // depuis : l'exo a changé (machine, variante) cette semaine-là, avec ou sans « avant » :
+    // les semaines d'avant ne se comparent pas à celles d'après, même sous le même nom.
+    if(e.depuis && ((cw>=e.depuis && w<e.depuis) || (cw<e.depuis && w>=e.depuis))) return false;
     return vu(sid,ei,w).nom === ref;
   }
   function derniereFois(sid,ei){
@@ -255,8 +260,15 @@ function demarrerAppli(){
     const f = Regle.fourchette(exo.pres);
     const d = derniereFois(sid,ei);
     let html = '', cls = '';
+    if(typeof exo.exception==='string' && exo.exception){
+      // Une exception décidée par Alexandre pour cet exo passe avant la règle de charge.
+      if(d && (!ref.textContent.trim() || d.w!==cw-1)) html += `<div class="pg-l"><span class="pg-k">La dernière fois · semaine ${d.w}</span>${seriesAff(d.series)}</div>`;
+      html += `<div class="pg-l pg-obj"><span class="pg-k">Ta consigne sur cet exo</span>${esc(exo.exception)}</div>`;
+      el.className = 'plus-guide'; el.innerHTML = html; return;
+    }
     if(!d){
-      if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}en gardant 2 répétitions en réserve.</div>`;
+      if(e0.depuis && cw>=e0.depuis) html = `<div class="pg-l pg-obj"><span class="pg-k">Nouvelle machine ou nouvelle version</span>Tu repars de zéro sur celle-ci : trouve une charge qui te fait faire ${f?`entre ${f.bas} et ${f.haut} répétitions`:'ta fourchette'}, en gardant 1 à 2 répétitions en réserve.</div>`;
+      else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}en gardant 2 répétitions en réserve.</div>`;
       else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
     } else {
       const v = Regle.verdict(d.series, f, exo.series);

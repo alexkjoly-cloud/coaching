@@ -49,9 +49,17 @@ L'espace coach (`coach.html`) affiche les mêmes chiffres : il utilise le même 
 
 - `suivi_<client>.html` : une appli par client. Le programme est dans `PROGRAMME`
   (ou `BLOCS`) : `pres:'3 × 8-12'`, `repos:'2 min'`, la cible (`target`) commence par le
-  muscle. L'outil et l'espace coach y relisent fourchettes, repos et muscles : garder ces
-  champs à jour quand on modifie un programme, et noter un nouveau bloc (`desDe`) ou une
-  technique revue (`PR_DEPUIS`) pour que les comparaisons repartent de là.
+  muscle. L'outil, l'espace coach et « Aujourd'hui » relisent ces objets tels quels : garder
+  les champs à jour quand on modifie un programme, et écrire chaque décision dans le
+  programme, pas seulement dans SUIVI.md :
+  - un nouveau bloc (`desDe`) ou une technique revue (`PR_DEPUIS`) : les comparaisons
+    repartent de là, et la 1re semaine d'un programme sert à caler les charges ;
+  - un exo sur une nouvelle machine ou une nouvelle version : `depuis:N` sur l'exo (avec
+    `avant:{…}` si le nom change) ;
+  - les séries qui comptent quand la dernière est facultative : `min:N` ou `decide:N` ;
+  - **une exception décidée par Alexandre** sur un exo : `exception:"…"`, écrite pour le
+    client (« Aujourd'hui » l'affiche à la place de la règle ; l'outil de bilan ne la compte
+    plus comme une faute et la rappelle en tête du rapport).
 - `commun/plus.js` : la règle de progression, et dans les applis « Aujourd'hui » et la Courbe.
 - `commun/analyse.js` : le moteur commun. `outils/bilan.js` : l'outil de bilan.
 - `outils/README.md` : le détail de ce qui est calculé et comment.

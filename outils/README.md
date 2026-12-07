@@ -75,9 +75,23 @@ Utilisé par `coach.html` et par `bilan.js` : les deux voient les mêmes chiffre
   repos prescrit dans l'appli, long au-dessus de 150 % (comme l'onglet de Franz).
 - **Durée d'une séance** : le plus gros groupe de séries notées à moins de 30 min
   d'intervalle ; une série notée des heures plus tard ne l'allonge pas.
+- **Lecture des programmes** : les constantes de l'appli (`PROGRAMME`, `BLOCS`, `PROG_…`,
+  `PLAN`, `PR_DEPUIS`…) sont relues telles quelles, puis parcourues : tout objet qui a un
+  tableau `exos` est une séance (programme simple, blocs de Philippe, blocs et variantes par
+  club d'Alexandre, `base_club`). Si une appli ne s'y prête pas, lecture par motifs.
 - **Début de bloc** : `desDe:N` (programme en blocs) ou `PR_DEPUIS = N` (technique revue)
   dans l'appli. À travers un début de bloc, la règle ne se juge pas et la tendance
-  repart de là.
+  repart de là. La 1re semaine d'un programme (`1`, `desDe`, `PREMIERE_SEMAINE`) est une
+  semaine de calage : une montée juste après n'est pas une faute.
+- **Exo changé** : `depuis:N` sur un exo (nouvelle machine, même nom ou non) : ses
+  comparaisons repartent de la semaine N, la baisse de charge n'est pas une baisse.
+- **Exception** : `exception:"…"` sur un exo (décision d'Alexandre) : pas de jugement de la
+  règle de charge, rappel en tête du rapport, « Aujourd'hui » affiche la consigne.
+- **Charges différentes** : la référence est la plus lourde qui a atteint le bas de la
+  fourchette, ou la plus légère pour un client marqué `unifier:'legere'` dans `CLIENTS`
+  (Philippe, comme son appli depuis le 07/12).
+- **Série notée un autre jour** que le reste de sa séance (plus de 6 h avant ou après) :
+  signalée, sa valeur vient peut-être d'une autre séance.
 - **Tendance du bloc** : chaque exo fait au moins deux fois sur les 4 dernières semaines
   du bloc, première fois contre dernière (charge, sinon répétitions moyennes). La
   majorité monte (60 %) : « ça monte » ; la moitié stagne ou baisse : « ça stagne ».

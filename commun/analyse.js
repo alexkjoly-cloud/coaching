@@ -28,7 +28,8 @@ const J = 864e5;
    rotation:true = séances faites à la suite, sans jour fixe dans la semaine. */
 const CLIENTS = {
   franz:          {nom:'Franz',    appli:'suivi_franz.html',  bilan:true, seancesSemaine:5},
-  philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false, reposDefaut:120, rotation:true},
+  // unifier:'legere' : quand ses charges diffèrent d'une série à l'autre, la référence est la plus légère (07/12).
+  philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false, reposDefaut:120, rotation:true, unifier:'legere'},
   julie:          {nom:'Julie',    appli:'suivi_julie.html',  bilan:false, seancesSemaine:3},
   jean:           {nom:'Jean',     appli:'suivi_jean.html',   bilan:true},
   alexia:         {nom:'Alexia',   appli:'suivi_alexia.html', bilan:true},
@@ -114,9 +115,117 @@ function musclesDe(cible){
   const vus=[...new Set(noms)];
   return vus.map((n,i)=>({nom:n, poids:i===0?1:0.5}));
 }
+/* ---------- Lecture par les objets de l'appli ----------
+   Les applis déclarent leur programme en constantes (PROGRAMME, BLOCS, PROG_ABC…). On relit ces
+   déclarations telles quelles (code du dépôt, donc de confiance) et on parcourt les objets : toute
+   valeur qui a un tableau « exos » est une séance, quelle que soit la forme de l'appli (programme
+   simple, blocs de Philippe, blocs et variantes par club d'Alexandre). */
+// Fin de l'expression qui commence en i : le « ; » (ou la fin de ligne) au niveau 0, chaînes et commentaires sautés.
+function finExpression(c, i, arret){
+  let prof=0;
+  for(let j=i;j<c.length;j++){
+    const ch=c[j];
+    if(ch==='"' || ch==="'"){ for(j++; j<c.length && c[j]!==ch; j++){ if(c[j]==='\\') j++; else if(c[j]==='\n') return -1; } if(j>=c.length) return -1; continue; }
+    if(ch==='`'){
+      for(j++; j<c.length && c[j]!=='`'; j++){
+        if(c[j]==='\\'){ j++; continue; }
+        if(c[j]==='$' && c[j+1]==='{'){ const f=finExpression(c, j+2, '}'); if(f<0) return -1; j=f; }
+      }
+      if(j>=c.length) return -1; continue;
+    }
+    if(ch==='/' && c[j+1]==='/'){ const k=c.indexOf('\n',j); if(k<0) return arret ? -1 : c.length; j=k-1; continue; }
+    if(ch==='/' && c[j+1]==='*'){ const k=c.indexOf('*/',j+2); if(k<0) return -1; j=k+1; continue; }
+    if(arret && prof===0 && ch===arret) return j;
+    if(ch==='(' || ch==='[' || ch==='{') prof++;
+    else if(ch===')' || ch===']' || ch==='}'){ prof--; if(prof<0) return arret ? -1 : j; }
+    else if(!arret && prof===0 && ch===';') return j;
+    else if(!arret && prof===0 && ch==='\n'){
+      const suite=c.slice(j+1, j+80);
+      if(/^\s*(?:const|let|var|function|class|if|for|while|document|window|\/\*|\/\/)\b/.test(suite) || /^\s*$/.test(suite)) return j;
+    }
+  }
+  return arret ? -1 : c.length;
+}
+// Les constantes en majuscules déclarées au premier niveau des scripts de la page.
+function declarations(html){
+  const out=[];
+  for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){
+    const code=m[1], re=/^(?:const|let|var)\s+([A-Z][A-Z0-9_]*)\s*=\s*/gm; let d;
+    while((d=re.exec(code))){
+      const debut=d.index+d[0].length, fin=finExpression(code, debut);
+      if(fin<0) continue;
+      out.push({nom:d[1], expr:code.slice(debut, fin)});
+      re.lastIndex=fin;
+    }
+  }
+  return out;
+}
+// Les évalue dans l'ordre (une déclaration qui échoue est sautée, les autres continuent).
+function valeurs(decls){
+  const noms=[...new Set(decls.map(d=>d.nom))];
+  const corps='"use strict";\n'+noms.map(n=>`var ${n};`).join('')+'\n'
+    + decls.map(d=>`try{ ${d.nom} = (${d.expr}\n); }catch(e){}`).join('\n')
+    + `\nreturn {${noms.map(n=>`${n}:${n}`).join(',')}};`;
+  try{ return new Function(corps)(); }catch(e){ return null; }
+}
+function defDepuisObjet(e, defaut){
+  if(!e || typeof e!=='object' || typeof e.nom!=='string') return null;
+  const series = typeof e.series==='number' ? e.series : 0;
+  let f = typeof e.pres==='string' ? R.fourchette(e.pres) : null;
+  if(!f && Array.isArray(e.reps) && e.reps.length===2) f={series, bas:+e.reps[0], haut:+e.reps[1]};
+  if(!f && !series) return null;
+  const requis = +e.decide || +e.min || series || (f?f.series:0);
+  const cible = [e.target, e.cible, e.muscles].find(x=>typeof x==='string') || '';
+  const repos = reposSec(typeof e.repos==='string' ? e.repos : '') || reposSec(cible) || (defaut&&defaut.reposDefaut) || null;
+  return {nom:decode(e.nom), f, requis, repos, muscles:musclesDe(typeof e.muscles==='string' ? e.muscles : cible),
+          depuis: +e.depuis || null, des: +e.des || null, exception: typeof e.exception==='string' ? decode(e.exception) : null};
+}
+function programmeObjets(html, defaut){
+  const v=valeurs(declarations(html)); if(!v) return null;
+  const res={seances:{}, verrou: v.CLIENT_LOCKED===true, gain:null, calages:[1], blocs:[1], source:'objets'};
+  if(v.PLAN && typeof v.PLAN.gainMin==='number' && typeof v.PLAN.gainMax==='number') res.gain={min:v.PLAN.gainMin, max:v.PLAN.gainMax};
+  const onglets={}; let m; const reTab=/id="tab-([\w-]+)"[^>]*>\s*([^<]+?)\s*</g;
+  while((m=reTab.exec(html))) onglets[m[1]]=decode(m[2]);
+  const ajouter=(sid, s, exos)=>{
+    const S=res.seances[sid]||(res.seances[sid]={label:onglets[sid]||decode(s.titre||s.onglet||s.nom||sid), exos:new Map(), ordre:[]});
+    exos.forEach(e=>{
+      const d=defDepuisObjet(e, defaut); if(!d) return;
+      const k=norm(d.nom); if(!S.exos.has(k)) S.ordre.push(k); S.exos.set(k,d);
+      // l'ancienne version d'un exo remplacé en cours de cycle (avant) garde sa propre fourchette
+      if(e.avant && typeof e.avant==='object'){ const a=defDepuisObjet(Object.assign({}, e, e.avant, {depuis:null}), defaut); if(a){ const ka=norm(a.nom); if(!S.exos.has(ka)){ S.ordre.push(ka); S.exos.set(ka,a); } } }
+    });
+  };
+  const vus=new Set();
+  const parcourir=(o, cle, prof)=>{
+    if(!o || typeof o!=='object' || vus.has(o) || prof>7) return;
+    vus.add(o);
+    if(typeof o.desDe==='number' && !res.calages.includes(o.desDe)) res.calages.push(o.desDe);
+    if(Array.isArray(o.exos) && cle && !/^\d+$/.test(cle)){
+      ajouter(cle, o, o.exos);
+      // Variantes par club (appli d'Alexandre) : la séance « base_club » a ses remplaçants et ses ajouts.
+      if(o.parClub && typeof o.parClub==='object') for(const [club, pc] of Object.entries(o.parClub)){
+        if(!pc || typeof pc!=='object') continue;
+        const retire=Array.isArray(pc.retire)?pc.retire:[], rem=pc.remplace||{}, mod=pc.modifie||{}, ins=pc.insere||{};
+        const exos=o.exos.filter(e=>!retire.includes(e.exo)).flatMap(e=>[rem[e.exo] || Object.assign({}, e, mod[e.exo]||{})].concat(Array.isArray(ins[e.exo])?ins[e.exo]:[]));
+        ajouter(`${cle}_${club}`, o, exos);
+      }
+    }
+    for(const [k,x] of Object.entries(o)) if(x && typeof x==='object' && k!=='exos') parcourir(x, Array.isArray(o) ? cle : k, prof+1);
+  };
+  for(const [nom,val] of Object.entries(v)) if(val && typeof val==='object') parcourir(val, nom, 0);
+  if(typeof v.PREMIERE_SEMAINE==='number' && !res.calages.includes(v.PREMIERE_SEMAINE)) res.calages.push(v.PREMIERE_SEMAINE);
+  res.calages.sort((a,b)=>a-b);
+  res.blocs=[...new Set(res.calages.concat(typeof v.PR_DEPUIS==='number' ? [v.PR_DEPUIS] : []))].sort((a,b)=>a-b);
+  return Object.keys(res.seances).length ? res : null;
+}
 function lireProgramme(html, defaut){
+  // D'abord les objets de l'appli ; si l'appli ne s'y prête pas, la lecture par motifs (ancienne méthode).
+  let p=null; try{ p=programmeObjets(html, defaut); }catch(e){ p=null; }
+  return p || lireProgrammeMotifs(html, defaut);
+}
+function lireProgrammeMotifs(html, defaut){
   defaut=defaut||{};
-  const res={seances:{}, verrou:/const\s+CLIENT_LOCKED\s*=\s*true/.test(html)};
+  const res={seances:{}, verrou:/const\s+CLIENT_LOCKED\s*=\s*true/.test(html), source:'motifs'};
   // Débuts de bloc : un nouveau programme (BLOCS, desDe:N) ou une technique revue (PR_DEPUIS = N).
   // Avant ce début, les charges ne se comparent plus à celles d'après.
   const g=/\bgainMin\s*:\s*([\d.]+)[\s\S]{0,200}?\bgainMax\s*:\s*([\d.]+)/.exec(html);
@@ -293,7 +402,8 @@ function evaluer(c, prog){
       const k=s.sid+'|'+norm(e.nom);
       let L=h.get(k); if(!L){ L={k, sid:s.sid, seance:s.seance, nom:e.nom, occ:[]}; h.set(k,L); }
       const d=defExo(c.prog,s.sid,e.nom);
-      e.def=d; e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis);
+      e.def=d; e.v=R.verdict(e.series.map(x=>({kg:x.kg,reps:x.reps})), d&&d.f, d&&d.requis, {unifier:c.conf.unifier});
+      e.exception=(d&&d.exception)||null;
       e.repos=reposExo(e, d ? d.repos : (c.conf.reposDefaut||null));
       e.tr=null; e.prec=null; e.precAilleurs=false;
       L.occ.push({w:s.w, t:s.t0, e, s});
@@ -307,7 +417,11 @@ function evaluer(c, prog){
     s.debut = best.length ? new Date(best[0]) : s.t0;
     s.fin = best.length ? new Date(best[best.length-1]) : s.t1;
     s.duree = best.length>1 ? (best[best.length-1]-best[0])/1000 : null;
+    s.jour = s.debut || s.t0;   // le jour où la séance a vraiment eu lieu (une série notée un autre jour ne le déplace pas)
     s.aPart = ts.length-best.length;
+    // Une série notée un autre jour que le reste de la séance (oubli rattrapé, mauvais onglet, correction) :
+    // sa valeur est peut-être celle d'une autre séance.
+    for(const e of s.exos.values()) e.autreJour = (s.debut && s.fin) ? e.series.filter(x=>x.t && (x.t < +s.debut-6*3600e3 || x.t > +s.fin+6*3600e3)).map(x=>({serie:x.serie, t:x.t})) : [];
     // Une note de la séance qui parle de l'exo (et d'un changement : machine, salle, remplacement).
     if(s.note){
       const n=' '+sansAccent(s.note.texte).replace(/[^a-z0-9]+/g,' ')+' ';
@@ -344,11 +458,15 @@ function evaluer(c, prog){
     // Un début de bloc entre deux fois (nouveau programme, technique revue) : la règle ne se juge pas.
     for(const o of L.occ){
       const p=o.e.prec; if(!p || !o.e.tr) continue;
-      if(p.w<debutBloc(c.prog,o.w)){ o.e.tr.regle=null; o.e.tr.bloc=true; }
+      const dep=o.e.def && o.e.def.depuis;
+      if(o.e.exception){ o.e.tr.regle=null; o.e.tr.exception=true; }   // exception décidée par Alexandre : la règle de charge ne se juge pas
+      if(dep && p.w<dep && o.w>=dep){ o.e.tr.regle=null; o.e.tr.bloc=true; o.e.tr.changement=true; }   // nouvelle machine ou version (depuis)
+      else if(p.w<debutBloc(c.prog,o.w)){ o.e.tr.regle=null; o.e.tr.bloc=true; }
       // La fois d'avant était la semaine de calage d'un programme (S1, ou la 1re semaine d'un bloc) : pas de faute de règle.
       else if(o.e.tr.regle==='tot' && calage(c.prog,p.w)){ o.e.tr.regle=null; o.e.tr.calage=true; }
     }
-    const dB=debutBloc(c.prog, L.occ.length ? L.occ[L.occ.length-1].w : 1);
+    const wDer=L.occ.length ? L.occ[L.occ.length-1].w : 1, depDer=L.occ.length && L.occ[L.occ.length-1].e.def ? L.occ[L.occ.length-1].e.def.depuis : null;
+    const dB=Math.max(debutBloc(c.prog, wDer), depDer && depDer<=wDer ? depDer : 1);
     const dansBloc=L.occ.filter(o=>o.w>=dB);
     let n=0; for(let i=dansBloc.length-1;i>=1;i--){ const sens=dansBloc[i].e.tr && dansBloc[i].e.tr.sens; if(sens==='charge+'||sens==='reps+') break; n++; }
     L.stagne=n; L.der=L.occ[L.occ.length-1];
@@ -378,13 +496,14 @@ function signaux(c, maint){
   for(const L of c.histo.values()){
     const d=L.der; if(!d || !(maint-d.t<ACTIF_JOURS*J) || d.s.doute) continue;
     const r10=maint-d.t<10*J;
+    if(d.e.exception) continue;   // exception d'Alexandre : pas un signal de règle
     if(d.e.v.etat==='monter') sig.monter.push(L);
     if(d.e.v.plusieursCharges && r10) sig.unifier.push(L);
     if(d.e.v.typo && r10) sig.typo.push(L);
     if(d.e.tr && r10 && !d.e.noteChangement){   // expliqué par une note de la séance : pas un signal
       if(d.e.tr.regle==='tot') sig.tot.push(L);
       if(d.e.tr.regle==='pasMonte') sig.pasMonte.push(L);
-      if(d.e.tr.sens==='charge-') sig.baisses.push(L);
+      if(d.e.tr.sens==='charge-' && !d.e.tr.changement) sig.baisses.push(L);
     }
     if(d.e.repos && d.e.repos.classe==='court' && r10) sig.reposCourt.push(L);
     if(L.stagne>=3) sig.stagnent.push(L);
@@ -445,7 +564,8 @@ function tendance(c, wFin, nbSem){
   const dB=debutBloc(c.prog,wFin), w0=Math.max(wFin-nbSem+1, dB);
   const res={fenetre:[w0,wFin], debutBloc:dB, semainesBloc:wFin-dB+1, monte:[], stagne:[], baisse:[], n:0, lecture:null};
   for(const L of c.histo.values()){
-    const o=L.occ.filter(x=>x.w>=w0 && x.w<=wFin && !x.s.doute && x.e.v.etat!=='vide');
+    const dep=L.occ.length && L.occ[L.occ.length-1].e.def ? L.occ[L.occ.length-1].e.def.depuis : null;
+    const o=L.occ.filter(x=>x.w>=w0 && x.w<=wFin && (!dep || dep>wFin || x.w>=dep) && !x.s.doute && x.e.v.etat!=='vide' && !x.e.exception);
     if(o.length<2) continue;
     const a=o[0].e.v, b=o[o.length-1].e.v;
     let sens;

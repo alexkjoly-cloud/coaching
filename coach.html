@@ -448,10 +448,10 @@ function ligneFil(ev){
 }
 function carteClient(c){
   const conf=c.conf, sig=signaux(c), w=semaineApp(c), lundi=debutSemaine(new Date());
-  const cetteSem=c.seances.filter(s=>s.t0 && s.t0>=lundi && !s.doute);
+  const cetteSem=c.seances.filter(s=>s.jour && s.jour>=lundi && !s.doute);
   const jours=[0,1,2,3,4,5,6].map(i=>{
     const d=new Date(lundi); d.setDate(d.getDate()+i);
-    const fait=cetteSem.some(s=>s.t0.toDateString()===d.toDateString());
+    const fait=cetteSem.some(s=>s.jour.toDateString()===d.toDateString());
     const auj=d.toDateString()===new Date().toDateString();
     return `<span class="jour${fait?' fait':''}${auj?' auj':''}"><i></i>${'LMMJVSD'[i]}</span>`;
   }).join('');
@@ -534,9 +534,12 @@ function puces(e){
     if(tr.regle==='tot') out.push(`<span class="chip warn">monté sans le haut partout${tr.incertain?' ?':''}</span>`);
     if(tr.regle==='pasMonte') out.push(`<span class="chip warn">pouvait monter</span>`);
     const s={'charge+':['up','charge ↑'],'reps+':['up','reps ↑'],'charge-':['bad','charge ↓'],'reps-':['bad','reps ↓']}[tr.sens];
-    if(s && !(tr.regle==='tot' && tr.sens==='charge+')) out.push(`<span class="chip ${s[0]}">${s[1]}</span>`);
-    if(tr.bloc) out.push(`<span class="chip">nouveau bloc</span>`);
+    if(s && !(tr.regle==='tot' && tr.sens==='charge+') && !tr.changement) out.push(`<span class="chip ${s[0]}">${s[1]}</span>`);
+    if(tr.changement) out.push(`<span class="chip info">nouvelle machine : références repartent</span>`);
+    else if(tr.bloc) out.push(`<span class="chip">nouveau bloc</span>`);
   }
+  if(e.exception) out.push(`<span class="chip info">exception : ${esc(e.exception.length>70?e.exception.slice(0,68)+'…':e.exception)}</span>`);
+  if(e.autreJour && e.autreJour.length) out.push(`<span class="chip warn">série ${e.autreJour.map(x=>x.serie).join(', ')} notée le ${e.autreJour.map(x=>jj(x.t)).join(', ')}</span>`);
   if(e.noteChangement) out.push(`<span class="chip info">sa note parle d'un changement</span>`);
   else if(e.noteParle) out.push(`<span class="chip info">sa note en parle</span>`);
   return out.length ? `<div class="chips">${out.join('')}</div>` : '';
@@ -610,7 +613,7 @@ function etatLigne(L){
 function blocTendance(c){
   const wApp=semaineApp(c); if(wApp===null) return '';
   const lundi=A.debutSemaine(new Date());
-  const enCours=c.seances.some(s=>s.w===wApp && s.t0 && s.t0>=lundi);
+  const enCours=c.seances.some(s=>s.w===wApp && s.jour && s.jour>=lundi);
   const wFin=enCours ? wApp-1 : wApp;
   const t=A.tendance(c,wFin,4), r=A.recup(c,wFin)||A.recup(c,wFin-1), br=A.branche(t,r);
   let h='';

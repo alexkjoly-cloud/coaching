@@ -83,6 +83,11 @@ const fourch=e=>{
 function lectureRegle(e){
   const v=e.v, f=v.f, out=[];
   if(v.etat==='vide') return 'aucune répétition notée';
+  if(e.exception){
+    out.push(`**exception décidée par Alexandre : ${e.exception}** (la règle de charge ne se juge pas sur cet exo)`);
+    if(e.tr) out.push(({'charge+':'charge en hausse','charge-':'charge en baisse','reps+':'reps en hausse','reps-':'reps en baisse','=':'identique'})[e.tr.sens]||'');
+    return out.filter(Boolean).join(' · ');
+  }
   if(!f) out.push('fourchette inconnue : règle non appliquée');
   else if(v.etat==='monter') out.push(`haut de la fourchette sur toutes les séries : monter au prochain passage${v.chargeNum===0?' (ajouter du lest)':''}`);
   else if(v.etat==='unifier') out.push(`plusieurs charges : une seule au prochain passage, ${v.chargeNum!==null?fr(v.chargeNum)+' kg':v.charge}`);
@@ -95,11 +100,13 @@ function lectureRegle(e){
   if(tr){
     if(tr.regle==='tot') out.push(`**monté sans avoir le haut partout la fois d'avant**${tr.incertain?' (une série non notée la fois d\'avant : peut-être faite, à vérifier)':''}`);
     if(tr.regle==='pasMonte') out.push('**pouvait monter : le haut partout la fois d\'avant, charge inchangée**');
-    if(tr.bloc) out.push('nouveau bloc depuis la fois d\'avant : comparaison indicative');
+    if(tr.changement) out.push('**nouvelle machine ou nouvelle version depuis la fois d\'avant (depuis dans l\'appli) : la comparaison ne vaut pas, les références repartent de là**');
+    else if(tr.bloc) out.push('nouveau bloc depuis la fois d\'avant : comparaison indicative');
     if(tr.calage) out.push('la fois d\'avant était la semaine de calage du programme : la montée n\'est pas une faute de règle');
     const sens={'charge+':'charge en hausse','charge-':'charge en baisse','reps+':'reps en hausse','reps-':'reps en baisse','=':'identique','autre':'charge différente'}[tr.sens];
     if(sens && tr.regle!=='tot') out.push(sens);
   } else if(!e.prec) out.push('première fois');
+  if(e.autreJour && e.autreJour.length) out.push(`**série ${e.autreJour.map(x=>x.serie).join(', ')} notée un autre jour (${e.autreJour.map(x=>jour(x.t)).join(', ')}) : peut-être la valeur d'une autre séance**`);
   if(e.noteChangement) out.push('**sa note de la séance parle d\'un changement sur cet exo (machine, salle, remplacement) : comparaison à prendre avec prudence**');
   else if(e.noteParle) out.push('sa note de la séance en parle');
   return out.join(' · ');
@@ -120,7 +127,7 @@ function choisirSemaine(c, maint, force){
   const bc=A.dernierBilan(c,true);
   if(bc && bc.t1 && maint-bc.t1<8*J && wApp!==null && bc.w>=wApp-1) return {W:bc.w, wApp, pourquoi:`dernier bilan complet, rempli ${jour(bc.t1)}`};
   const lundi=A.debutSemaine(new Date(maint));
-  const enCours=c.seances.some(s=>s.w===wApp && s.t0 && s.t0>=lundi);
+  const enCours=c.seances.some(s=>s.w===wApp && s.jour && s.jour>=lundi);
   let W=enCours ? wApp-1 : wApp;
   if(!c.seances.some(s=>s.w===W)) W=wApp;
   return {W, wApp, pourquoi: W===wApp ? 'dernière semaine notée' : 'dernière semaine terminée'};
@@ -131,11 +138,12 @@ function rapport(c, maint, force, meta){
   const L=[]; const p=(...x)=>L.push(...x);
   const {W, wApp, pourquoi}=choisirSemaine(c, maint, force);
   const prog=c.prog, sig=A.signaux(c, maint);
-  const ses=c.seances.filter(s=>s.w===W).sort((a,b)=>(a.t0||0)-(b.t0||0));
+  const ses=c.seances.filter(s=>s.w===W).sort((a,b)=>(a.jour||0)-(b.jour||0));
   const vraies=ses.filter(s=>!s.doute);
   const b=c.bilans[W], rc=A.recup(c,W), po=A.poids(c,W);
   const t=A.tendance(c,W,4), br=A.branche(t,rc), po2=null;
-  const exosW=vraies.flatMap(s=>[...s.exos.values()].map(e=>({s,e})));
+  const exosTous=vraies.flatMap(s=>[...s.exos.values()].map(e=>({s,e})));
+  const exosW=exosTous.filter(x=>!x.e.exception);   // une exception d'Alexandre ne compte dans aucun groupe de la règle
 
   p(`# Bilan de ${c.nom} · semaine ${W}`, '');
   p(`- Export lu : ${meta.fichier}${meta.date?` · données jusqu'au ${jour(meta.date)} ${hm(meta.date)}`:''}`);
@@ -148,7 +156,7 @@ function rapport(c, maint, force, meta){
   /* ---------- 1. L'essentiel ---------- */
   p('## 1. L\'essentiel', '');
   const prevues=c.conf.seancesSemaine;
-  p(`- **Séances S${W}** : ${vraies.length}${prevues?` sur ${prevues} prévues`:''}${c.conf.rotation?' (séances à la suite, sans jour fixe)':''} · ${vraies.map(s=>`${s.label} ${s.t0?jour(s.t0):''}`).join(', ')||'aucune'}`);
+  p(`- **Séances S${W}** : ${vraies.length}${prevues?` sur ${prevues} prévues`:''}${c.conf.rotation?' (séances à la suite, sans jour fixe)':''} · ${vraies.map(s=>`${s.label} ${s.jour?jour(s.jour):''}`).join(', ')||'aucune'}`);
   const dout=ses.filter(s=>s.doute);
   if(dout.length) p(`- ⚠️ Saisie douteuse : ${dout.map(s=>`${s.label} (${s.exos.size} exo, ${s.t0?jour(s.t0):''}, le même jour qu'une autre séance : mauvais onglet ou mauvaise semaine ?)`).join(' ; ')}`);
   const nomE=x=>`${x.s.label} · ${x.e.nom}`;
@@ -156,9 +164,14 @@ function rapport(c, maint, force, meta){
   grp('Montés sans avoir le haut partout la fois d\'avant', exosW.filter(x=>x.e.tr&&x.e.tr.regle==='tot'), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
   grp('Pouvaient monter et sont restés', exosW.filter(x=>x.e.tr&&x.e.tr.regle==='pasMonte'), x=>`(${series(x.e.series)})`);
   grp('Plusieurs charges dans la même séance', exosW.filter(x=>x.e.v.plusieursCharges), x=>`(${series(x.e.series)})`);
-  grp('Charge en baisse', exosW.filter(x=>x.e.tr&&x.e.tr.sens==='charge-'), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
+  grp('Charge en baisse', exosW.filter(x=>x.e.tr&&x.e.tr.sens==='charge-'&&!x.e.tr.changement), x=>`(${series(x.e.prec.e.series)} → ${series(x.e.series)})`);
+  grp('Nouvelle machine ou nouvelle version (références repartent de là, pas une baisse)', exosW.filter(x=>x.e.tr&&x.e.tr.changement), x=>`(${series(x.e.series)})`);
   grp('Prêts à monter au prochain passage', exosW.filter(x=>x.e.v.etat==='monter'), x=>`(${series(x.e.series)})`);
-  const stag=[...c.histo.values()].filter(H=>H.stagne>=3 && H.der && H.der.w<=W && H.der.w>=W-1);
+  const exc=exosTous.filter(x=>x.e.exception);
+  if(exc.length) p(`- **Exceptions décidées par Alexandre** (ne pas « corriger ») : ${exc.map(x=>`${nomE(x)} : ${x.e.exception} (fait : ${series(x.e.series)}${x.e.prec?`, avant : ${series(x.e.prec.e.series)}`:''})`).join(' ; ')}`);
+  const autres=exosTous.filter(x=>x.e.autreJour && x.e.autreJour.length);
+  if(autres.length) p(`- ⚠️ Séries notées un autre jour que leur séance : ${autres.map(x=>`${nomE(x)} (série ${x.e.autreJour.map(y=>`${y.serie} le ${jour(y.t)}`).join(', ')})`).join(' ; ')}. Leur valeur vient peut-être d'une autre séance.`);
+  const stag=[...c.histo.values()].filter(H=>H.stagne>=3 && H.der && H.der.w<=W && H.der.w>=W-1 && !H.der.e.exception);
   if(stag.length) p(`- **Stagnent depuis 3 séances ou plus** (${stag.length}) : ${stag.map(H=>`${A.labelSeance(prog,H.sid,H.seance)} · ${H.nom} (${H.stagne} séances, ${series(H.der.e.series)})`).join(' ; ')}`);
   const yoyo=[...c.histo.values()].filter(H=>H.yoyo && H.der && H.der.w>=W-1);
   if(yoyo.length) p(`- **Perfs en yo-yo** (${yoyo.length}) : ${yoyo.map(H=>`${A.labelSeance(prog,H.sid,H.seance)} · ${H.nom}`).join(' ; ')}`);
@@ -284,10 +297,11 @@ function tour(M, maint, meta){
   const lundi=A.debutSemaine(new Date(maint));
   for(const c of actifs){
     const sig=A.signaux(c, maint), wApp=A.semaineApp(c, maint);
-    const cetteSem=c.seances.filter(s=>s.t0 && s.t0>=lundi && !s.doute);
+    const cetteSem=c.seances.filter(s=>s.jour && s.jour>=lundi && !s.doute);
+    const semAvant=c.seances.filter(s=>s.jour && s.jour>=lundi-7*J && s.jour<lundi && !s.doute);
     const bc=A.dernierBilan(c,true), be=A.dernierBilan(c,false);
     p(`## ${c.nom} (\`${c.id}\`) · semaine ${wApp} de son appli`);
-    p(`- Dernière saisie ${jour(c.derniere)} ${hm(c.derniere)} · ${cetteSem.length} séance${cetteSem.length>1?'s':''} cette semaine (${cetteSem.map(s=>`${s.label} ${JOURS[s.t0.getDay()]}`).join(', ')||'aucune'})`);
+    p(`- Dernière saisie ${jour(c.derniere)} ${hm(c.derniere)} · ${cetteSem.length} séance${cetteSem.length>1?'s':''} cette semaine (${cetteSem.map(s=>`${s.label} ${JOURS[s.jour.getDay()]}`).join(', ')||'aucune'}) · semaine d'avant : ${semAvant.length}${c.conf.seancesSemaine?` sur ${c.conf.seancesSemaine}`:''} (${semAvant.map(s=>`${s.label} ${JOURS[s.jour.getDay()]}`).join(', ')||'aucune'})`);
     if(c.conf.bilan || bc) p(`- Bilan : ${bc?`dernier complet S${bc.w}, rempli ${jour(bc.t1)} ${hm(bc.t1)}`:'aucun complet'}${be&&(!bc||be.w>bc.w)?` · S${be.w} commencé`:''}`);
     const n=(x,t)=>x.length?`${x.length} ${t}`:null;
     const s=[n(sig.tot,'monté(s) trop tôt'),n(sig.pasMonte,'pouvai(en)t monter'),n(sig.unifier,'à plusieurs charges'),n(sig.baisses,'en baisse'),n(sig.stagnent,'stagne(nt)'),n(sig.reposCourt,'repos écourté(s)'),n(sig.monter,'prêt(s) à monter')].filter(Boolean);
