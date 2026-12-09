@@ -29,6 +29,8 @@ const J = 864e5;
 const CLIENTS = {
   franz:          {nom:'Franz',    appli:'suivi_franz.html',  bilan:true, seancesSemaine:5},
   // unifier:'legere' : quand ses charges diffèrent d'une série à l'autre, la référence est la plus légère (07/12).
+  // 09/12 : 3 full body A, B, C à la suite, 2 ou 3 par semaine (3 visées).
+  alexis:         {nom:'Alexis',   appli:'suivi_alexis.html', bilan:true, rotation:true, seancesSemaine:3},
   philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false, reposDefaut:120, rotation:true, unifier:'legere'},
   julie:          {nom:'Julie',    appli:'suivi_julie.html',  bilan:false, seancesSemaine:3},
   jean:           {nom:'Jean',     appli:'suivi_jean.html',   bilan:true},

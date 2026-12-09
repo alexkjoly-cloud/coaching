@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **02/12/2026**
+Dernière mise à jour : **09/12/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -842,6 +842,32 @@ que le dépôt n'est pas privé. Ils iront dans la Sheet et dans son appli.
 | Ce que l'appli fait | Ouvre directement **la prochaine séance** (bouton « J'ai fini ma séance », ou 3 h après sa dernière saisie). Sous chaque exercice : **la dernière fois**, **la montée en charge calculée** sur sa charge, et **l'objectif du jour** (même charge et une répétition de plus, ou monter d'un cran sur toutes les séries). Chrono de repos qui passe au vert à 2 min. Données envoyées dans la Sheet, onglet `philippe` : **il existe** (une ligne vide le 01/11 à 22 h 17, sans doute un essai d'Alexandre) |
 | Montée en charge | ✅ **Tranché le 27/11 : 2 paliers, ceux de la méthode (50 % × 8, 80 % × 4)**. Les 3 paliers à 12 / 8 / 6 coûtaient ~18 séries d'échauffement par séance, une bonne partie de ses 2 h. Alexandre peut revenir dessus |
 | Limite | Une même séance faite deux fois dans la même semaine s'écrase (les données sont rangées par semaine). Avec 4 séances différentes, ça n'arrive qu'à partir d'une 5e dans la semaine : d'où « 4 au plus » |
+
+---
+
+## ALEXIS — appli prête le 09/12/2026 (`suivi_alexis.html`), en attente de ses réponses
+
+⚠️ **Dépôt public** : son poids, sa taille, ses mensurations, son sommeil et ses photos ne
+vont **pas** ici. Ils sont dans son formulaire, dans la Sheet et dans la conversation.
+
+| | |
+|---|---|
+| Qui | Débutant (moins de 6 mois de pratique, rien en ce moment), bureau, peu de pas. Formule **suivi + diète, 3 mois**. Objectif : **recomposition, remise en forme**, pas de muscle prioritaire, pas de blessure. Mange mal : saute le dîner, grignote au bureau. Ne sait pas compter les macros. Une échéance perso dans 3 mois : **on y va fort** |
+| Salle | Pas encore choisie. **On Air en premier**, sinon Fitness Park ou Rituel Fitness. Le formulaire dit « maison », il va en salle |
+| Format | **3 full body A, B, C faits à la suite, sans jour fixe**, 2 ou 3 par semaine (3 visées), 35 à 45 min, surtout des machines, **2 séries par exo** près de l'échec. A/B/C plutôt qu'A/B : les données sont rangées par semaine, un 2e A dans la même semaine écraserait le 1er. 13 semaines |
+| Séance A | Développé couché machine 2 × 8-12 · tirage vertical prise large 2 × 8-12 · presse 2 × 10-15 · rowing poulie prise serrée 2 × 8-12 · leg curl assis 2 × 10-15 · élévations latérales machine 2 × 12-20 · curl machine 2 × 10-15 |
+| Séance B | Développé incliné machine 2 × 8-12 · rowing appui poitrine coudes ouverts 2 × 8-12 · leg extension 2 × 10-15 · leg curl allongé 2 × 10-15 · latérales machine · curl poulie basse 2 × 10-15 · extension triceps poulie haute corde 2 × 10-15 |
+| Séance C | Tirage vertical prise serrée neutre 2 × 8-12 · pec deck 2 × 10-15 · tirage horizontal barre large 2 × 8-12 · latérales machine · extension triceps au-dessus de la tête poulie 2 × 10-15 · adducteurs 2 × 12-15 · mollets à la presse 2 × 12-15 |
+| Volume | Tour A+B+C = 42 séries : **haut 30 (71 %), jambes 12**, compté par muscle. Pecs 6 · grand dorsal 6 · latérales 6 · haut du dos et arrière d'épaule 4 · biceps 4 · triceps 4 · quadris 4 · ischios 4 · adducteurs 2 · mollets 2. Pas de RDL. Sous le plancher de 12 : normal pour un débutant à 2 séries, le levier si ça stagne avec une bonne récup = +1 série sur l'exo qui bloque |
+| Repos, RIR | 2 min 30 gros exos · 2 min leg curl, leg ext, pec deck, adducteurs · 1 min 30 latérales, bras, mollets. **S1 = calage à RIR 2.** Ensuite RIR 1-2 sur les gros, 1 sur les petits, 0 sur les petits après un mois. Échauffement : 50 % × 6-8 puis 80 % × 3-4 sur les gros, une série sur l'isolation |
+| À vérifier à la salle | Élévations latérales **à la machine**, développé **incliné machine**, rowing **appui poitrine**, leg curl **allongé** ET assis, **pec deck**, mollets à la presse. S'il manque une machine : la remplacer dans `PROGRAMME`, garder le muscle en tête de `target` |
+| Diète | Maintenance estimée **~2 200 kcal** (Mifflin × 1,3 à 1,35, gardée basse : en déficit on ne surestime jamais la dépense). **Budget 13 300 kcal par semaine** (repère 1 900 par jour), il répartit comme il veut. **Protéines 145 g par jour minimum, ne bougent jamais. Lipides 60 g minimum.** Le reste est libre. Déficit ~300 kcal au départ, ~450-500 quand les pas sont montés : pas plus, sinon il ne gagne plus de muscle. Visée **0,5 à 1 % du poids par semaine** |
+| Pas | Montée progressive : **5 000 en S1, 6 500 en S2, 7 500 ensuite, puis stable** (`PAS_SEM`). Stable pour que la balance ne mesure qu'une chose : ce qu'il mange |
+| Règle d'ajustement (dans l'appli, `calculCible`) | Sur la **moyenne de la semaine des pesées du matin**, jamais un jour isolé. S1 = pas de jugement (eau, sel, reprise). **Perte < 0,5 %/sem deux semaines de suite → −1 000 kcal/semaine** (plancher 11 900), **sauf** si le tour de taille a baissé d'1 cm ou plus (recompo, on garde) ou si les pas sont sous la cible de plus de 1 500 (on corrige les pas d'abord). **Perte > 1 %/sem deux semaines de suite (S1 → S2 non compté) → +1 000.** Une seule semaine = on ne touche à rien. Les protéines ne bougent pas. L'appli annonce, Alexandre confirme au bilan ; chaque palier va dans `PALIERS` |
+| Appli | Onglets : Consignes (ouvert par défaut), Séances (page « Ton programme arrive » tant que `PROGRAMME_PRET=false`), Diète (budget de la semaine, encas de bureau, soir express, guide Yazio, cru/cuit, week-end), Pesées (poids, kcal, protéines par jour ; la moyenne part dans le bilan), Bilan (dimanche), Corps (mensurations toutes les 4 semaines). Clés préfixées `alexis-`. Dans `CLIENTS` (`commun/analyse.js`) avec `rotation:true`, `seancesSemaine:3` |
+| Au démarrage | 1) Ajuster le programme à sa salle et à 2 ou 3 séances. 2) `PROGRAMME_PRET = true`. 3) `DEBUT = 'AAAA-MM-JJ'` (lundi de sa S1) : la semaine se cale seule |
+| À vérifier côté Sheet | L'onglet `alexis` se crée à la 1re saisie (le script n'est pas lisible depuis Drive, constaté sur les autres clients). **Champs de bilan nouveaux : `proteines`, `stress`, `faim`, `ecarts`** (et `pas`, `taille`, jamais vus dans la Sheet) : vérifier après son 1er bilan qu'ils arrivent, sinon les ajouter au script |
+| Questions envoyées | 2 ou 3 séances, salle et machines, quand il s'inscrit et à quelle heure il ira, horaires de travail et de repas, journée type, ce qu'il aime ou pas, s'il cuisine, le « je t'explique en pv », photos de départ + tour de taille, balance de cuisine et pèse-personne, ce qui ferait que ça colle à sa vie. Bilan proposé le dimanche |
 
 ---
 

@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<!--
+  © 2026 Alexandre Joly. Tous droits réservés.
+  Ce code est une œuvre protégée par le droit d'auteur (Code de la propriété
+  intellectuelle, art. L112-2 et L122-6). Toute reproduction, adaptation ou
+  réutilisation, totale ou partielle, sans l'autorisation écrite de l'auteur
+  est interdite et constitue une contrefaçon (art. L335-3).
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Suivi · Alexis</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a; --dark: #111111; --card: #161616; --border: #1e1e1e;
+    --red: #e63232; --red-dim: rgba(230,50,50,0.08);
+    --gold: #c9a84c; --gold-dim: rgba(201,168,76,0.08);
+    --blue: #4a9fe8; --blue-dim: rgba(74,159,232,0.08);
+    --purple: #9b7ede; --purple-dim: rgba(155,126,222,0.08);
+    --teal: #5db8a8; --teal-dim: rgba(93,184,168,0.08);
+    --green: #3eb87a; --white: #f0ede8; --muted: #555; --muted2: #333;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; min-height:100vh; padding-bottom:40px; }
+
+  .header { padding:24px 16px 16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-end; justify-content:space-between; position:sticky; top:0; background:var(--black); z-index:100; }
+  .eyebrow { font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:var(--red); margin-bottom:4px; }
+  h1 { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:0.04em; line-height:1; }
+  h1 span { color:var(--red); }
+  .cycle-badge { font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); text-align:right; line-height:1.4; }
+  .cycle-badge strong { color:var(--gold); font-weight:500; display:block; font-size:11px; }
+
+  .week-selector { display:flex; gap:5px; padding:12px 12px; background:var(--dark); border-bottom:1px solid var(--border); position:sticky; top:69px; z-index:99; overflow-x:auto; scrollbar-width:none; }
+  .week-selector::-webkit-scrollbar { display:none; }
+  .week-btn { flex:0 0 auto; min-width:46px; padding:9px 0; border-radius:2px; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.06em; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all 0.15s; text-align:center; }
+  .week-btn.active { background:var(--red-dim); border-color:rgba(230,50,50,0.4); color:var(--red); }
+  .week-btn .wk-fill { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-left:2px; vertical-align:middle; opacity:0; }
+  .week-btn.has-data .wk-fill { opacity:1; }
+
+  .tabs { display:flex; overflow-x:auto; padding:12px 12px 0; gap:5px; scrollbar-width:none; border-bottom:1px solid var(--border); }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex-shrink:0; padding:7px 12px; border-radius:2px; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:inherit; text-align:center; line-height:1.3; }
+  .tab.active-push { background:var(--red-dim); border-color:rgba(230,50,50,0.3); color:var(--red); }
+  .tab.active-pull { background:var(--blue-dim); border-color:rgba(74,159,232,0.3); color:var(--blue); }
+  .tab.active-legs { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); }
+  .tab.active-upper { background:var(--purple-dim); border-color:rgba(155,126,222,0.3); color:var(--purple); }
+  .tab.active-lower { background:var(--teal-dim); border-color:rgba(93,184,168,0.3); color:var(--teal); }
+  .tab.active-upperA { background:var(--purple-dim); border-color:rgba(155,126,222,0.3); color:var(--purple); }
+  .tab.active-lowerA { background:var(--teal-dim); border-color:rgba(93,184,168,0.3); color:var(--teal); }
+  .tab.active-upperB { background:var(--blue-dim); border-color:rgba(74,159,232,0.3); color:var(--blue); }
+  .tab.active-lowerB { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); }
+  .tab.active-posterieur { background:var(--red-dim); border-color:rgba(230,50,50,0.3); color:var(--red); }
+  .tab.active-consignes { background:rgba(240,237,232,0.06); border-color:rgba(240,237,232,0.3); color:var(--white); }
+  .tab.active-pesees { background:rgba(62,184,122,0.10); border-color:rgba(62,184,122,0.35); color:var(--green); }
+  .tab.active-corp { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); }
+  .tab.active-bilan { background:var(--gold-dim); border-color:rgba(201,168,76,0.4); color:var(--gold); }
+  /* ---------- Diète ---------- */
+  .tab.active-diete { background:rgba(62,184,122,0.10); border-color:rgba(62,184,122,0.35); color:var(--green); }
+  .tab.active-prepa { background:var(--gold-dim); border-color:rgba(201,168,76,0.4); color:var(--gold); }
+  /* ---------- Objectif de la semaine ---------- */
+  .cible-sem { margin-top:12px; background:var(--card); border:1px solid var(--border); border-left:2px solid var(--gold); border-radius:0 2px 2px 0; padding:13px 15px; }
+  .cs-top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:9px; }
+  .cs-top .w { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.08em; color:var(--gold); }
+  .cs-top .p { font-size:11px; color:var(--muted2); }
+  .cs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(84px,1fr)); gap:7px; }
+  .cs-c { background:var(--dark); border:1px solid var(--border); border-radius:2px; padding:8px 6px; text-align:center; }
+  .cs-c .k { font-size:8px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted2); font-weight:500; }
+  .cs-c .v { font-family:'Bebas Neue',sans-serif; font-size:18px; line-height:1.15; margin-top:1px; letter-spacing:0.03em; }
+  .cs-c.gold .v { color:var(--gold); }
+  .cs-msg { font-size:12px; color:var(--muted); font-weight:300; line-height:1.6; margin-top:10px; }
+  .cs-msg b { color:var(--white); font-weight:500; }
+  .cs-msg.up b { color:var(--green); }
+  .cs-msg.down b { color:var(--red); }
+
+  .diete-intro { margin-top:10px; padding:13px 15px; background:var(--card); border:1px solid var(--border); border-left:2px solid var(--green); border-radius:0 2px 2px 0; font-size:12px; color:var(--muted); font-weight:300; line-height:1.65; }
+  .diete-intro b { color:var(--white); font-weight:500; }
+  .macro-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  .macro { background:var(--card); border:1px solid var(--border); border-radius:2px; padding:11px 6px; text-align:center; }
+  .macro .k { font-size:8.5px; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); font-weight:500; }
+  .macro .v { font-family:'Bebas Neue',sans-serif; font-size:23px; line-height:1.1; margin-top:2px; letter-spacing:0.03em; }
+  .macro.kcal .v { color:var(--green); }
+  .cible { margin-top:10px; padding:13px 15px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.3); border-radius:2px; font-size:12px; color:#cbb87a; line-height:1.65; font-weight:300; }
+  .cible b { color:var(--gold); font-weight:500; }
+  .diete-jour { margin-top:8px; background:var(--card); border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+  .dj-head { padding:10px 14px; border-bottom:1px solid var(--border); display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .dj-head .n { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.08em; }
+  .dj-head .m { font-size:10px; color:var(--muted2); font-variant-numeric:tabular-nums; }
+  .dj-head .m.tot { font-size:11.5px; color:var(--gold); font-weight:500; }
+  .dj-repas .r .mm { color:var(--gold); letter-spacing:0.06em; margin-left:6px; }
+  .dj-repas { padding:9px 14px; border-bottom:1px solid var(--border); }
+  .dj-repas:last-child { border-bottom:none; }
+  .dj-repas .r { font-size:8.5px; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted2); font-weight:500; margin-bottom:3px; }
+  .dj-repas .a { font-size:12.5px; line-height:1.6; color:var(--muted); font-weight:300; }
+  .dj-repas .a b { color:var(--white); font-weight:500; }
+  .diete-sec { font-size:9.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted2); font-weight:500; margin:22px 0 0; display:block; }
+  .dj-head .d { font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ph .dj-repas .r { color:var(--gold); }
+  .ph.cur { border-color:rgba(201,168,76,0.5); }
+  .ph.cur .dj-head .n { color:var(--gold); }
+  .ph.passe { opacity:0.45; }
+  .ph.sous { margin-left:14px; }
+  ul.courses { columns:2; column-gap:20px; margin:8px 0 0; padding-left:16px; }
+  ul.courses li { padding:2px 0; font-size:12px; color:var(--muted); font-weight:300; break-inside:avoid; }
+  ul.courses li b { color:var(--white); font-weight:400; }
+  @media(max-width:480px){ ul.courses{columns:1;} .macro-grid{grid-template-columns:repeat(2,1fr);} }
+
+  .done-dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-left:4px; vertical-align:middle; }
+
+  .session { display:none; padding:0 16px; }
+  .session.visible { display:block; }
+  .session-header { padding:16px 0 12px; border-bottom:1px solid var(--border); margin-bottom:4px; }
+  .session-tag { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:4px; }
+  .tag-push { color:var(--red); } .tag-pull { color:var(--blue); } .tag-legs { color:var(--gold); } .tag-upper { color:var(--purple); } .tag-lower { color:var(--teal); }
+  .tag-ua { color:var(--purple); } .tag-la { color:var(--teal); } .tag-ub { color:var(--blue); } .tag-lb { color:var(--gold); } .tag-post { color:var(--red); }
+  .session-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.05em; line-height:1; }
+  .session-week-pill { display:inline-block; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); background:var(--gold-dim); padding:2px 8px; border-radius:2px; margin-left:8px; vertical-align:middle; }
+  .session-sub { font-size:11px; color:var(--muted); margin-top:4px; font-weight:300; }
+
+  .exo-card { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+  .exo-top { padding:10px 14px 8px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  .exo-num { font-size:10px; color:var(--muted2); font-weight:500; flex-shrink:0; margin-top:2px; }
+  .exo-info { flex:1; }
+  .exo-name { font-size:13px; font-weight:500; line-height:1.3; }
+  .exo-target { font-size:10px; color:var(--muted); font-weight:300; margin-top:2px; }
+  .exo-prescription { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.05em; white-space:nowrap; flex-shrink:0; }
+  .pres-push { color:var(--red); } .pres-pull { color:var(--blue); } .pres-legs { color:var(--gold); } .pres-upper { color:var(--purple); } .pres-lower { color:var(--teal); }
+  .pres-ua { color:var(--purple); } .pres-la { color:var(--teal); } .pres-ub { color:var(--blue); } .pres-lb { color:var(--gold); } .pres-post { color:var(--red); }
+
+  .pr-badge { font-size:9px; color:var(--gold); font-weight:500; margin-top:3px; letter-spacing:0.05em; }
+  .pr-badge b { color:var(--gold); }
+  .last-week-ref { font-size:9px; color:var(--muted2); padding:0 14px 6px; font-style:italic; letter-spacing:0.03em; }
+  .last-week-ref b { color:var(--muted); font-style:normal; font-weight:400; }
+
+  .col-header { display:grid; grid-template-columns:30px 1fr 1fr 1fr 38px; padding:6px 0 4px; border-top:1px solid var(--border); }
+  .col-h { font-size:8px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); text-align:center; }
+  .series-rows { display:flex; flex-direction:column; }
+  .serie-row { display:grid; grid-template-columns:30px 1fr 1fr 1fr 38px; align-items:center; border-bottom:1px solid #131313; }
+  .serie-row:last-child { border-bottom:none; }
+  .serie-num { font-size:10px; color:var(--muted2); text-align:center; padding:12px 0; border-right:1px solid #131313; font-weight:500; }
+  .serie-input { background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:15px; padding:12px 4px; width:100%; text-align:center; outline:none; border-right:1px solid #131313; -webkit-appearance:none; }
+  .serie-input.rir { color:var(--muted); font-size:13px; }
+  .serie-input::placeholder { color:var(--muted2); font-size:13px; }
+  .serie-input:focus { background:rgba(255,255,255,0.03); }
+  .serie-check { display:flex; align-items:center; justify-content:center; padding:12px 4px; }
+  .check-btn { width:23px; height:23px; border-radius:50%; border:1px solid var(--muted2); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; color:transparent; }
+  .check-btn.checked { background:var(--green); border-color:var(--green); color:#000; }
+
+  .note-area { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+  .note-label { font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); padding:8px 14px 6px; border-bottom:1px solid var(--border); }
+  .note-input { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:300; padding:10px 14px; resize:none; outline:none; line-height:1.6; min-height:56px; font-style:italic; }
+  .note-input::placeholder { color:var(--muted2); }
+
+  .save-btn { margin-top:16px; width:100%; padding:14px; background:var(--red); color:#fff; border:none; border-radius:2px; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.15em; cursor:pointer; }
+  .save-btn.saved { background:var(--green); }
+  .reset-btn { margin-top:8px; width:100%; padding:10px; background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:2px; font-family:'DM Sans',sans-serif; font-size:11px; cursor:pointer; }
+  .spacer { height:16px; }
+
+  .corp-section-title { font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:18px 0 4px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .poids-row { display:grid; grid-template-columns:54px 1fr 1fr 1.4fr; align-items:center; border-bottom:1px solid #131313; }
+  .poids-row:last-child { border-bottom:none; }
+  .mens-row { display:grid; align-items:center; border-bottom:1px solid #131313; }
+  .mens-row:last-child { border-bottom:none; }
+  .mens-label { font-size:11px; color:var(--white); padding:11px 8px; border-right:1px solid #131313; }
+
+.prog-rule { margin-top:12px; padding:12px 14px; background:var(--card); border:1px solid var(--border); border-left:2px solid var(--gold); border-radius:0 2px 2px 0; font-size:11.5px; line-height:1.6; color:var(--muted); font-weight:300; }
+  .prog-rule b { color:var(--white); font-weight:500; }
+  .maj-bloc { margin-top:12px; padding:12px 14px; background:var(--green-dim,rgba(52,199,89,0.07)); border:1px solid var(--border); border-left:2px solid var(--green); border-radius:0 2px 2px 0; font-size:11.5px; line-height:1.6; color:var(--muted); font-weight:300; }
+  .maj-bloc b { color:var(--white); font-weight:500; }
+  .maj-bloc .mb-date { display:block; font-size:8.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); font-weight:500; margin-bottom:6px; }
+
+  /* Bilan hebdo */
+  .bilan-intro { margin-top:14px; padding:14px 16px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.3); border-radius:2px; font-size:12px; color:#cbb87a; font-weight:300; line-height:1.6; }
+  .bilan-intro b { color:var(--gold); font-weight:500; }
+  .bilan-field { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:2px; overflow:hidden; }
+  .bilan-label { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); padding:9px 14px 7px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .bilan-scale-hint { font-size:9px; color:var(--muted2); text-transform:none; letter-spacing:0; }
+  .bilan-num { width:100%; background:none; border:none; color:var(--white); font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.05em; padding:10px 14px; text-align:center; outline:none; }
+  .bilan-num::placeholder { color:var(--muted2); font-size:16px; font-family:'DM Sans',sans-serif; }
+  .bilan-txt { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:300; padding:10px 14px; resize:none; outline:none; line-height:1.6; min-height:64px; }
+  .bilan-txt::placeholder { color:var(--muted2); font-style:italic; }
+  .bilan-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .bilan-grid .bilan-field { margin-top:0; }
+
+  /* ---------- Chronomètre de repos ---------- */
+  .rest-chip { margin-top:6px; font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:4px 9px; border-radius:2px; background:var(--red-dim); color:var(--red); border:1px solid rgba(230,50,50,0.25); line-height:1.4; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s, transform 0.1s; }
+  .rest-chip:active { transform:scale(0.94); }
+  .repos-an { margin-top:14px; padding:13px 15px; background:var(--card); border:1px solid var(--border); border-left:2px solid var(--red); border-radius:0 2px 2px 0; font-size:11.5px; line-height:1.6; color:var(--muted); font-weight:300; }
+  .repos-an b { color:var(--white); font-weight:500; }
+  .repos-an .ra-t { display:block; font-size:8.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--red); font-weight:500; margin-bottom:7px; }
+  .repos-an .ra-l { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px solid var(--border); }
+  .repos-an .ra-l:last-of-type { border-bottom:none; }
+  .repos-an .ra-l .n { flex:1; }
+  .repos-an .ra-l .v { font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.03em; white-space:nowrap; }
+  .repos-an .ra-l.court .v { color:var(--red); }
+  .repos-an .ra-l.long .v { color:var(--gold); }
+  .repos-an .ra-l.ok .v { color:var(--green); }
+  .repos-an .ra-msg { margin-top:9px; }
+  .rest-chip::before { content:'\23F1'; font-size:10px; }
+  #rest-chrono { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(160%); z-index:300; width:min(320px, calc(100vw - 28px)); background:var(--card); border:1px solid var(--border); border-radius:3px; box-shadow:0 8px 40px rgba(0,0,0,0.6); padding:14px 16px; opacity:0; transition:transform 0.32s cubic-bezier(0.22,1,0.36,1), opacity 0.28s; }
+  #rest-chrono.visible { transform:translateX(-50%) translateY(0); opacity:1; }
+  .rc-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .rc-label { font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .rc-close { background:none; border:none; color:var(--muted2); font-size:18px; line-height:1; cursor:pointer; padding:0 2px; font-family:inherit; }
+  .rc-time { font-family:'Bebas Neue',sans-serif; font-size:46px; letter-spacing:0.04em; text-align:center; font-variant-numeric:tabular-nums; color:var(--white); line-height:1; margin-bottom:12px; }
+  .rc-time.running { color:var(--red); }
+  .rc-controls { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .rc-btn { padding:11px 0; border-radius:2px; border:1px solid var(--border); font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.08em; cursor:pointer; background:transparent; color:var(--muted); transition:background 0.15s, color 0.15s, transform 0.1s; }
+  .rc-btn:active { transform:scale(0.96); }
+  .rc-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .kg-wrap { display:flex; align-items:center; border-right:1px solid #131313; }
+  .kg-wrap .serie-input { border-right:none; flex:1; }
+  .kbd-toggle { background:none; border:none; color:var(--muted2); font-size:13px; padding:0 6px 0 2px; cursor:pointer; flex-shrink:0; line-height:1; }
+  .kbd-toggle.text-mode { color:var(--gold); }
+
+  /* Verrou d'accès — programme non réglé */
+  body.locked > *:not(#lock-overlay):not(script) { filter:blur(9px); pointer-events:none; user-select:none; }
+  #lock-overlay { display:none; position:fixed; inset:0; z-index:1000; background:rgba(10,10,10,0.55); align-items:center; justify-content:center; padding:24px; }
+  #lock-overlay.visible { display:flex; }
+  .lock-card { max-width:340px; background:var(--card); border:1px solid var(--border); border-radius:4px; padding:28px 24px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  .lock-eyebrow { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--red); margin-bottom:10px; font-weight:500; }
+  .lock-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.04em; line-height:1.05; margin-bottom:14px; }
+  .lock-text { font-size:13px; color:var(--muted); font-weight:300; line-height:1.65; }
+  .lock-text + .lock-text { margin-top:10px; }
+  .lock-text b { color:var(--white); font-weight:500; }
+
+  .bilan-rappel { margin-top:14px; padding:16px 16px 14px; background:var(--red-dim); border:2px solid var(--red); border-radius:3px; text-align:center; }
+  .bilan-rappel .t { font-family:'Bebas Neue',sans-serif; font-size:24px; line-height:1.15; letter-spacing:0.04em; color:var(--white,#fff); }
+  .bilan-rappel .t b { color:var(--red); font-weight:400; }
+  .bilan-rappel .s { margin-top:6px; font-size:11.5px; color:var(--muted); font-weight:400; }
+
+  .tab { position:relative; }
+  .tab.active-fullA { background:var(--purple-dim); border-color:rgba(155,126,222,0.3); color:var(--purple); }
+  .tab.active-fullB { background:var(--blue-dim); border-color:rgba(74,159,232,0.3); color:var(--blue); }
+  .tab.active-fullC { background:var(--teal-dim); border-color:rgba(93,184,168,0.3); color:var(--teal); }
+  .tab.active-programme { background:var(--red-dim); border-color:rgba(230,50,50,0.3); color:var(--red); }
+  .tab .t-next { position:absolute; top:-7px; right:-4px; font-size:8px; letter-spacing:0.08em; text-transform:uppercase; background:var(--gold); color:var(--black); padding:1px 5px; border-radius:2px; font-weight:500; }
+  .next-card { margin-top:14px; padding:15px 16px; border:1px solid rgba(230,50,50,0.35); background:var(--red-dim); border-radius:2px; }
+  .next-card .nc-k { font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); font-weight:500; }
+  .next-card .nc-v { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:0.04em; line-height:1.05; margin-top:2px; }
+  .next-card .nc-s { font-size:12px; color:var(--muted); margin-top:4px; font-weight:300; line-height:1.55; }
+  .next-card .nc-ok { font-size:12px; color:var(--green); margin-top:6px; }
+  .next-card button { margin-top:12px; width:100%; padding:13px 0; border-radius:2px; border:none; background:var(--red); color:#fff; font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.08em; cursor:pointer; }
+  .finish-btn { margin-top:16px; width:100%; padding:15px 0; border-radius:2px; border:none; background:var(--green); color:#000; font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.1em; cursor:pointer; }
+  .finish-msg { margin-top:8px; font-size:12px; color:var(--green); text-align:center; min-height:16px; }
+  .week-banner { padding:9px 16px; background:var(--gold-dim); border-bottom:1px solid var(--border); font-size:11.5px; color:#cbb87a; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .week-banner[hidden] { display:none; }
+  .week-banner b { color:var(--gold); font-weight:500; }
+  .week-banner button { flex-shrink:0; background:none; border:1px solid rgba(201,168,76,0.5); color:var(--gold); font-family:inherit; font-size:10.5px; padding:5px 9px; border-radius:2px; cursor:pointer; }
+  .liste-encas { margin-top:8px; background:var(--card); border:1px solid var(--border); border-radius:2px; }
+  .liste-encas .le { display:flex; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid var(--border); font-size:12px; color:var(--muted); font-weight:300; line-height:1.45; }
+  .liste-encas .le:last-child { border-bottom:none; }
+  .liste-encas .le b { color:var(--white); font-weight:500; }
+  .liste-encas .le .v { white-space:nowrap; color:var(--gold); font-size:11px; font-variant-numeric:tabular-nums; }
+  .budget-barre { height:6px; background:var(--dark); border:1px solid var(--border); border-radius:3px; margin-top:10px; overflow:hidden; }
+  .budget-barre > div { height:100%; background:var(--green); }
+  .budget-barre.trop > div { background:var(--red); }
+</style>
+<meta name="author" content="Alexandre Joly">
+<meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
+</head>
+<body>
+
+<div id="lock-overlay">
+  <div class="lock-card">
+    <div class="lock-eyebrow">Suivi en pause</div>
+    <div class="lock-title">On se retrouve bientôt</div>
+    <div class="lock-text">Ton programme est prêt, mais le suivi reste en pause tant que ce n'est pas réglé entre nous. <b>Le travail qu'on met des deux côtés mérite d'être respecté, dans les deux sens.</b></div>
+    <div class="lock-text">Écris-moi quand tu es prêt à reprendre, on remet tout en route direct.</div>
+  </div>
+</div>
+
+<div class="header">
+  <div>
+    <div class="eyebrow">Suivi d'entraînement</div>
+    <h1>ALEXIS<span>.</span></h1>
+  </div>
+  <div class="cycle-badge">3 mois · 13 semaines<strong id="cycle-label">Full body A · B · C</strong></div>
+</div>
+
+<div class="week-selector" id="week-selector"></div>
+<div class="week-banner" id="week-banner" hidden></div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span style="font-size:8px;color:var(--muted)">À lire</span></button>
+  <button class="tab" id="tab-programme" onclick="switchTab('programme')">Séances<br><span style="font-size:8px;color:var(--muted)">Bientôt</span></button>
+  <button class="tab" id="tab-fullA" onclick="switchTab('fullA')">Séance A<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Jambes</span></button>
+  <button class="tab" id="tab-fullB" onclick="switchTab('fullB')">Séance B<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Bras</span></button>
+  <button class="tab" id="tab-fullC" onclick="switchTab('fullC')">Séance C<br><span style="font-size:8px;color:var(--muted)">Dos · Pecs · Épaules</span></button>
+  <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<br><span style="font-size:8px;color:var(--muted)">Budget · Guides</span></button>
+  <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<br><span style="font-size:8px;color:var(--muted)">Poids · Kcal</span></button>
+  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span style="font-size:8px;color:var(--muted)">Dimanche</span></button>
+  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<br><span style="font-size:8px;color:var(--muted)">Mensurations</span></button>
+</div>
+
+<!-- CONSIGNES -->
+<div class="session visible" id="session-consignes">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--white)">À lire avant ta première séance</div>
+    <div class="session-title">CONSIGNES</div>
+    <div class="session-sub">Tout ce qu'il faut pour que ces 3 mois marchent. Reviens ici dès que tu as un doute.</div>
+  </div>
+
+  <section class="next-card" id="next-card" aria-live="polite"></section>
+
+  <span class="diete-sec">Le deal</span>
+  <div class="diete-intro">
+    On se donne <b>3 mois pour une vraie transformation</b>, donc on y va fort. Plus tu t'investis, plus tu verras de résultats : les séances à fond, la diète suivie, les pesées notées.<br>
+    Tu peux m'écrire pour <b>tout</b> : la muscu, ce que tu manges, ton sommeil, ton organisation. Une question bête n'existe pas, une question pas posée coûte des semaines.
+  </div>
+
+  <span class="diete-sec">Ta semaine</span>
+  <div class="diete-intro">
+    <b>3 séances, A, B et C, faites à la suite, sans jour fixe.</b> Tu viens, tu fais la suivante. A, B, C, puis tu repars sur A. L'appli te dit laquelle est la prochaine.<br>
+    <b>3 séances par semaine</b>, c'est ce qui rapporte le plus vite. Une semaine chargée, 2 suffisent : tu reprends simplement là où tu t'es arrêté.<br>
+    Un jour de repos entre deux séances quand tu peux. Deux jours de suite, ça passe. Chaque séance dure <b>35 à 45 minutes</b>.
+  </div>
+
+  <span class="diete-sec">S'entraîner dur</span>
+  <div class="diete-intro">
+    Tu as peu de séries, donc <b>chacune doit compter</b>. Une série où tu t'arrêtes dès que ça brûle ne fait presque rien. Une série où tu vas chercher les dernières reps, lentes et difficiles, c'est celle qui transforme.<br>
+    Au début, tout le monde se croit plus près de l'échec qu'il ne l'est vraiment. Si tu hésites, c'est qu'il en reste une : <b>tu la fais.</b> C'est la condition pour des résultats rapides.
+  </div>
+
+  <span class="diete-sec">Pourquoi ça marche : la surcharge progressive</span>
+  <div class="diete-intro">
+    Ton muscle change seulement s'il a une raison de le faire. Si la charge et les répétitions restent les mêmes de semaine en semaine, <b>il n'a aucune raison de changer.</b> Tout le programme sert à une chose : faire un peu mieux que la fois d'avant. Une rep de plus, ou un peu plus lourd.
+  </div>
+
+  <span class="diete-sec">La règle pour monter la charge</span>
+  <div class="diete-intro">
+    Chaque exercice a une fourchette, par exemple <b>2 × 8-12</b> : 2 séries, entre 8 et 12 répétitions.<br>
+    <b>Tu gardes la même charge tant que tu n'as pas fait le haut de la fourchette sur toutes tes séries.</b><br>
+    Au développé à 30 kg : 12 puis 9, tu restes à 30 kg. La fois d'après, 12 puis 11 : toujours 30 kg. Puis 12 et 12 : <b>la fois suivante, tu montes d'un cran</b> (32,5 kg) et tu repars vers 8 ou 9 reps. Sous chaque exercice, « Aujourd'hui » te dit quoi faire.<br>
+    Pas d'impression, pas de « c'était facile » : <b>seuls tes chiffres décident.</b>
+  </div>
+
+  <span class="diete-sec">Avant chaque exercice : la montée en charge</span>
+  <div class="diete-intro">
+    <b>Gros exercice</b> (développés, tirages, rowings, presse) : <b>2 séries de montée</b>. Une facile à environ la moitié de ta charge pour 6 à 8 reps, puis une à environ 80 % pour 3 ou 4 reps, 1 min de repos entre les deux. Pour 40 kg de travail : 20 kg × 8, puis 32,5 kg × 4.<br>
+    <b>Petit exercice</b> (élévations, curls, triceps, leg curl, leg extension) : 1 montée légère, ou rien si le muscle vient déjà de travailler.<br>
+    <b>Les montées ne se notent pas</b> et ne comptent pas comme des séries.
+  </div>
+
+  <span class="diete-sec">Le RIR : ce qu'il te reste</span>
+  <div class="diete-intro">
+    Le RIR, c'est le nombre de reps que tu aurais encore pu faire à la fin de ta série. RIR 0 : tu ne peux plus. RIR 2 : il en restait deux.<br>
+    <b>Semaine 1, on cale les charges</b> : garde 2 reps en réserve partout, le temps d'apprendre les machines et de trouver tes poids.<br>
+    <b>Ensuite</b> : RIR 1 à 2 sur les gros exercices, RIR 1 sur les petits. Après un mois, sur les petits, tu peux aller jusqu'à 0.<br>
+    Pousse chaque rep avec l'intention d'aller vite. Si la dernière ralentit, c'est normal : c'est le signe que tu es près de l'échec.
+  </div>
+
+  <span class="diete-sec">Les repos, en entier</span>
+  <div class="diete-intro">
+    <b>2 min 30</b> sur les gros exercices · <b>2 min</b> sur leg curl, leg extension, pec deck et adducteurs · <b>1 min 30</b> sur élévations, biceps, triceps et mollets.<br>
+    Le bouton <b>Repos</b> lance le chrono. Reprendre trop tôt te fait perdre des reps à charge égale, et ce sont elles qui te font progresser.
+  </div>
+
+  <span class="diete-sec">La technique</span>
+  <div class="diete-intro">
+    Chaque exercice a sa consigne écrite sous son nom. Lis-la avant ta première série.<br>
+    <b>Filme-toi</b> : téléphone posé, de profil, une série entière. Envoie-moi la vidéo, je te corrige. Au début, c'est ce qui fait gagner le plus de temps.<br>
+    Note le <b>réglage de chaque machine</b> (cran du siège, du dossier) dans les notes de séance la première fois : avec un autre réglage, tes charges ne se comparent plus.
+  </div>
+
+  <span class="diete-sec">Dans l'appli</span>
+  <div class="diete-intro">
+    <b>Note chaque série au moment où tu la fais</b>, pas toute la séance à la fin : l'appli calcule tes temps de repos avec l'heure de chaque saisie.<br>
+    Vérifie que tu es <b>sur la bonne semaine</b> en haut avant de noter. La semaine va du lundi au dimanche.<br>
+    À la fin, appuie sur <b>J'ai fini ma séance</b> : l'appli sait alors laquelle est la prochaine.<br>
+    <b>Une machine est prise ou n'existe pas ?</b> Tu prends la plus proche, tu l'écris dans les notes, et tu gardes la même la fois d'après.
+  </div>
+
+  <span class="diete-sec">Tes rendez-vous</span>
+  <div class="diete-intro">
+    <b>Chaque matin</b> : ta pesée à jeun, dans l'onglet <b>Pesées</b>.<br>
+    <b>Chaque soir</b> : tes calories et tes protéines du jour, dans le même onglet.<br>
+    <b>Chaque dimanche</b> : ton bilan, avec ton tour de taille pris au nombril, le matin à jeun, sans serrer. Puis tu m'envoies un message : sans ça, je ne le fais pas.<br>
+    <b>Toutes les 4 semaines</b> : photos de face, de profil et de dos, même heure, même lumière. Et tes mensurations dans l'onglet <b>Corps</b>.<br>
+    <b>Tous les jours</b> : tes pas, l'objectif de la semaine est dans l'onglet <b>Diète</b>.
+  </div>
+
+  <span class="diete-sec">Récupération : sommeil et stress</span>
+  <div class="diete-intro">
+    Le muscle se construit quand tu récupères, pas pendant la séance. Et en déficit, mal dormir te fait perdre plus de muscle et moins de gras pour le même poids perdu.<br>
+    <b>Sommeil</b> : vise 7 h et plus. Une heure de coucher à peu près fixe, même le week-end. Le téléphone posé un peu avant, la chambre sombre et fraîche. Pas de café en fin d'après-midi.<br>
+    <b>Stress</b> : la marche de tes pas quotidiens aide, et la séance aussi. Si une semaine est lourde au boulot, dis-le dans ton bilan.<br>
+    <b>Si ça coince</b> (tu dors mal plusieurs nuits, ta force baisse, tu n'as plus envie d'y aller) : on baisse le volume avant que ça casse. Ce n'est pas un échec, c'est un réglage.
+  </div>
+
+  <span class="diete-sec">Douleur ou gêne</span>
+  <div class="diete-intro">
+    <b>Une courbature</b> : tu t'entraînes normalement. Les premières semaines, c'est normal d'en avoir.<br>
+    <b>Une douleur</b> (dans une articulation, vive, ou qui t'empêche de faire le mouvement) : tu arrêtes l'exercice, tu le notes et tu m'écris. Si elle reste, kiné ou médecin.<br>
+    <b>Une douleur qui descend dans un bras ou une jambe, ou des fourmillements</b> : médecin directement.
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- LE PROGRAMME ARRIVE -->
+<div class="session" id="session-programme">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--red)">Entraînement</div>
+    <div class="session-title">TON PROGRAMME ARRIVE</div>
+    <div class="session-sub">Je le règle sur ta salle et sur tes réponses. Il sera ici, prêt à suivre.</div>
+  </div>
+  <div class="diete-intro">
+    <b>3 séances full body, A, B et C</b>, que tu fais à la suite, 2 ou 3 fois par semaine, sans jour fixe.<br>
+    <b>35 à 45 minutes</b> chacune, surtout des machines : simples à apprendre, sûres, et elles te laissent pousser fort dès le début.<br>
+    Le gros du travail va au <b>haut du corps</b> : pecs, dos, épaules, bras. Les jambes ont leur part, avec des exercices faciles.<br>
+    Chaque exercice a sa fourchette de répétitions, son temps de repos et sa consigne technique. L'appli te dira quelle séance faire, ce que tu as fait la dernière fois, et quand monter la charge.
+  </div>
+  <div class="cible">
+    <b>Ce qu'il me faut pour le finir</b> : ta salle (et ce qu'on y trouve), combien de séances par semaine, et à quelle heure tu comptes y aller. Réponds à mon message, et le programme arrive dans la foulée.
+  </div>
+  <div class="diete-intro">
+    En attendant, tu peux déjà lire les <b>Consignes</b>, commencer tes <b>pesées du matin</b> et noter tes <b>calories</b> du soir. Ça nous fera une semaine de départ.
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<div id="sessions-container"></div>
+
+<!-- DIETE -->
+<div class="session" id="session-diete">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--green)">Nutrition</div>
+    <div class="session-title">DIÈTE</div>
+    <div class="session-sub">Un budget pour la semaine, des protéines chaque jour. Tu répartis comme tu veux.</div>
+  </div>
+
+  <span class="diete-sec" id="macros-titre">Ta semaine</span>
+  <div class="macro-grid" id="macros-jour"></div>
+  <div class="cible-sem" id="budget-sem"></div>
+  <div class="cible-sem" id="cible-sem"></div>
+
+  <span class="diete-sec">Comment ça marche</span>
+  <div class="diete-intro">
+    Tu as <b>un budget de calories pour toute la semaine</b>, du lundi au dimanche. Tes journées ne se ressemblent pas, alors c'est la semaine qui compte : une journée à 1 700 en laisse 200 pour une autre.<br>
+    <b>Tes protéines, elles, se font chaque jour</b>, sans exception. Ce sont elles qui gardent et construisent le muscle pendant que tu perds le gras.<br>
+    Le reste (glucides, lipides) est libre, tant que tu restes au-dessus du <b>minimum de lipides</b>.<br>
+    Le cadre au-dessus te dit, chaque jour, ce qu'il te reste pour finir la semaine dans le budget.
+  </div>
+
+  <span class="diete-sec">Ta journée, en gros</span>
+  <div class="diete-intro">
+    <b>Des protéines à chaque prise</b> : matin, midi, encas, soir. 30 à 40 g par repas, et la journée se fait toute seule.<br>
+    <b>Ne saute pas le soir.</b> Le repas sauté, c'est souvent le grignotage d'après, et des protéines en moins. Si tu n'as ni faim ni temps, fais un <b>soir express</b> plutôt que rien (plus bas).<br>
+    <b>Garde environ 600 à 700 kcal pour le soir.</b> Le repère : à 16 h, tu en es à 1 000 ou 1 200 sur ta journée, protéines comprises. Tu ne finis pas la journée avec tout le budget à rattraper, ni avec rien dans l'assiette.<br>
+    <b>Prévois tes encas</b> plutôt que de les subir : 1 ou 2 dans la journée, choisis le matin.
+  </div>
+
+  <span class="diete-sec">Encas à garder au bureau</span>
+  <div class="liste-encas">
+    <div class="le"><span><b>Skyr nature</b>, un pot de 150 g (frigo du bureau)</span><span class="v">≈ 90 kcal · P15</span></div>
+    <div class="le"><span><b>Shaker de whey</b>, 30 g dans l'eau</span><span class="v">≈ 120 kcal · P23</span></div>
+    <div class="le"><span><b>Bœuf séché</b>, un sachet de 30 g</span><span class="v">≈ 90 kcal · P15</span></div>
+    <div class="le"><span><b>Barre protéinée</b>, prends-en une à 20 g de protéines</span><span class="v">≈ 200 kcal · P20</span></div>
+    <div class="le"><span><b>2 œufs durs</b>, préparés la veille</span><span class="v">≈ 150 kcal · P13</span></div>
+    <div class="le"><span><b>Un fruit</b> (pomme, banane, clémentines) à côté d'une protéine</span><span class="v">≈ 60 à 110 kcal</span></div>
+  </div>
+  <div class="diete-intro">
+    Les valeurs sont des repères : <b>c'est ton étiquette qui fait foi</b>, tu la scannes.<br>
+    <b>Le grignotage</b> : on est tous paresseux par défaut, autant s'en servir. Pas de paquet ouvert sur ton bureau, ni dans ton champ de vision. Ce que tu vois, tu le manges. Ce qui est rangé, tu y penses beaucoup moins. Et ce que tu grignotes, tu le notes : c'est ce qui permet de lire ta balance.
+  </div>
+
+  <span class="diete-sec">Le soir express, 5 minutes</span>
+  <div class="liste-encas">
+    <div class="le"><span><b>Omelette</b> 3 œufs, 2 tranches de pain, une salade toute prête</span><span class="v">≈ 450 kcal · P26</span></div>
+    <div class="le"><span><b>Wrap</b> 1 galette, 1 boîte de thon nature, crudités, 1 c. à soupe de sauce légère</span><span class="v">≈ 400 kcal · P30</span></div>
+    <div class="le"><span><b>Bol</b> 250 g de skyr, 40 g de flocons d'avoine, un fruit</span><span class="v">≈ 400 kcal · P30</span></div>
+  </div>
+
+  <span class="diete-sec">Se peser tous les matins</span>
+  <div class="diete-intro">
+    <b>Le matin à jeun, après les toilettes et avant de boire.</b> Même balance, même endroit, en sous-vêtements.<br>
+    Ton poids bouge de plus d'un kilo d'un jour à l'autre avec l'eau, le sel et ce que tu as mangé la veille. <b>Une pesée seule ne veut rien dire, c'est la moyenne de la semaine qui compte.</b> L'appli la calcule toute seule. Plus tu te pèses souvent, plus elle est juste.
+  </div>
+
+  <span class="diete-sec">Tracker : l'appli Yazio</span>
+  <div class="diete-intro">
+    Télécharge <b>Yazio</b>, la version gratuite suffit. Dans les réglages, mets ton objectif de calories à <b>1 900 par jour</b> et tes protéines à <b>145 g</b>.<br>
+    <b>Scanne les codes-barres</b> de tout ce qui est emballé, et tape le poids que tu manges vraiment, pas la portion proposée.<br>
+    <b>Crée tes repas habituels</b> (ton petit-déj, ton plat du midi) : la deuxième fois, un clic et c'est noté.<br>
+    <b>Note tout, grignotages compris.</b> Une poignée de cacahuètes, c'est vite 150 kcal.<br>
+    <b>Le soir</b>, tu reportes le total de la journée (calories et protéines) dans l'onglet <b>Pesées</b> de cette appli. C'est lui qui calcule ta semaine.
+  </div>
+
+  <span class="diete-sec">Peser cru ou cuit</span>
+  <div class="diete-intro">
+    <b>Pâtes, riz, semoule, légumineuses sèches, viande, poisson : cru</b>, avant cuisson. 100 g de riz cru font presque 300 g une fois cuit : une pesée cuite notée en cru, et tes calories sont fausses du simple au triple.<br>
+    <b>Ce qui s'achète déjà cuit</b> (jambon, poulet rôti, pain, plats préparés) : tu prends l'étiquette du produit tel que tu le manges.<br>
+    <b>L'huile se pèse, elle ne se verse pas.</b> Une cuillère versée à l'œil, c'est 10 à 15 g, jusqu'à 135 kcal.<br>
+    <b>Les sauces et les boissons comptent</b> : mayo, ketchup, sodas, jus, alcool.<br>
+    Une <b>balance de cuisine</b> coûte une dizaine d'euros. C'est ton outil numéro un.
+  </div>
+
+  <span class="diete-sec">Précis, week-end compris</span>
+  <div class="diete-intro">
+    Sois le plus précis possible sur <b>tes protéines et tes calories</b>, le week-end aussi : c'est souvent là que la semaine se joue.<br>
+    <b>Un écart se note, ce n'est pas grave.</b> Un repas hors budget, c'est un septième de la semaine. Ce qui casse une transformation, ce n'est jamais l'écart, c'est d'arrêter de noter après.
+  </div>
+
+  <span class="diete-sec">Tes pas</span>
+  <div class="diete-intro" id="pas-txt"></div>
+
+  <span class="diete-sec">Comment on pilote</span>
+  <div class="diete-intro">
+    On regarde <b>la moyenne de tes pesées de la semaine</b>, jamais un chiffre isolé. On vise une perte de <b>0,5 à 1 % de ton poids par semaine</b> : assez pour voir ton corps changer vite, assez doux pour garder et construire du muscle.<br>
+    <b>Perte trop lente deux semaines de suite</b> : −1 000 kcal sur la semaine, soit environ 150 par jour.<br>
+    <b>Perte trop rapide deux semaines de suite</b> : +1 000 kcal sur la semaine.<br>
+    <b>Une seule semaine ne suffit pas</b> : l'eau fait bouger la balance. Et si la balance ralentit pendant que ton tour de taille descend, c'est du muscle qui arrive : on ne touche à rien.<br>
+    <b>Les protéines ne bougent jamais.</b> Le cadre en haut fait le calcul chaque semaine, je le confirme à ton bilan.
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- PESEES -->
+<div class="session" id="session-pesees">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--green)">Poids et calories</div>
+    <div class="session-title">PESÉES<span class="session-week-pill" id="pill-pesees">Semaine 1</span></div>
+    <div class="session-sub">Le matin, ton poids à jeun. Le soir, tes calories et tes protéines du jour. Jour 1 = lundi.</div>
+  </div>
+
+  <div class="exo-card">
+    <div class="col-header" style="grid-template-columns:1fr 1fr 1fr 0.9fr">
+      <div class="col-h" style="text-align:left;padding-left:8px">Jour</div><div class="col-h">Poids kg</div><div class="col-h">Kcal</div><div class="col-h">Prot. g</div>
+    </div>
+    <div class="series-rows" id="pesees-rows"></div>
+  </div>
+
+  <div class="cible-sem" id="pesees-moy"></div>
+
+  <div class="corp-section-title">Moyenne de chaque semaine</div>
+  <div class="exo-card">
+    <div class="col-header" style="grid-template-columns:44px 1fr 0.9fr 0.8fr 1.1fr">
+      <div class="col-h">Sem.</div><div class="col-h">Poids</div><div class="col-h">Écart</div><div class="col-h">Pesées</div><div class="col-h">Kcal sem.</div>
+    </div>
+    <div class="series-rows" id="moyennes-rows"></div>
+  </div>
+
+  <div class="diete-intro">
+    <b>C'est la moyenne de la semaine qui compte.</b> L'appli la reporte toute seule dans ton bilan, et c'est elle qui pilote ta diète.<br><br>
+    <b>Le soir</b>, tu tapes le total de ta journée lu dans Yazio : calories et protéines. Un jour sans chiffre ne compte pas, et le cadre au-dessus te dit ce qu'il te reste pour la semaine.
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- BILAN HEBDO -->
+<div class="session" id="session-bilan">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--gold)">Bilan hebdomadaire</div>
+    <div class="session-title">BILAN<span class="session-week-pill" id="pill-bilan">Semaine 1</span></div>
+    <div class="session-sub">À remplir chaque dimanche. Sois honnête, c'est comme ça que j'ajuste.</div>
+  </div>
+
+  <div class="bilan-rappel">
+    <div class="t">N'oublie pas de m'envoyer un message quand tu as fait ton bilan. <b>Sans ça, je ne le fais pas.</b></div>
+    <div class="s">Un simple « bilan fait » sur WhatsApp suffit.</div>
+  </div>
+  <div class="bilan-intro">
+    <b>Chaque dimanche, tu remplis ton bilan ici</b>, tu enregistres, et tu m'envoies un message. Ta régularité fait partie du suivi. <b>Le poids et le tour de taille pilotent ta diète</b> : sans eux, rien ne s'ajuste. Et si tu veux, joins des vidéos de tes exercices : je corrige ta technique.
+  </div>
+  <div class="repos-an" id="repos-analyse"></div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Poids de la semaine (kg) <span class="bilan-scale-hint">se remplit tout seul avec la moyenne de l'onglet Pesées</span></div>
+    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
+  </div>
+
+  <div class="bilan-grid">
+    <div class="bilan-field">
+      <div class="bilan-label">Kcal / jour <span class="bilan-scale-hint">moyenne, auto</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Protéines / jour <span class="bilan-scale-hint">moyenne, auto</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-proteines" oninput="saveBilan('proteines',this.value)">
+    </div>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Tour de taille (cm) <span class="bilan-scale-hint">au nombril, matin à jeun, sans serrer</span></div>
+    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-taille" oninput="saveBilan('taille',this.value)">
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Pas par jour <span class="bilan-scale-hint">moyenne de la semaine</span></div>
+    <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-pas" oninput="saveBilan('pas',this.value)">
+  </div>
+
+  <div class="bilan-grid">
+    <div class="bilan-field">
+      <div class="bilan-label">Nutrition tenue <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Sommeil <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Énergie / forme <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Fatigue / courbatures <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Stress <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-stress" oninput="saveBilan('stress',this.value)">
+    </div>
+    <div class="bilan-field">
+      <div class="bilan-label">Faim <span class="bilan-scale-hint">1 à 10</span></div>
+      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-faim" oninput="saveBilan('faim',this.value)">
+    </div>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Écarts et grignotages</div>
+    <textarea class="bilan-txt" id="bilan-ecarts" placeholder="Repas en plus, restaurant, alcool, grignotage, jour sans pesée... Même petit, note-le." oninput="saveBilan('ecarts',this.value)"></textarea>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Ressenti des séances</div>
+    <textarea class="bilan-txt" id="bilan-ressenti" placeholder="Ce qui s'est bien passé, tes sensations, les exos où tu t'es senti fort..." oninput="saveBilan('ressenti',this.value)"></textarea>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Difficultés / douleurs</div>
+    <textarea class="bilan-txt" id="bilan-difficultes" placeholder="Exos qui coincent, douleurs (genou, épaule...), séances manquées et pourquoi..." oninput="saveBilan('difficultes',this.value)"></textarea>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Modifications à apporter</div>
+    <textarea class="bilan-txt" id="bilan-modifs" placeholder="Ce que tu aimerais changer ou ajuster..." oninput="saveBilan('modifs',this.value)"></textarea>
+  </div>
+
+  <div class="bilan-field">
+    <div class="bilan-label">Question pour le coach</div>
+    <textarea class="bilan-txt" id="bilan-question" placeholder="Une question, un doute, autre chose à me dire..." oninput="saveBilan('question',this.value)"></textarea>
+  </div>
+
+  <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveBilanComplet()">ENREGISTRER LE BILAN</button>
+  <div class="spacer"></div>
+</div>
+
+<!-- CORPOREL -->
+<div class="session" id="session-corp">
+  <div class="session-header">
+    <div class="session-tag" style="color:var(--gold)">Suivi corporel</div>
+    <div class="session-title">CORPS · MENSURATIONS</div>
+    <div class="session-sub">Toutes les 4 semaines, le matin à jeun, sur la semaine choisie en haut. Ton poids se note chaque matin dans l'onglet Pesées.</div>
+  </div>
+
+  <div class="corp-section-title">Mensurations (cm)</div>
+  <div class="exo-card">
+    <div class="col-header" style="grid-template-columns:1.3fr 1fr">
+      <div class="col-h" style="text-align:left;padding-left:8px">Zone</div><div class="col-h" id="mens-week-h">Semaine 1</div>
+    </div>
+    <div class="series-rows" id="mens-rows"></div>
+  </div>
+  <div class="diete-intro">
+    <b>Taille</b> au nombril, <b>bras</b> contracté au plus gros, <b>cuisse</b> à mi-hauteur. Mètre ruban à plat, sans serrer, toujours au même endroit. Les photos (face, profil, dos), tu me les envoies sur WhatsApp : elles ne passent pas par l'appli.
+  </div>
+
+  <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveSession('corp')">ENREGISTRER</button>
+  <button class="reset-btn" onclick="resetCorp()">Effacer les mensurations</button>
+  <div class="spacer"></div>
+</div>
+
+<script>
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbwk80wp47P-Yz0EpFcBj7vsWHWjCWssV7zNV4Og4TrqQtcSTv5u7kHVVsnXe0Opluj_/exec";
+const CLIENT_ID = "alexis";
+
+// Programme non réglé : suivi verrouillé. Passer à true pour couper l'accès.
+const CLIENT_LOCKED = false;
+if(CLIENT_LOCKED){
+  document.body.classList.add('locked');
+  document.getElementById('lock-overlay').classList.add('visible');
+}
+
+const NB_SEMAINES = 13;
+/* Toutes les clés portent le nom du client : les applis partagent le même localStorage. */
+const K = cle => CLIENT_ID + '-' + cle;
+
+/* PROGRAMME_PRET : false tant qu'Alexandre n'a pas validé le programme (salle et nombre de
+   séances connus). Les onglets des séances restent cachés et « Séances » montre la page
+   « Ton programme arrive ». Le programme est quand même déclaré plus bas : l'outil de bilan
+   et l'espace coach le relisent. Passer à true le jour où il est validé. */
+const PROGRAMME_PRET = false;
+/* DEBUT : le lundi de sa semaine 1 (« 2026-12-14 »). Tant qu'il est vide, la semaine se choisit
+   à la main en haut ; une fois rempli, l'appli ouvre la semaine du jour toute seule. */
+const DEBUT = null;
+
+/* Trois full body à la suite, sans jour fixe : A, B, C, puis A. Qu'il vienne 2 ou 3 fois dans la
+   semaine, chaque séance n'est faite qu'une fois par semaine au plus : rien ne s'écrase (les données
+   sont rangées par semaine), et chaque exo se compare à sa dernière fois.
+   Volume d'un tour A + B + C : 42 séries, 30 en haut (71 %) et 12 en bas (29 %).
+   Pecs 6 (poussée, incliné, écarté) · grand dorsal 6 (vertical large, vertical serré, rowing vers les
+   hanches) · haut du dos 4 (deux tirages coudes ouverts) · latéral 6 · biceps 4 · triceps 4
+   (corde, puis au-dessus de la tête) · quadriceps 4 · ischios 4 (leg curl assis et allongé) ·
+   adducteurs 2 · mollets 2. 2 séries par exercice, 1re semaine = calage des charges. */
+const ORDRE = ['fullA','fullB','fullC'];
+const PROGRAMME = {
+  'fullA': {
+    nom:'SÉANCE A', couleur:'ua', tag:'Full body · Pecs · Dos · Jambes',
+    exos:[
+      {nom:'Développé couché à la machine', series:2, target:"Pectoraux · RIR 1-2 · 2 min 30 · Dos et fesses collés au dossier, omoplates serrées. Tu descends jusqu&rsquo;à sentir l&rsquo;étirement dans les pecs, tu pousses sans décoller les épaules", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Tirage vertical prise large', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Cuisses calées sous les boudins. Tu pars bras tendus, tu tires les coudes vers les hanches, poitrine vers la barre, sans te balancer", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Presse à cuisses', series:2, target:"Quadriceps et fessiers · RIR 1-2 · 2 min 30 · Pieds au milieu de la plateforme, largeur de bassin. Tu descends aussi bas que possible sans que le bas du dos décolle, et tu ne verrouilles pas les genoux en haut", pres:'2 × 10-15', repos:'2,5 min'},
+      {nom:'Rowing assis à la poulie, prise serrée', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Poignée en V, buste droit. Tu tires vers le nombril, coudes collés au corps, et tu laisses les bras s&rsquo;allonger devant à chaque rep", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Leg curl assis', series:2, target:"Ischios · RIR 1 · 2 min · Bassin calé contre le dossier, le boudin juste au-dessus des genoux. Tu plies à fond et tu contrôles la remontée", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Curl biceps à la machine', series:2, target:"Biceps · RIR 1 · 1 min 30 · Bras bien calés sur le pupitre. Tu montes sans décoller les coudes et tu redescends jusqu&rsquo;à bras tendus à chaque rep", pres:'2 × 10-15', repos:'1,5 min'},
+    ]
+  },
+  'fullB': {
+    nom:'SÉANCE B', couleur:'ub', tag:'Full body · Haut des pecs · Haut du dos · Bras',
+    exos:[
+      {nom:'Développé incliné à la machine', series:2, target:"Haut des pectoraux · RIR 1-2 · 2 min 30 · Siège réglé pour que les poignées partent à hauteur du haut de la poitrine. Dos collé, coudes à 45° du buste", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Rowing machine appui poitrine, coudes ouverts', series:2, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 min 30 · Poitrine contre l&rsquo;appui, prise large. Tu tires les coudes en arrière et vers l&rsquo;extérieur, à hauteur des épaules, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Leg extension', series:2, target:"Quadriceps · RIR 1 · 2 min · Dos collé au dossier, le genou aligné avec l&rsquo;axe de la machine. Tu tends à fond, une seconde en haut, et tu redescends lentement", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Leg curl allongé', series:2, target:"Ischios · RIR 1 · 2 min · Hanches plaquées sur le banc, elles ne décollent pas quand tu remontes. Tu plies à fond et tu redescends lentement jusqu&rsquo;à jambes tendues", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Curl à la poulie basse, barre', series:2, target:"Biceps · RIR 1 · 1 min 30 · Debout face à la poulie, coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu&rsquo;à bras tendus", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Extension triceps à la poulie haute, corde', series:2, target:"Triceps · RIR 1 · 1 min 30 · Coudes collés au corps et fixes. Tu tends à fond en écartant la corde en bas, et tu remontes doucement", pres:'2 × 10-15', repos:'1,5 min'},
+    ]
+  },
+  'fullC': {
+    nom:'SÉANCE C', couleur:'la', tag:'Full body · Dos · Pecs · Épaules',
+    exos:[
+      {nom:'Tirage vertical prise serrée neutre', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Poignée en V ou prise neutre. Tu pars bras tendus, tu tires les coudes vers les hanches et le haut de la poitrine vers la poignée", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Pec deck (écarté à la machine)', series:2, target:"Pectoraux · RIR 1 · 2 min · Siège réglé pour que les mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, tu ouvres jusqu&rsquo;à un bon étirement et tu refermes en serrant", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Tirage horizontal à la poulie, barre large', series:2, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 min 30 · Buste droit, prise large. Tu tires la barre vers le bas de la poitrine, coudes écartés, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Extension triceps au-dessus de la tête, à la poulie', series:2, target:"Triceps · RIR 1 · 1 min 30 · Dos à la poulie, corde derrière la tête, un pied devant. Coudes fixes, tu tends vers l&rsquo;avant et le haut, puis tu redescends loin derrière la tête", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Adducteurs à la machine', series:2, target:"Adducteurs · RIR 1 · 2 min · Une ouverture que tu tiens sans douleur au départ. Tu refermes sans élan et tu reviens lentement", pres:'2 × 12-15', repos:'2 min'},
+      {nom:'Mollets à la presse', series:2, target:"Mollets · RIR 1 · 1 min 30 · Pointes de pieds au bord de la plateforme, jambes tendues. Une seconde en bas, talons au plus bas, puis tu montes au maximum", pres:'2 × 12-15', repos:'1,5 min'},
+    ]
+  },
+};
+
+const MENSURATIONS = ['Poitrine','Taille','Hanches','Bras G','Bras D','Cuisse G','Cuisse D','Mollet G'];
+const BILAN_FIELDS = ['poids','calories','proteines','taille','pas','nutrition','sommeil','energie','fatigue','stress','faim','ecarts','ressenti','difficultes','modifs','question'];
+const SESSIONS = Object.keys(PROGRAMME);
+const TITRES = {fullA:'A', fullB:'B', fullC:'C'};
+const ordreExos = sid => PROGRAMME[sid].ordre || PROGRAMME[sid].exos.map((_,i)=>i);
+const exoActif = (sid,ei,w) => !(PROGRAMME[sid].exos[ei].des && w<PROGRAMME[sid].exos[ei].des);
+let currentWeek = 1;
+
+function getKey(s,exoIdx,serie,field,week){ return `${CLIENT_ID}-${s}-e${exoIdx}-s${serie}-${field}-w${week}`; }
+const cleTs = (s,ei,serie,w) => K(`ts-${s}-e${ei}-s${serie}-w${w}`);
+const cleNote = (s,w) => K(`${s}-note-w${w}`);
+
+let syncStatusTimer=null;
+function showSyncStatus(ok){
+  let el=document.getElementById('sync-status');
+  if(!el){
+    el=document.createElement('div');
+    el.id='sync-status';
+    el.style.cssText='position:fixed;bottom:12px;right:12px;z-index:200;font-size:10px;letter-spacing:0.05em;padding:6px 12px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    document.body.appendChild(el);
+  }
+  if(ok){ el.textContent='✓ Synchronisé'; el.style.background='rgba(62,184,122,0.15)'; el.style.color='#3eb87a'; }
+  else { el.textContent='⟳ Hors-ligne (sauvé local)'; el.style.background='rgba(201,168,76,0.15)'; el.style.color='#c9a84c'; }
+  el.style.opacity='1';
+  clearTimeout(syncStatusTimer);
+  syncStatusTimer=setTimeout(()=>{ el.style.opacity='0'; },1800);
+}
+function syncToCloud(payload){
+  if(!SYNC_URL) return;
+  fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(()=>{ showSyncStatus(true); }).catch(()=>{ showSyncStatus(false); });
+}
+const _syncTimers = {};
+function syncFieldDebounced(timerKey, payload){
+  clearTimeout(_syncTimers[timerKey]);
+  _syncTimers[timerKey] = setTimeout(()=>{ syncToCloud(payload); }, 600);
+}
+function syncField(session,exoIdx,exoName,serie,field,value,week){
+  const timerKey = `${session}-e${exoIdx}-s${serie}-${field}-w${week}`;
+  syncFieldDebounced(timerKey, {client:CLIENT_ID,type:'perf',week:week,session:session,exo:exoName,serie:serie,field:field,value:value,ts:new Date().toISOString()});
+}
+
+function toggleKbd(btn){
+  const input = btn.previousElementSibling;
+  if(input.inputMode === 'decimal'){ input.inputMode = 'text'; btn.classList.add('text-mode'); }
+  else { input.inputMode = 'decimal'; btn.classList.remove('text-mode'); }
+  input.focus();
+}
+
+/* ===== SEMAINES ===== */
+function semaineDuJour(){
+  if(!DEBUT) return null;
+  const d0=new Date(DEBUT+'T00:00:00'); if(isNaN(d0)) return null;
+  const w=Math.floor((Date.now()-d0.getTime())/(7*864e5))+1;
+  return Math.max(1,Math.min(NB_SEMAINES,w));
+}
+function buildWeekSelector(){
+  const sel=document.getElementById('week-selector');
+  let html='';
+  for(let w=1;w<=NB_SEMAINES;w++){
+    html+=`<button class="week-btn${w===1?' active':''}" data-week="${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
+  }
+  sel.innerHTML=html;
+}
+function majBanniere(){
+  const el=document.getElementById('week-banner'); if(!el) return;
+  const t=semaineDuJour();
+  if(t!==null && currentWeek!==t){
+    el.innerHTML=`<span>Tu regardes la <b>semaine ${currentWeek}</b>. Ta semaine en cours est la ${t}.</span><button onclick="switchWeek(${t})">Revenir en semaine ${t}</button>`;
+    el.hidden=false;
+  } else { el.hidden=true; el.innerHTML=''; }
+}
+
+/* ===== SÉANCES ===== */
+function buildSessions(){
+  const container=document.getElementById('sessions-container');
+  let html='';
+  SESSIONS.forEach(sid=>{
+    const s=PROGRAMME[sid];
+    html+=`<div class="session" id="session-${sid}">
+      <div class="session-header">
+        <div class="session-tag tag-${s.couleur}">${s.tag}</div>
+        <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
+        <div class="session-sub">${ordreExos(sid).length} exercices · 2 séries chacun · 35 à 45 min</div>
+      </div>
+      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries proches de l'échec (semaine 1 : 2 reps en réserve). Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
+    ordreExos(sid).forEach((ei,pos)=>{
+      const exo=s.exos[ei];
+      html+=`<div class="exo-card" id="card-${sid}-e${ei}">
+        <div class="exo-top">
+          <div class="exo-num" id="num-${sid}-e${ei}">${String(pos+1).padStart(2,'0')}</div>
+          <div class="exo-info">
+            <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
+            <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
+            <div class="pr-badge" id="pr-${sid}-e${ei}"></div>
+          </div>
+          <div style="text-align:right"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button class="rest-chip" onclick="restChrono.startFor()">Repos</button></div>
+        </div>
+        <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
+        <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">✓</div></div>
+        <div class="series-rows">`;
+      for(let s2=1;s2<=exo.series;s2++){
+        const en = exo.nom.replace(/'/g,"\\'");
+        html+=`<div class="serie-row">
+          <div class="serie-num">S${s2}</div>
+          <div class="kg-wrap">
+            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
+            <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+          </div>
+          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
+          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
+          <div class="serie-check"><button class="check-btn" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
+        </div>`;
+      }
+      html+=`</div></div>`;
+    });
+    html+=`<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${sid}">Semaine 1</span></div><textarea class="note-input" id="note-${sid}" placeholder="Réglage des machines, machine remplacée, ressenti, douleur..."></textarea></div>
+      <button class="save-btn" onclick="saveSession('${sid}')">ENREGISTRER LA SÉANCE</button>
+      <button class="finish-btn" onclick="finir('${sid}')">J'AI FINI MA SÉANCE</button>
+      <div class="finish-msg" id="finish-${sid}"></div>
+      <button class="reset-btn" onclick="resetSession('${sid}')">Effacer cette séance (semaine en cours)</button>
+      <div class="spacer"></div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+function save(session,exoIdx,exoName,serie,field,value){
+  localStorage.setItem(getKey(session,exoIdx,serie,field,currentWeek),value);
+  if(String(value).trim()!==''){ try{ localStorage.setItem(cleTs(session,exoIdx,serie,currentWeek), String(Date.now())); }catch(e){} marquerEnCours(session); }
+  syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
+  if(field==='kg'||field==='reps') updatePR(session,exoIdx);
+  updateWeekFills();
+}
+
+function loadAll(){
+  SESSIONS.forEach(sid=>{
+    PROGRAMME[sid].exos.forEach((exo,ei)=>{
+      for(let s=1;s<=exo.series;s++){
+        ['kg','reps','rir'].forEach(f=>{
+          const el=document.getElementById(`${sid}-e${ei}-s${s}-${f}`);
+          if(el) el.value=localStorage.getItem(getKey(sid,ei,s,f,currentWeek))||'';
+        });
+        const chk=localStorage.getItem(getKey(sid,ei,s,'chk',currentWeek))==='1';
+        const chkEl=document.getElementById(`chk-${sid}-e${ei}-s${s}`);
+        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';}
+      }
+      updateRef(sid,ei);
+      updatePR(sid,ei);
+    });
+    const noteEl=document.getElementById(`note-${sid}`);
+    if(noteEl) noteEl.value=localStorage.getItem(cleNote(sid,currentWeek))||'';
+  });
+  loadBilan();
+  updateWeekFills();
+}
+
+/* ===== BILAN HEBDO ===== */
+const AUTO_BILAN = ['poids','calories','proteines'];
+function saveBilan(field,value){
+  localStorage.setItem(K(`bilan-${field}-w${currentWeek}`),value);
+  if(AUTO_BILAN.includes(field)){ if(String(value).trim()!=='') localStorage.setItem(K(`bilan-${field}-manuel-w${currentWeek}`),'1'); else localStorage.removeItem(K(`bilan-${field}-manuel-w${currentWeek}`)); }
+  syncFieldDebounced(`bilan-${field}-w${currentWeek}`, {client:CLIENT_ID,type:'bilan',field:field,week:currentWeek,value:value,ts:new Date().toISOString()});
+  if(field==='taille'||field==='pas') majCible();
+}
+function loadBilan(){
+  BILAN_FIELDS.forEach(f=>{
+    const el=document.getElementById(`bilan-${f}`);
+    if(el) el.value=localStorage.getItem(K(`bilan-${f}-w${currentWeek}`))||'';
+  });
+  const pill=document.getElementById('pill-bilan');
+  if(pill) pill.textContent=`Semaine ${currentWeek}`;
+}
+function saveBilanComplet(){
+  BILAN_FIELDS.forEach(f=>{
+    const el=document.getElementById(`bilan-${f}`);
+    if(el && el.value!==''){
+      syncToCloud({client:CLIENT_ID,type:'bilan',field:f,week:currentWeek,value:el.value,ts:new Date().toISOString()});
+    }
+  });
+  const btn=event.target; const orig=btn.textContent;
+  btn.textContent='BILAN ENREGISTRÉ ✓'; btn.classList.add('saved');
+  setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
+}
+
+/* PR = la meilleure série en masse soulevée, charge × répétitions. */
+function prFmt(x){ return String(Math.round(x*100)/100).replace('.',','); }
+function prHtml(best,bestPC){
+  if(best) return `PR : <b>${prFmt(best.kg)} kg × ${prFmt(best.reps)}</b> <span style="opacity:.75">· ${prFmt(Math.round(best.v))} kg soulevés</span>`;
+  if(bestPC) return `PR : <b>${prFmt(bestPC)} reps</b> <span style="opacity:.75">· poids du corps</span>`;
+  return '';
+}
+function prSerie(kgRaw,repsRaw,acc){
+  const kg=parseFloat(String(kgRaw||'').replace(',','.'));
+  const reps=parseFloat(String(repsRaw||'').replace(',','.'));
+  if(isNaN(reps)||reps<=0) return;
+  if(!isNaN(kg)&&kg>0){ const v=kg*reps; if(!acc.best||v>acc.best.v) acc.best={kg,reps,v}; }
+  else if(!isNaN(kg)&&kg===0){ if(acc.pc===null||reps>acc.pc) acc.pc=reps; }
+}
+function updatePR(session,exoIdx){
+  const exo=PROGRAMME[session].exos[exoIdx];
+  const acc={best:null,pc:null};
+  const avant = exo.depuis && currentWeek<exo.depuis;
+  const debut = avant ? 1 : (exo.depuis||1), fin = avant ? exo.depuis-1 : NB_SEMAINES;
+  for(let w=debut;w<=fin;w++){
+    for(let s=1;s<=exo.series;s++){
+      prSerie(localStorage.getItem(getKey(session,exoIdx,s,'kg',w)), localStorage.getItem(getKey(session,exoIdx,s,'reps',w)), acc);
+    }
+  }
+  const el=document.getElementById(`pr-${session}-e${exoIdx}`);
+  if(el) el.innerHTML=prHtml(acc.best,acc.pc);
+}
+
+/* La dernière fois : la séance tourne, elle n'est pas forcément faite chaque semaine.
+   On remonte jusqu'à la dernière semaine où l'exo a été noté. */
+function updateRef(session,exoIdx){
+  const refEl=document.getElementById(`ref-${session}-e${exoIdx}`);
+  if(!refEl) return;
+  const exo=PROGRAMME[session].exos[exoIdx];
+  for(let w=currentWeek-1; w>=1; w--){
+    if(exo.depuis && w<exo.depuis && currentWeek>=exo.depuis) break;
+    const parts=[];
+    for(let s=1;s<=exo.series;s++){
+      const kg=localStorage.getItem(getKey(session,exoIdx,s,'kg',w))||'';
+      const reps=localStorage.getItem(getKey(session,exoIdx,s,'reps',w))||'';
+      if(kg!=='' || reps!=='') parts.push(`${kg||'?'}×${reps||'?'}`);
+    }
+    if(parts.length){ refEl.innerHTML=`La dernière fois (semaine ${w}) : <b>${parts.join('  ·  ')}</b>`; return; }
+  }
+  refEl.innerHTML='';
+}
+
+function toggleCheck(session,exoIdx,serie){
+  if(CLIENT_LOCKED) return;
+  const key=getKey(session,exoIdx,serie,'chk',currentWeek);
+  const cur=localStorage.getItem(key)==='1';
+  localStorage.setItem(key,cur?'0':'1');
+  const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
+  if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
+  syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,'chk',cur?'0':'1',currentWeek);
+  updateWeekFills();
+}
+
+function saveSession(session){
+  if(session==='corp'){ /* déjà sauvé au fil de l'eau */ }
+  else {
+    const noteEl=document.getElementById(`note-${session}`);
+    if(noteEl){ localStorage.setItem(cleNote(session,currentWeek),noteEl.value);
+      syncToCloud({client:CLIENT_ID,type:'note',session:session,week:currentWeek,value:noteEl.value,ts:new Date().toISOString()}); }
+  }
+  const btn=event.target; const orig=btn.textContent;
+  btn.textContent='ENREGISTRÉ ✓'; btn.classList.add('saved');
+  setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
+}
+
+function resetSession(session){
+  if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
+  PROGRAMME[session].exos.forEach((exo,ei)=>{
+    for(let s=1;s<=exo.series;s++){
+      ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
+    }
+  });
+  localStorage.removeItem(cleNote(session,currentWeek));
+  loadAll();
+}
+
+function seanceAData(sid,week){
+  const exos=PROGRAMME[sid].exos;
+  for(let ei=0;ei<exos.length;ei++){
+    for(let s=1;s<=exos[ei].series;s++){
+      if((localStorage.getItem(getKey(sid,ei,s,'kg',week))||'')!=='') return true;
+      if((localStorage.getItem(getKey(sid,ei,s,'reps',week))||'')!=='') return true;
+    }
+  }
+  return false;
+}
+function weekHasData(week){
+  if(SESSIONS.some(sid=>seanceAData(sid,week))) return true;
+  for(let j=1;j<=7;j++) if(localStorage.getItem(clePesee(week,j))||localStorage.getItem(cleKcal(week,j))) return true;
+  return false;
+}
+function updateWeekFills(){
+  document.querySelectorAll('.week-btn').forEach(btn=>{
+    const w=parseInt(btn.dataset.week);
+    btn.classList.toggle('has-data', weekHasData(w));
+  });
+}
+
+/* Un exercice changé en cours de cycle (depuis, avant) garde son ancien nom sur les semaines d'avant. */
+function exoVu(sid,ei,w){
+  const e=PROGRAMME[sid].exos[ei];
+  return (e.depuis && w<e.depuis) ? Object.assign({},e,e.avant) : e;
+}
+function majNomsSemaine(){
+  SESSIONS.forEach(sid=>{
+    let n=0;
+    ordreExos(sid).forEach(ei=>{
+      const actif=exoActif(sid,ei,currentWeek);
+      const card=document.getElementById(`card-${sid}-e${ei}`); if(card) card.style.display=actif?'':'none';
+      const num=document.getElementById(`num-${sid}-e${ei}`); if(actif){ n++; if(num) num.textContent=String(n).padStart(2,'0'); }
+    });
+  });
+  SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
+    if(!exo.depuis) return;
+    const v=exoVu(sid,ei,currentWeek);
+    const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.innerHTML=t||''; };
+    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target); set(`pres-${sid}-e${ei}`,v.pres);
+  }));
+}
+
+/* ===== LA SÉANCE SUIVANTE (rotation A, B, C) ===== */
+const lireR = c => { try{ return localStorage.getItem(K(c)); }catch(e){ return null; } };
+const ecrireR = (c,v) => { try{ localStorage.setItem(K(c),v); }catch(e){} };
+function suivanteDe(sid){ return ORDRE[(ORDRE.indexOf(sid)+1)%ORDRE.length]; }
+function etatRotation(){
+  const d=lireR('derniere');
+  if(!d || !PROGRAMME[d]) return {prochaine:ORDRE[0], enCours:null, derniere:null};
+  const ts=parseInt(lireR('derniere-ts')||'0',10);
+  const finie = lireR('terminee')==='1' || (Date.now()-ts) > 3*3600*1000;
+  return finie ? {prochaine:suivanteDe(d), enCours:null, derniere:d, ts} : {prochaine:suivanteDe(d), enCours:d, derniere:d, ts};
+}
+// Une série notée ouvre la séance « en cours » ; « J'ai fini » (ou 3 h sans saisie) la referme.
+function marquerEnCours(sid){
+  ecrireR('derniere',sid); ecrireR('derniere-ts',String(Date.now())); ecrireR('terminee','0');
+  majCarteSuivante();
+}
+function jourFr(ts){ return new Date(ts).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}); }
+function majCarteSuivante(msgOk){
+  const el=document.getElementById('next-card'); if(!el) return;
+  document.querySelectorAll('.t-next').forEach(x=>x.remove());
+  if(!PROGRAMME_PRET){
+    el.innerHTML=`<div class="nc-k">Ton programme</div><div class="nc-v">Il arrive</div>
+      <div class="nc-s">3 séances full body, A, B et C, réglées sur ta salle dès que j'ai tes réponses. En attendant, tu peux lire les consignes et commencer tes pesées du matin.</div>
+      <button onclick="switchTab('programme')">Voir ce qui arrive</button>`;
+    return;
+  }
+  const e=etatRotation();
+  if(e.enCours){
+    el.innerHTML=`<div class="nc-k">Séance en cours</div><div class="nc-v">Séance ${TITRES[e.enCours]}</div>
+      <div class="nc-s">Reprends où tu en étais. À la fin, appuie sur « J'ai fini ma séance ».</div>
+      <button onclick="allerA('${e.enCours}')">Continuer la séance ${TITRES[e.enCours]}</button>`;
+  } else {
+    const sous = e.derniere ? `La dernière fois, tu as fait la séance ${TITRES[e.derniere]}, ${jourFr(e.ts)}.` : `Tu commences par la séance A. Ensuite B, puis C, puis tu repars sur A.`;
+    el.innerHTML=`<div class="nc-k">Ta prochaine séance</div><div class="nc-v">Séance ${TITRES[e.prochaine]}</div>
+      <div class="nc-s">${sous}</div>${msgOk?`<div class="nc-ok">${msgOk}</div>`:''}
+      <button onclick="allerA('${e.prochaine}')">Commencer la séance ${TITRES[e.prochaine]}</button>`;
+  }
+  const cible=document.getElementById(`tab-${e.enCours||e.prochaine}`);
+  if(cible) cible.insertAdjacentHTML('beforeend', `<span class="t-next">${e.enCours?'En cours':'À faire'}</span>`);
+}
+function finir(sid){
+  const noteEl=document.getElementById(`note-${sid}`);
+  if(noteEl){ localStorage.setItem(cleNote(sid,currentWeek),noteEl.value);
+    if(noteEl.value.trim()) syncToCloud({client:CLIENT_ID,type:'note',session:sid,week:currentWeek,value:noteEl.value,ts:new Date().toISOString()}); }
+  ecrireR('derniere',sid); ecrireR('derniere-ts',String(Date.now())); ecrireR('terminee','1');
+  const msg=document.getElementById(`finish-${sid}`);
+  if(msg) msg.textContent=`Séance ${TITRES[sid]} notée. La prochaine fois : séance ${TITRES[suivanteDe(sid)]}.`;
+  majCarteSuivante(`Bien joué. Séance ${TITRES[sid]} notée.`);
+}
+function allerA(id){ const t=semaineDuJour(); if(t!==null && currentWeek!==t) switchWeek(t); switchTab(id); }
+
+function switchWeek(week){
+  currentWeek=week;
+  try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
+  document.querySelectorAll('.week-btn').forEach(b=>b.classList.toggle('active', parseInt(b.dataset.week,10)===week));
+  const btn=document.querySelector(`.week-btn[data-week="${week}"]`);
+  if(btn && btn.scrollIntoView) try{ btn.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){}
+  SESSIONS.forEach(sid=>{
+    const pill=document.getElementById(`pill-${sid}`); if(pill) pill.textContent=`Semaine ${week}`;
+    const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
+  });
+  loadAll(); loadCorpMens(); majPesees(); majCible(); majReposAnalyse(); majNomsSemaine(); majBanniere();
+}
+
+function switchTab(id){
+  if(!document.getElementById(`session-${id}`)) id='consignes';
+  if(!PROGRAMME_PRET && PROGRAMME[id]) id='programme';
+  try{ localStorage.setItem(CLIENT_ID+'-onglet', id); }catch(e){}
+  document.querySelectorAll('.session').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t=>{ t.className='tab'; });
+  document.getElementById(`session-${id}`).classList.add('visible');
+  const tab=document.getElementById(`tab-${id}`); if(tab) tab.className=`tab active-${id}`;
+  window.scrollTo(0,0);
+}
+function majOngletsProgramme(){
+  SESSIONS.forEach(sid=>{ const t=document.getElementById(`tab-${sid}`); if(t) t.style.display=PROGRAMME_PRET?'':'none'; });
+  const tp=document.getElementById('tab-programme'); if(tp) tp.style.display=PROGRAMME_PRET?'none':'';
+}
+
+/* ===== CORPOREL ===== */
+function semKey(w){ return 's' + (w<10 ? '0'+w : w); }
+function buildMens(){
+  const c=document.getElementById('mens-rows'); let html='';
+  MENSURATIONS.forEach((z,i)=>{
+    html+=`<div class="mens-row" style="grid-template-columns:1.3fr 1fr"><div class="mens-label">${z}</div>`
+       +  `<input type="text" inputmode="decimal" class="serie-input" placeholder="—" id="cmens-${i}" style="border-right:none" oninput="saveMensSemaine(${i},this.value)"></div>`;
+  });
+  c.innerHTML=html;
+}
+function saveMensSemaine(i,value){ saveCorpField(`mens-${i}-${semKey(currentWeek)}`, 0, value); if(i===PLAN.tailleIdx) majCible(); }
+function saveCorpField(field,w,value){
+  const key = K(w>0 ? `corp-${field}-w${w}` : `corp-${field}`);
+  localStorage.setItem(key,value);
+  syncFieldDebounced(key, {client:CLIENT_ID,type:'corp',field:field,week:(w>0?w:'-'),value:value,ts:new Date().toISOString()});
+}
+function loadCorpMens(){
+  MENSURATIONS.forEach((z,i)=>{
+    const el=document.getElementById(`cmens-${i}`);
+    if(el) el.value=localStorage.getItem(K(`corp-mens-${i}-${semKey(currentWeek)}`))||'';
+  });
+  const h=document.getElementById('mens-week-h');
+  if(h) h.textContent=`Semaine ${currentWeek}`;
+}
+function resetCorp(){
+  if(!confirm('Effacer toutes tes mensurations ?')) return;
+  MENSURATIONS.forEach((z,i)=>{for(let w=1;w<=NB_SEMAINES;w++) localStorage.removeItem(K(`corp-mens-${i}-${semKey(w)}`));});
+  loadCorpMens();
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.id && e.target.id.startsWith('note-')){
+    const session=e.target.id.replace('note-','');
+    if(PROGRAMME[session]) localStorage.setItem(cleNote(session,currentWeek),e.target.value);
+  }
+});
+
+/* ===== LA DIÈTE : UN BUDGET PAR SEMAINE, EN PERTE =====
+   Décidé le 09/12/2026 (à valider par Alexandre). Maintenance estimée sans la surestimer
+   (sédentaire, peu de pas, 2-3 séances) ; budget de départ 13 300 kcal par semaine
+   (1 900 par jour en moyenne), soit un déficit d'environ 300 kcal par jour au départ et
+   autour de 500 quand les pas sont montés. Protéines au moins 145 g par jour, lipides au
+   moins 60 g. Aucun poids dans ce fichier : les % se calculent sur ses propres pesées.
+   Règle : perte < 0,5 %/sem deux semaines de suite → −1 000 kcal sur la semaine ;
+   perte > 1 %/sem deux semaines de suite → +1 000 (jamais sur l'écart S1 → S2, l'eau du
+   départ) ; perte lente mais tour de taille −1 cm ou plus sur ces deux semaines → on ne
+   touche à rien (recomposition) ; pas sous l'objectif → on règle les pas d'abord ; jamais
+   sous `plancher` sans décision d'Alexandre. Les protéines ne bougent jamais. */
+const PLAN = { kcalSem:13300, P:145, L:60, pas:1000, perteMin:0.5, perteMax:1.0, plancher:11900, tailleIdx:1 };
+// Pas par jour, montés progressivement puis gardés fixes : sinon la balance ne veut plus rien dire.
+const PAS_SEM = w => w<=1 ? 5000 : (w===2 ? 6500 : 7500);
+// Paliers confirmés au bilan : à partir de la semaine `des`, le budget bouge de `kcal` (par semaine) et ça reste.
+const PALIERS = [];
+function baseSemaine(w){ return PLAN.kcalSem+PALIERS.filter(p=>p.des<=w).reduce((a,p)=>a+p.kcal,0); }
+function debutTendance(w){ const p=PALIERS.filter(p=>p.des<=w).pop(); return p ? p.des-1 : 1; }
+
+function lireNum(cle){ try{ const v=localStorage.getItem(cle); if(!v) return null; const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); return isNaN(x)?null:x; }catch(e){ return null; } }
+function lirePoids(w){ const m=moyennePesees(w); if(m.n>=3) return m.moy; return lireNum(K(`bilan-poids-w${w}`)); }
+function lireTaille(w){ const a=lireNum(K(`bilan-taille-w${w}`)); return a!==null?a:lireNum(K(`corp-mens-${PLAN.tailleIdx}-${semKey(w)}`)); }
+function lirePas(w){ return lireNum(K(`bilan-pas-w${w}`)); }
+function fr(x,d){ return x.toFixed(d).replace('.',','); }
+function nbFr(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+function signe(x,d){ return (x>0?'+':(x<0?'−':''))+fr(Math.abs(x),d); }
+
+function calculCible(w){
+  const base=baseSemaine(w); let kcal=base, msg='', cls='';
+  const palier=PALIERS.find(p=>p.des===w);
+  if(palier) return {kcal, msg:palier.msg(kcal), cls:palier.kcal<0?'down':'up'};
+  if(w===1) return {kcal, msg:`Semaine 1 : <b>on démarre.</b> Pèse-toi chaque matin, note tes calories et tes protéines chaque soir. La balance de cette semaine sert de point de départ, on ne la juge pas encore.`, cls};
+  // Moyennes des semaines terminées, depuis le dernier palier
+  const d0=debutTendance(w), pts=[];
+  for(let i=d0;i<w;i++){ const p=lirePoids(i); if(p!==null) pts.push({w:i,v:p}); }
+  const ecarts=[];
+  for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; ecarts.push({de:a.w, a:b.w, perte:(a.v-b.v)/a.v*100/(b.w-a.w)}); }
+  if(!ecarts.length) return {kcal, msg:`Il faut deux semaines de pesées pour lire la tendance, donc <b>on ne change rien</b>. On vise une perte de 0,5 à 1 % de ton poids par semaine.`, cls};
+  const e1=ecarts[ecarts.length-1], e0=ecarts.length>1?ecarts[ecarts.length-2]:null;
+  const txt=e=>`${e.perte>=0?'−':'+'}${fr(Math.abs(e.perte),1)} %`;
+  const rTxt=`<b>${txt(e1)}</b> entre la semaine ${e1.de} et la semaine ${e1.a}`;
+  const pasVise=PAS_SEM(w-1), pas=lirePas(w-1), pasBas = pas!==null && pas < pasVise-1500;
+  const t0=e0?lireTaille(e0.de):null, t1=lireTaille(e1.a), dT=(t0!==null&&t1!==null)?t1-t0:null;
+  if(e1.perte<PLAN.perteMin){
+    if(e0 && e0.perte<PLAN.perteMin){
+      if(dT!==null && dT<=-1) msg=`Perte plus lente que prévu deux semaines de suite (${rTxt}), mais ton tour de taille a perdu <b>${fr(-dT,1)} cm</b>. Tu perds du gras et tu prends du muscle en même temps : <b>on ne touche à rien.</b>`;
+      else if(pasBas) msg=`Perte plus lente que prévu deux semaines de suite (${rTxt}), et tes pas étaient sous l'objectif (${nbFr(pas)} pour ${nbFr(pasVise)}). <b>On remonte d'abord les pas</b>, on ne touche pas aux calories cette semaine.`;
+      else { kcal=Math.max(PLAN.plancher, base-PLAN.pas); cls='down';
+        msg = kcal<base ? `Deux semaines sous la vitesse visée (${rTxt}). On descend à <b>${nbFr(kcal)} kcal sur la semaine</b>, soit environ 150 par jour en moins, en glucides ou en lipides. <b>Tes protéines ne bougent pas.</b> Je te le confirme à ton bilan.`
+          : `Deux semaines sous la vitesse visée (${rTxt}). On est au plancher : <b>on ne descend pas plus sans en parler</b>, je regarde ça avec toi à ton bilan.`; }
+    } else msg=`Perte plus lente que prévu (${rTxt}). Une semaine ne suffit pas, ça peut être de l'eau : <b>on ne touche à rien.</b> Si ça se répète, on descend de 1 000 kcal sur la semaine.`;
+  } else if(e1.perte>PLAN.perteMax){
+    if(e0 && e0.perte>PLAN.perteMax && e0.de>1){ kcal=base+PLAN.pas; cls='up';
+      msg=`Deux semaines plus vite que prévu (${rTxt}). Trop vite, tu risques de perdre du muscle avec le gras : on monte à <b>${nbFr(kcal)} kcal sur la semaine</b>, environ 150 par jour en plus. Je te le confirme à ton bilan.`; }
+    else if(e1.de===1) msg=`Belle première descente (${rTxt}). La première semaine, une bonne partie, c'est de l'eau : <b>on ne touche à rien</b>, c'est normal.`;
+    else msg=`Plus vite que prévu (${rTxt}). Une semaine ne suffit pas : <b>on ne touche à rien.</b> Si ça se répète, on remonte de 1 000 kcal sur la semaine.`;
+  } else msg=`Dans la cible (${rTxt}${dT!==null?`, tour de taille ${signe(dT,1)} cm`:''}). <b>On ne touche à rien.</b>`;
+  if(pasBas && !/pas étaient sous/.test(msg)) msg+=`<br>Tes pas étaient à ${nbFr(pas)} pour ${nbFr(pasVise)} visés : garde-les stables, sinon la balance ne veut plus rien dire.`;
+  return {kcal, msg, cls};
+}
+function majCible(){
+  const w=currentWeek, c=calculCible(w), jour=Math.round(c.kcal/7/10)*10, pas=PAS_SEM(w);
+  const mg=document.getElementById('macros-jour');
+  if(mg) mg.innerHTML=`<div class="macro kcal"><div class="k">Kcal semaine</div><div class="v">${nbFr(c.kcal)}</div></div>`
+    + `<div class="macro"><div class="k">Repère / jour</div><div class="v">${nbFr(jour)}</div></div>`
+    + `<div class="macro"><div class="k">Protéines / jour</div><div class="v">${PLAN.P} g min</div></div>`
+    + `<div class="macro"><div class="k">Lipides / jour</div><div class="v">${PLAN.L} g min</div></div>`;
+  const mt=document.getElementById('macros-titre'); if(mt) mt.textContent=`Ta semaine ${w} sur ${NB_SEMAINES}`;
+  const el=document.getElementById('cible-sem');
+  if(el){
+    const p=lirePoids(w-1);
+    const vise = p!==null ? `${fr(p*0.005,1)} à ${fr(p*0.01,1)} kg` : '0,5 à 1 %';
+    el.innerHTML=`<div class="cs-top"><span class="w">Ta diète cette semaine</span><span class="p">${p!==null?'moyenne semaine '+(w-1)+' : '+fr(p,1)+' kg':'pas encore de moyenne'}</span></div>`
+      + `<div class="cs-grid"><div class="cs-c gold"><div class="k">Perte visée</div><div class="v">${vise}</div></div>`
+      + `<div class="cs-c"><div class="k">Budget</div><div class="v">${nbFr(c.kcal)}</div></div>`
+      + `<div class="cs-c"><div class="k">Pas / jour</div><div class="v">${nbFr(pas)}</div></div></div>`
+      + `<div class="cs-msg ${c.cls||''}">${c.msg}</div>`;
+  }
+  const pt=document.getElementById('pas-txt');
+  if(pt) pt.innerHTML=`On les monte petit à petit : <b>5 000 par jour en semaine 1, 6 500 en semaine 2, puis 7 500 dès la semaine 3</b>, et on les garde là. Cette semaine : <b>${nbFr(pas)}</b>.<br>`
+    + `Pourquoi stables : tes pas font varier ta dépense. Si tu marches 4 000 un jour et 12 000 le lendemain, la balance ne dit plus si c'est la diète qui marche ou la marche. Une fois à 7 500, ni beaucoup plus ni beaucoup moins : c'est ta diète qu'on règle, pas tes pas.<br>`
+    + `Les astuces : un appel en marchant, descendre un arrêt plus tôt, 10 minutes après le repas du midi. Ton téléphone compte tes pas, tu reportes la moyenne dans ton bilan.`;
+  majBudget();
+}
+/* Ce qui a été mangé dans la semaine et ce qu'il reste, par jour restant. */
+function majBudget(){
+  const w=currentWeek, budget=calculCible(w).kcal;
+  let mange=0, n=0;
+  for(let j=1;j<=7;j++){ const v=lireNum(cleKcal(w,j)); if(v!==null){ mange+=v; n++; } }
+  const reste=budget-mange, jours=7-n, parJour=jours>0?Math.round(reste/jours/10)*10:null;
+  const pct=Math.max(0,Math.min(100,Math.round(mange/budget*100)));
+  let msg;
+  if(!n) msg=`Rien de noté pour l'instant. Chaque soir, tape le total de ta journée dans <b>Pesées</b> : ce cadre te dira ce qu'il te reste.`;
+  else if(jours===0) msg = reste>=0 ? `Semaine terminée : <b>${nbFr(mange)} kcal</b>, dans le budget (${nbFr(reste)} de marge).` : `Semaine terminée : <b>${nbFr(mange)} kcal</b>, ${nbFr(-reste)} au-dessus du budget. Ce n'est pas grave, note ce qui s'est passé dans ton bilan.`;
+  else if(reste<=0) msg=`Le budget de la semaine est déjà atteint. Pour les ${jours} jour${jours>1?'s':''} qui restent, tu restes simple et protéiné : ce que tu manges en plus, tu le notes, et on lit la balance ensemble.`;
+  else msg=`Il te reste <b>${nbFr(reste)} kcal</b> pour ${jours} jour${jours>1?'s':''}, soit environ <b>${nbFr(parJour)} par jour</b>.`
+    + (parJour<1500 ? ` C'est serré : vise des repas à gros volume (légumes, pommes de terre, viandes maigres, skyr) et garde tes protéines.` : '')
+    + (parJour>2400 ? ` Tu as de la marge : pas besoin de tout dépenser, la marge fait perdre un peu plus vite.` : '');
+  const html=`<div class="cs-top"><span class="w">Budget de la semaine ${w}</span><span class="p">${n} jour${n>1?'s':''} noté${n>1?'s':''} sur 7</span></div>`
+    + `<div class="cs-msg"><b>${nbFr(mange)}</b> mangées sur <b>${nbFr(budget)}</b>. ${msg}</div>`
+    + `<div class="budget-barre${mange>budget?' trop':''}"><div style="width:${pct}%"></div></div>`;
+  const a=document.getElementById('budget-sem'); if(a) a.innerHTML=html;
+}
+
+/* ===== PESÉES DU MATIN, CALORIES ET PROTÉINES DU SOIR ===== */
+const JOURS=['Lun · 1','Mar · 2','Mer · 3','Jeu · 4','Ven · 5','Sam · 6','Dim · 7'];
+function clePesee(w,j){ return K(`pesee-w${w}-j${j}`); }
+function cleKcal(w,j){ return K(`kcal-w${w}-j${j}`); }
+function cleProt(w,j){ return K(`prot-w${w}-j${j}`); }
+function moyenneDe(cle,w,arr){
+  let s=0, n=0;
+  for(let j=1;j<=7;j++){ const v=lireNum(cle(w,j)); if(v!==null){ s+=v; n++; } }
+  return n ? {moy:Math.round(s/n*arr)/arr, n, total:s} : {moy:null, n:0, total:0};
+}
+const moyennePesees = w => moyenneDe(clePesee,w,10);
+const moyenneKcal = w => { const m=moyenneDe(cleKcal,w,1); if(m.moy!==null) m.moy=Math.round(m.moy/10)*10; return m; };
+const moyenneProt = w => moyenneDe(cleProt,w,1);
+function buildPesees(){
+  const c=document.getElementById('pesees-rows'); if(!c) return;
+  c.innerHTML=JOURS.map((d,i)=>`<div class="mens-row" style="grid-template-columns:1fr 1fr 1fr 0.9fr"><div class="mens-label">${d}</div>`
+    +`<input type="text" inputmode="decimal" class="serie-input" placeholder="—" id="pesee-j${i+1}" oninput="savePesee(${i+1},this.value)">`
+    +`<input type="text" inputmode="numeric" class="serie-input" placeholder="—" id="kcal-j${i+1}" oninput="saveKcal(${i+1},this.value)">`
+    +`<input type="text" inputmode="numeric" class="serie-input" placeholder="—" id="prot-j${i+1}" style="border-right:none" oninput="saveProt(${i+1},this.value)"></div>`).join('');
+}
+function reporter(champ,w,m,fmt){
+  if(localStorage.getItem(K(`bilan-${champ}-manuel-w${w}`))==='1') return;
+  const v=m.moy!==null?fmt(m.moy):'';
+  if((localStorage.getItem(K(`bilan-${champ}-w${w}`))||'')===v) return;
+  localStorage.setItem(K(`bilan-${champ}-w${w}`),v);
+  syncFieldDebounced(`bilan-${champ}-w${w}`, {client:CLIENT_ID,type:'bilan',field:champ,week:w,value:v,ts:new Date().toISOString()});
+  if(w===currentWeek){ const el=document.getElementById('bilan-'+champ); if(el) el.value=v; }
+}
+function savePesee(j,value){
+  const w=currentWeek; localStorage.setItem(clePesee(w,j),value);
+  syncFieldDebounced(clePesee(w,j), {client:CLIENT_ID,type:'corp',field:'pesee-j'+j,week:w,value:value,ts:new Date().toISOString()});
+  reporter('poids',w,moyennePesees(w),x=>fr(x,1)); majPesees(); majCible(); updateWeekFills();
+}
+function saveKcal(j,value){
+  const w=currentWeek; localStorage.setItem(cleKcal(w,j),value);
+  syncFieldDebounced(cleKcal(w,j), {client:CLIENT_ID,type:'corp',field:'kcal-j'+j,week:w,value:value,ts:new Date().toISOString()});
+  reporter('calories',w,moyenneKcal(w),x=>String(x)); majPesees(); majBudget(); updateWeekFills();
+}
+function saveProt(j,value){
+  const w=currentWeek; localStorage.setItem(cleProt(w,j),value);
+  syncFieldDebounced(cleProt(w,j), {client:CLIENT_ID,type:'corp',field:'prot-j'+j,week:w,value:value,ts:new Date().toISOString()});
+  reporter('proteines',w,moyenneProt(w),x=>String(Math.round(x))); majPesees();
+}
+function majPesees(){
+  const w=currentWeek;
+  for(let j=1;j<=7;j++){
+    const set=(id,c)=>{ const el=document.getElementById(id); if(el) el.value=localStorage.getItem(c)||''; };
+    set('pesee-j'+j,clePesee(w,j)); set('kcal-j'+j,cleKcal(w,j)); set('prot-j'+j,cleProt(w,j));
+  }
+  const pill=document.getElementById('pill-pesees'); if(pill) pill.textContent='Semaine '+w;
+  const m=moyennePesees(w), prev=w>1?moyennePesees(w-1):{moy:null,n:0};
+  const box=document.getElementById('pesees-moy');
+  if(box){
+    const ecart=(m.moy!==null && prev.moy!==null) ? ` · <b>${signe(m.moy-prev.moy,1)} kg</b> par rapport à la semaine ${w-1}` : '';
+    const k=moyenneKcal(w), pr=moyenneProt(w), budget=calculCible(w).kcal;
+    const lk = k.n ? `<br>Calories : <b>${nbFr(k.total)}</b> sur ${k.n} jour${k.n>1?'s':''}, pour un budget de ${nbFr(budget)} sur la semaine.` : `<br>Calories : rien de noté. Le soir, tape le total de ta journée.`;
+    const lp = pr.n ? `<br>Protéines : <b>${nbFr(pr.moy)} g par jour</b> en moyenne${pr.moy<PLAN.P?`, sous tes ${PLAN.P} g : ajoute une prise protéinée (skyr, whey, œufs)`:`, objectif tenu`}.` : '';
+    box.innerHTML = `<div class="cs-top"><span class="w">Moyenne semaine ${w}</span><span class="p">${m.n?m.n+' pesée'+(m.n>1?'s':'')+' sur 7':'aucune pesée'}</span></div>`
+      + `<div class="cs-msg">${m.n?`<b>${fr(m.moy,1)} kg</b>${ecart}`:'Note ton poids chaque matin, la moyenne se calcule toute seule.'}${lk}${lp}</div>`;
+  }
+  const rows=document.getElementById('moyennes-rows');
+  if(rows){
+    let html='', last=null;
+    for(let i=1;i<=NB_SEMAINES;i++){
+      const mi=moyennePesees(i), ki=moyenneKcal(i);
+      const e=(mi.moy!==null && last!==null) ? signe(mi.moy-last,1) : '—';
+      html+=`<div class="poids-row" style="grid-template-columns:44px 1fr 0.9fr 0.8fr 1.1fr"><div class="serie-num">S${i}</div>`
+        +`<div class="serie-input">${mi.moy!==null?fr(mi.moy,1):'—'}</div><div class="serie-input" style="color:var(--muted)">${e}</div>`
+        +`<div class="serie-input" style="color:var(--muted)">${mi.n?mi.n+'/7':'—'}</div>`
+        +`<div class="serie-input" style="border-right:none">${ki.n?nbFr(ki.total):'—'}</div></div>`;
+      if(mi.moy!==null) last=mi.moy;
+    }
+    rows.innerHTML=html;
+  }
+}
+
+/* ===== ANALYSE DES TEMPS DE REPOS ===== */
+function reposPrescrit(t){
+  const m=String(t).match(/(\d+(?:[.,]\d+)?)\s*(min|s)\b(?:\s*(\d+))?/);
+  if(!m) return null;
+  let v=parseFloat(m[1].replace(',','.'));
+  let s = m[2]==='min' ? v*60 : v; if(m[2]==='min' && m[3]) s+=parseInt(m[3],10);
+  return Math.round(s);
+}
+function reposLus(sid,ei,w){
+  const n=PROGRAMME[sid].exos[ei].series, out=[];
+  let prev=null;
+  for(let s=1;s<=n;s++){
+    const v=localStorage.getItem(cleTs(sid,ei,s,w));
+    const t=v?parseInt(v,10):null;
+    if(t && prev){ const d=Math.round((t-prev)/1000); if(d>20 && d<=900) out.push(d); }
+    if(t) prev=t;
+  }
+  return out;
+}
+function mediane(a){ if(!a.length) return null; const b=[...a].sort((x,y)=>x-y); const m=Math.floor(b.length/2); return b.length%2?b[m]:Math.round((b[m-1]+b[m])/2); }
+function fmtRepos(s){ return s>=60 ? Math.floor(s/60)+' min '+(s%60?String(s%60).padStart(2,'0'):'') : s+' s'; }
+function majReposAnalyse(){
+  const el=document.getElementById('repos-analyse'); if(!el) return;
+  if(!PROGRAMME_PRET){ el.style.display='none'; return; } el.style.display='';
+  const w=currentWeek; const lignes=[]; let nCourt=0, nLong=0, total=0, nCompare=0;
+  SESSIONS.forEach(sid=>{
+    PROGRAMME[sid].exos.forEach((exo,ei)=>{
+      const vals=reposLus(sid,ei,w); if(!vals.length) return;
+      const v=exoVu(sid,ei,w);
+      const reel=mediane(vals), pres=reposPrescrit(v.repos||'')||reposPrescrit(v.target);
+      total++;
+      let cls='ok';
+      if(pres){ nCompare++; const ratio=reel/pres; if(ratio<0.7){cls='court';nCourt++;} else if(ratio>1.5){cls='long';nLong++;} } else { cls=''; }
+      lignes.push(`<div class="ra-l ${cls}"><span class="n">${PROGRAMME[sid].nom} · ${v.nom}</span><span class="v">${fmtRepos(reel)}${pres?(' / '+fmtRepos(pres)):''}</span></div>`);
+    });
+  });
+  if(!total){
+    el.innerHTML='<span class="ra-t">Temps de repos</span>'
+      +"Rien à analyser pour l'instant. Le repos se calcule tout seul à partir du moment où tu notes chaque série, tu n'as aucun bouton à toucher. Il faut juste que tu remplisses <b>au moment où tu la fais</b>, pas toute la séance d'un coup à la fin.";
+    return;
+  }
+  let msg='';
+  if(nCourt) msg+=`Tu écourtes sur <b>${nCourt} exercice${nCourt>1?'s':''}</b>. Reprendre trop tôt te fait perdre des répétitions à charge égale, et la progression s'arrête net.<br>`;
+  if(nLong) msg+=`Tu dépasses largement sur <b>${nLong} exercice${nLong>1?'s':''}</b>. Ça ne casse rien, mais la séance s'allonge sans rien apporter de plus.<br>`;
+  if(!nCourt && !nLong) msg = nCompare ? 'Tes repos sont là où ils doivent être. Rien à changer.' : "Pas de repos prescrit à comparer sur ces exercices.";
+  el.innerHTML='<span class="ra-t">Temps de repos · semaine '+w+'</span>'+lignes.join('')+'<div class="ra-msg">'+msg+'</div>';
+}
+
+buildWeekSelector();
+buildSessions();
+buildMens();
+buildPesees();
+majOngletsProgramme();
+loadAll();
+loadCorpMens();
+majPesees();
+majCible();
+majReposAnalyse();
+majNomsSemaine();
+majCarteSuivante();
+/* On ouvre la semaine du jour (DEBUT rempli), sinon la dernière consultée. */
+(function(){
+  let w=semaineDuJour();
+  if(w===null){ try{ w=parseInt(localStorage.getItem(CLIENT_ID+'-semaine'),10); }catch(e){} }
+  if(!w || w<1 || w>NB_SEMAINES){ w=1; for(let i=NB_SEMAINES;i>=1;i--){ if(weekHasData(i)){ w=i; break; } } }
+  switchWeek(w);
+})();
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCarteSuivante(); });
+</script>
+
+
+<!-- Chronomètre de repos -->
+<div id="rest-chrono">
+  <div class="rc-top">
+    <span class="rc-label">Chrono repos</span>
+    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
+  </div>
+  <div class="rc-time" id="rc-time">0:00</div>
+  <div class="rc-controls">
+    <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
+    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
+  </div>
+</div>
+
+<script>
+/* ================= CHRONOMÈTRE DE REPOS ================= */
+/* Basé sur l'horloge + mémorisé : survit au passage en arrière-plan ET au
+   rechargement de l'onglet. Sur les iPhone avec peu de mémoire (12/13...),
+   iOS recharge la page Safari quand on la quitte — c'est ce qui remettait le
+   chrono à zéro. On stocke l'heure de départ pour reprendre pile où on en était. */
+const restChrono = (function(){
+  const LS_KEY = 'rest-chrono-state';
+  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+
+  const box = () => document.getElementById('rest-chrono');
+  const timeEl = () => document.getElementById('rc-time');
+  const toggleBtn = () => document.getElementById('rc-toggle');
+  const isVisible = () => { const b=box(); return !!(b && b.classList.contains('visible')); };
+
+  function fmt(s){ const m=Math.floor(s/60); const r=s%60; return m+':'+String(r).padStart(2,'0'); }
+
+  function persist(){
+    try {
+      if(running || elapsed>0 || baseElapsed>0){
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible()}));
+      } else {
+        localStorage.removeItem(LS_KEY);
+      }
+    } catch(e){}
+  }
+
+  function render(){
+    const t=timeEl(); if(!t) return;
+    t.textContent = fmt(elapsed);
+    t.classList.toggle('running', running);
+  }
+
+  function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
+  function loop(){ recompute(); render(); }
+  function startTick(){ clearInterval(tick); tick=setInterval(loop, 250); }
+
+  return {
+    open(){ box().classList.add('visible'); persist(); },
+    // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
+    startFor(){
+      this.open();
+      elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
+      toggleBtn().textContent='Stop';
+      render(); startTick(); persist();
+    },
+    toggle(){
+      if(running){
+        running=false; clearInterval(tick); tick=null;
+        recompute(); baseElapsed=elapsed;
+        toggleBtn().textContent='Reprendre';
+        render(); persist();
+      } else {
+        running=true; startStamp=Date.now();
+        toggleBtn().textContent='Stop';
+        startTick(); render(); persist();
+      }
+    },
+    reset(){
+      running=false; clearInterval(tick); tick=null;
+      elapsed=0; baseElapsed=0;
+      toggleBtn().textContent='Départ';
+      render(); persist();
+    },
+    hide(){ box().classList.remove('visible'); persist(); },
+    // rattrape l'affichage au retour d'arrière-plan (Safari gèle les timers)
+    sync(){ if(running){ recompute(); render(); if(!tick) startTick(); } },
+    // restaure l'état après un rechargement complet de l'onglet
+    restore(){
+      let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
+      if(!s) return;
+      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now();
+      if(running){
+        recompute();
+        toggleBtn().textContent='Stop';
+        if(s.visible) box().classList.add('visible');
+        render(); startTick();
+      } else if(baseElapsed>0){
+        elapsed=baseElapsed;
+        toggleBtn().textContent='Reprendre';
+        if(s.visible) box().classList.add('visible');
+        render();
+      }
+    }
+  };
+})();
+
+/* Reprend là où on en était : au retour dans l'onglet et au rechargement de la page. */
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restChrono.sync(); });
+window.addEventListener('pageshow', ()=>restChrono.sync());
+restChrono.restore();
+
+/* Rouvrir le dernier onglet consulté. La clé porte le nom du client :
+   toutes les applis partagent la même origine, donc le même localStorage.
+   On passe par un setTimeout pour repasser APRÈS l'init de l'appli, qui
+   dans certains fichiers tourne dans un écouteur DOMContentLoaded et
+   remettrait l'onglet par défaut. */
+(function(){
+  const rouvrir = () => {
+    try{
+      const id = localStorage.getItem(CLIENT_ID+'-onglet');
+      if(id && document.getElementById('session-'+id) && document.getElementById('tab-'+id)) switchTab(id);
+    }catch(e){}
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ()=>setTimeout(rouvrir,0));
+  else setTimeout(rouvrir,0);
+})();
+</script>
+
+<div class="copyright-note" style="text-align:center;font-size:10px;letter-spacing:0.04em;color:#6b6b6b;padding:22px 16px 30px;font-family:inherit">© 2026 Alexandre Joly · Tous droits réservés · Reproduction interdite</div>
+<!-- Module commun : « Aujourd'hui » sous chaque exercice (la règle de progression) et le bouton Courbe. Il ne fait que lire. -->
+<script src="commun/plus.js"></script>
+</body>
+</html>
+
