@@ -229,7 +229,7 @@
 
 <details class="principles">
   <summary>Règles et interdits</summary>
-  <div class="p-item"><div class="p-num">1</div><div>Les séances s'enchaînent dans l'ordre des onglets, puis tu recommences. Depuis S6 (26/11) : <b>Torse A, Membres A, Torse B, Membres B</b>. N'importe quelle séance peut suivre la précédente, même le lendemain : torse et membres ne chargent pas les mêmes articulations. 3 jours d'affilée au plus. Une séance en plus dans la semaine, c'est simplement la suivante. <b>Une semaine de l'appli = un tour complet</b> : une 5e séance se note dans la semaine suivante. <b>Cycle de 13 semaines</b> : quand le sélecteur affiche S13, c'est la dernière. Tes charges d'avant restent affichées sous chaque exercice. <b>Le club</b> : juste en dessous, tu touches Bron, Jean Macé ou Brotteaux, et tu as la séance et les charges de ce club. Ton choix vaut pour la journée ; le lendemain, chaque séance revient à son club habituel (A à Jean Macé, B à Brotteaux). À Bron (espace Glute Builder), le hip thrust remplace la presse (Membres A) et les abducteurs (Membres B), et au Membres A, les hyperextensions remplacent les adducteurs.</div></div>
+  <div class="p-item"><div class="p-num">1</div><div>Les séances s'enchaînent dans l'ordre des onglets, puis tu recommences. Depuis S6 (26/11) : <b>Torse A, Membres A, Torse B, Membres B</b>. N'importe quelle séance peut suivre la précédente, même le lendemain : torse et membres ne chargent pas les mêmes articulations. 3 jours d'affilée au plus. Une séance en plus dans la semaine, c'est simplement la suivante. <b>Une semaine de l'appli = un tour complet</b> : une 5e séance se note dans la semaine suivante. <b>Cycle de 13 semaines</b> : quand le sélecteur affiche S13, c'est la dernière. Tes charges d'avant restent affichées sous chaque exercice. <b>Le club</b> : juste en dessous, tu touches Bron, Jean Macé ou Brotteaux, et tu as la séance et les charges de ce club. Ton choix vaut pour la journée ; le lendemain, chaque séance revient à son club habituel (A à Jean Macé, B à Brotteaux). À Bron (espace Glute Builder), le hip thrust remplace la presse (Membres A) et les adducteurs (Membres B, les abducteurs avant S7), et au Membres A, les hyperextensions remplacent les adducteurs.</div></div>
   <div class="p-item"><div class="p-num">2</div><div>2 séries par exercice. <b>3 sur les ischios du leg day</b> (leg curl assis, SLDL) : c'est ta priorité. Quadris à 2 séries depuis le 26/10, c'est ton point fort. 3 aussi au pec fly du Push depuis le 24/10. Les jambes du Pull sont un deuxième passage, 2 séries. 6 séries sur un muscle dans une séance, c'est le plafond.</div></div>
   <div class="p-item"><div class="p-num">3</div><div>Double progression : tu montes en reps jusqu'en haut de la fourchette sur toutes les séries, puis tu ajoutes la plus petite charge et tu redescends en bas. Les montées en charge ne comptent jamais comme des séries. Depuis le 24/10 : <b>6-10 par défaut, 8-10 là où une articulation ou une blessure est en jeu</b>.</div></div>
   <div class="p-item"><div class="p-num">4</div><div>RIR 0-1 sur la dernière série de chaque exercice. <b>Sauf le rear delt fly</b> : arrière d'épaule, léger, jamais à l'échec, stop à la moindre gêne.</div></div>
@@ -835,6 +835,16 @@ const BLOCS = [
     const e=b.sessions.membresA.exos.find(x=>x.nom===nom);
     e.series=3; e.pres="3 × 6–10"; e.cible+=" · 3 séries depuis le 01/12 : en torse / membres, tes bras arrivent frais, sans pré-fatigue du dos ou des pecs, donc ces séries rapportent plus. Prise de masse : c'est le moment. Coude qui tire : retour à 2";
   }
+  /* 09/12 : adducteurs au Membres B à la place des abducteurs (nouvel identifiant
+     exo10 : les abducteurs déjà notés gardent leur nom). À Bron, le hip thrust
+     prend la place des adducteurs, donc il en reste toujours 2 séries par semaine. */
+  const mb=b.sessions.membresB, i=mb.exos.findIndex(x=>x.exo==="exo3");
+  const ad=b.sessions.membresA.exos.find(x=>x.exo==="exo5");
+  mb.exos[i]={...ad, exo:"exo10", presclass:"pres-upper", cible:"Adducteurs · au Membres B depuis le 09/12, à la place des abducteurs : ils grossissent l'intérieur de la cuisse, et quand ton Membres A se fait à Bron (hyperextensions à leur place), c'est ici qu'ils restent. " + ad.cible.replace(/^Adducteurs · /,"")};
+  mb.sub=mb.sub.replace("Abducteurs","Adducteurs");
+  const r=mb.parClub.bron.remplace; r.exo10=r.exo3; delete r.exo3;
+  mb.parClub.bron.ici=mb.parClub.bron.ici.replace("remplace les abducteurs","remplace les adducteurs");
+  b.note+=" Depuis S7 : adducteurs au Membres B à la place des abducteurs.";
   BLOCS.push(b);
 })();
 
