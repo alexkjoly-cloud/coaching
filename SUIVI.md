@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **09/12/2026**
+Dernière mise à jour : **10/12/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -845,7 +845,7 @@ que le dépôt n'est pas privé. Ils iront dans la Sheet et dans son appli.
 
 ---
 
-## ALEXIS — appli prête le 09/12/2026 (`suivi_alexis.html`), en attente de ses réponses
+## ALEXIS — appli en route, semaine 1 = lundi 14/12/2026 (`suivi_alexis.html`)
 
 ⚠️ **Dépôt public** : son poids, sa taille, ses mensurations, son sommeil et ses photos ne
 vont **pas** ici. Ils sont dans son formulaire, dans la Sheet et dans la conversation.
@@ -868,6 +868,9 @@ vont **pas** ici. Ils sont dans son formulaire, dans la Sheet et dans la convers
 | Au démarrage | 1) Ajuster le programme à sa salle et à 2 ou 3 séances. 2) `PROGRAMME_PRET = true`. 3) `DEBUT = 'AAAA-MM-JJ'` (lundi de sa S1) : la semaine se cale seule |
 | À vérifier côté Sheet | L'onglet `alexis` se crée à la 1re saisie (le script n'est pas lisible depuis Drive, constaté sur les autres clients). **Champs de bilan nouveaux : `proteines`, `stress`, `faim`, `ecarts`** (et `pas`, `taille`, jamais vus dans la Sheet) : vérifier après son 1er bilan qu'ils arrivent, sinon les ajouter au script |
 | Physique de départ | **09/12 : vidéo reçue (face, profil, dos), gardée hors du dépôt**, lecture dans la conversation. Elle sert de repère visuel, pas de base de comparaison : téléphone tenu à la main par moments, jambes coupées, conditions (heure, à jeun) inconnues. Base de comparaison = ses photos de départ selon le protocole (matin à jeun, téléphone posé, retardateur, en pied) |
+| Ses réponses (10/12) | **2 séances par semaine, 3 peut-être** · salle : **On Air a priori**, inscription à sa paie (date à confirmer) · il ira **vers 20 h** · bureau 8 h 30 - 18 h, midi 12 h 30, **le soir vers 21-22 h, pas tous les jours** · mange de tout, sait cuisiner mais **n'aime pas cuisiner** · **pas de mètre ruban** pour l'instant · **bilans le dimanche : OK**. Sa journée alimentaire envoyée : dans la conversation, pas ici |
+| Mis à jour le 10/12 | `PROGRAMME_PRET = true`, `DEBUT = '2026-12-14'` (fin S13 : 14/03/2027). Programme inchangé, A/B/C sert aussi à 2 par semaine ; « 2 au minimum, 3 quand tu peux », `seancesSemaine:2` dans `CLIENTS`. Diète : journée calée sur ses horaires (encas 16-17 h avant la salle, repas après la salle à ne pas sauter), **soirs sans cuisine** (plats Picard ou traiteur à 25 g de protéines au moins, assiette riz express + poulet cuit + légumes surgelés), **ce qu'il boit** (coca ≈ 140 kcal, caféine des boissons énergisantes 8-9 h avant le coucher), mètre ruban à acheter. **Semaines des fêtes S2 et S3 (`FETES`) : notées, pas jugées**, sorties de la tendance. Séances : si sa 1re séance tombe après la S1, mettre `PREMIERE_SEMAINE = N` pour que la semaine de calage suive |
+| Encore sans réponse | Le « je t'explique en pv », photos de départ (protocole), balance de cuisine et pèse-personne, prêt pour 3 séances ?, ce qui ferait que ça colle à sa vie, la date d'inscription, l'heure de sa boisson énergisante et de son coucher |
 | Questions envoyées | 2 ou 3 séances, salle et machines, quand il s'inscrit et à quelle heure il ira, horaires de travail et de repas, journée type, ce qu'il aime ou pas, s'il cuisine, le « je t'explique en pv », photos de départ + tour de taille, balance de cuisine et pèse-personne, ce qui ferait que ça colle à sa vie. Bilan proposé le dimanche |
 
 ---
