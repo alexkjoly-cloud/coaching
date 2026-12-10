@@ -652,7 +652,13 @@ machine, trouve ta charge » et ne compare plus avec l'ancienne salle. Le pendul
 gardent leur nom sur les semaines 5 à 14 (`avant`). Le nom envoyé à la Sheet est celui de la
 semaine affichée (`exoVu`). Calories : on garde la valeur actuelle tant que la prise reste dans
 la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07/12).
-**En attente** : sa demande de 3 séries sur le haut du corps (22/11).
+**Décisions d'Alexandre (10/12)** :
+- **3 séries sur le haut du corps** (sa demande du 22/11) : tractions 3 × 6-10, seated row
+  3 × 10-12, face pull 3 × 12-15. Le haut du dos passe de 6 à 9 séries par semaine
+- **Abducteurs, une position par séance** : buste penché en séance 1 (le plus étiré, séance
+  position longue), buste droit en séance 2, buste en arrière en séance 3 (le plus raccourci,
+  séance contraction). Pour la séance 3, la nouvelle version démarre en S15 (la S14 a été
+  faite buste penché)
 
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
