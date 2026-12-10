@@ -655,6 +655,9 @@ la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07
 **Décisions d'Alexandre (10/12)** :
 - **3 séries sur le haut du corps** (sa demande du 22/11) : tractions 3 × 6-10, seated row
   3 × 10-12, face pull 3 × 12-15. Le haut du dos passe de 6 à 9 séries par semaine
+- **Hip thrust 3 fois par semaine** : il revient en séance 1 (2 × 8-12, 2ᵉ exercice), à la place
+  du kickback, qui faisait le même travail (grand fessier en contraction). La presse à disques
+  passe en fin de séance 1, en 2 × 10-15. Même nombre de séries qu'avant : 14 en séance 1
 - **Abducteurs, une position par séance** : buste penché en séance 1 (le plus étiré, séance
   position longue), buste droit en séance 2, buste en arrière en séance 3 (le plus raccourci,
   séance contraction). Pour la séance 3, la nouvelle version démarre en S15 (la S14 a été
