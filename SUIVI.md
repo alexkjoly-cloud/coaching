@@ -630,6 +630,9 @@ qui n'existe plus. Focus fessiers et quadriceps, un exercice pour le haut du dos
 (tractions en séance 1).
 - **Pendulum squat → presse à cuisses (disques)**, séance 1, même 2 × 8-12
 - **Rowing appui poitrine → seated row coudes ouverts**, séance 2, même 2 × 10-12
+- **Step-up → presse assise (pile de poids)**, séance 2, 2 × 10-15 (10/12, Alexandre : « pas obligé
+  de les garder si pas nécessaire »). Le step-up bloquait depuis la S10 et doublait la fente
+  bulgare ; la presse ajoute du quadriceps, l'objectif du cycle. Le kickback reste : il progresse
 - Le reste est identique, sur les machines de la nouvelle salle (hip thrust et abducteurs
   Matrix, fentes à la Smith, soulevé de terre roumain à la barre libre)
 - Une version plus large (dos à 14 séries, kickback et step-up retirés) a été proposée le même
