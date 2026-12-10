@@ -617,6 +617,38 @@ Pas de séance ni de bilan cette semaine. Le bilan S11 a été fait le 08/11 (me
 15/11 avec la reprise : mêmes charges qu'avant les vacances). Sa demande d'abducteurs assise
 droite attend toujours la réponse d'Alexandre.
 
+### Julie · cycle 2 (S15 à S24) · nouvelle salle, programme refait le 10/12
+
+**Changement de salle** : sa séance 3 de la S14 (10/12) est la première dans la nouvelle salle,
+équipée en Matrix (presse à disques, presse à pile, leg extension, leg curl, Smith, barre
+libre, hyperextension, hip thrust Matrix, adducteurs/abducteurs, seated row, poulies,
+tractions, haltères). Plus de pendulum ni de glute builder. Les charges d'avant ne se
+comparent plus.
+
+**Le nouveau programme, demandé par Alexandre** (but : masse, dos, fessiers, quadriceps),
+construit avec sa méthode et des idées d'Hersovyac (fente bulgare à la Smith en premier,
+semaine lourde / légère / lourde, échec sur machine et 1 à 2 reps en réserve sur les poids
+libres) :
+- **Séance 1 · quadris + dos** : fente bulgare Smith 2 × 8-12 · presse à disques 3 × 8-12 ·
+  hip thrust 3 × 8-12 · tractions 3 × 6-10 · rowing haltère un bras 2 × 10-12 ·
+  élévations latérales poulie 2 × 12-15
+- **Séance 2 · machines** : presse à pile 3 × 10-15 · leg curl 3 × 10-15 · leg extension
+  unilatérale 2 × 12-15 · abducteurs assise buste droit 3 × 10-15 (sa demande du 23/10) ·
+  tirage vertical prise large 3 × 8-12 · seated row coudes ouverts 3 × 10-12
+- **Séance 3 · fessiers + ischios** : RDL barre 2 × 8-12 · hip thrust 2 × 12-15 · fente
+  inversée en déficit Smith 2 × 10-12 · abducteurs buste penché 3 × 10-15 · hyperextension
+  2 × 12-15 · face pull 3 × 12-15
+
+**Par semaine** : quadriceps 12 séries (contre ~8), dos 14 (contre 6, et sa demande de 3 séries
+sur le haut du corps), hip thrust 5 (contre 7, il bloquait), abducteurs 6 (contre 9).
+Retirés : kickback et step-up (ce dernier bloquait et doublait la fente bulgare).
+
+**Dans l'appli** : 10 semaines ajoutées (S15 à S24). Chaque exercice a `depuis:15` et son
+ancien exercice dans `avant` : les semaines 5 à 14 gardent leurs noms, et la S15 affiche
+« nouvelle machine, trouve ta charge ». Le nom envoyé à la Sheet est celui de la semaine
+affichée (`exoVu`). Calories : on garde la valeur actuelle tant que la prise reste dans
+la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07/12).
+
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
 **6 séances en deux semaines, dans l'ordre A, B, C**, avec un jour de repos entre deux
