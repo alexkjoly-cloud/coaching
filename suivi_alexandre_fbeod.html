@@ -848,6 +848,18 @@ const BLOCS = [
   BLOCS.push(b);
 })();
 
+/* Depuis S8 (10/12) : face pull au Torse A (7 exercices au lieu de 6). S7, déjà
+   notée, n'est pas réécrite : bloc copié à partir de la semaine 18. */
+(()=>{
+  const b=JSON.parse(JSON.stringify(BLOCS[BLOCS.length-1]));
+  b.desDe=18;
+  b.note+=" Depuis S8 : face pull au Torse A.";
+  const ta=b.sessions.torseA, i=ta.exos.findIndex(x=>x.exo==="exo6");
+  ta.exos.splice(i,0,{exo:"exo7", nom:"Face pull à la poulie", cible:"Arrière d'épaule, coiffe et haut du dos · depuis S8 (10/12) : le Torse A n'avait rien pour l'arrière d'épaule, seulement le rear delt du Torse B. Hersovyac le range dans la prévention qui ne saute jamais, et tu l'as aimé à Bron. Corde, poulie à hauteur du visage. Tu tires vers le front en écartant les mains, coudes hauts, et tu finis en rotation externe, mains à hauteur des oreilles, une seconde de pause. Léger et contrôlé : c'est ta zone sensible, stop à la moindre gêne", pres:"2 × 10–15", presclass:"pres-push", rpe:"RIR 2–3 · jamais à l'échec", repos:"90 s", series:2, adapte:1, special:"<b>Jamais à l'échec</b> : coudes hauts, rotation externe en fin de tirage."});
+  ta.sub=ta.sub.replace("Vertical large ·","Vertical large · Face pull ·");
+  BLOCS.push(b);
+})();
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
