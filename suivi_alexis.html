@@ -800,7 +800,7 @@ const DEBUT = '2026-12-14';
    Volume d'un tour A + B + C : 42 séries, 30 en haut (71 %) et 12 en bas (29 %).
    Pecs 6 (poussée, incliné, écarté) · grand dorsal 6 (vertical large, vertical serré, rowing vers les
    hanches) · haut du dos 4 (deux tirages coudes ouverts) · latéral 6 · biceps 4 · triceps 4
-   (corde, puis au-dessus de la tête) · quadriceps 4 · ischios 4 (leg curl assis et allongé) ·
+   (poulie haute barre, puis un bras) · quadriceps 4 · ischios 4 (leg curl assis et allongé) ·
    adducteurs 2 · mollets 2. 2 séries par exercice, 1re semaine = calage des charges. */
 const ORDRE = ['fullA','fullB','fullC'];
 const PROGRAMME = {
@@ -825,7 +825,7 @@ const PROGRAMME = {
       {nom:'Leg curl allongé', series:2, target:"Ischios · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Hanches plaquées sur le banc, elles ne décollent pas quand tu remontes. Tu plies à fond et tu redescends lentement jusqu&rsquo;à jambes tendues", pres:'2 × 10-15', repos:'2 min'},
       {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
       {nom:'Curl à la poulie basse, barre', series:2, target:"Biceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Debout face à la poulie, coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu&rsquo;à bras tendus", pres:'2 × 10-15', repos:'1,5 min'},
-      {nom:'Extension triceps à la poulie haute, corde', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Coudes collés au corps et fixes. Tu tends à fond en écartant la corde en bas, et tu remontes doucement", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Extension triceps à la poulie haute, barre', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Barre droite ou en V, mains à largeur d&rsquo;épaules, elles ne bougent pas sur la barre. Coudes collés au corps et fixes : seuls les avant-bras bougent. Tu tends à fond en bas, et tu remontes doucement jusqu&rsquo;à ce que les avant-bras dépassent un peu l&rsquo;horizontale", pres:'2 × 10-15', repos:'1,5 min'},
     ]
   },
   'fullC': {
@@ -835,7 +835,7 @@ const PROGRAMME = {
       {nom:'Pec deck (écarté à la machine)', series:2, target:"Pectoraux · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Siège réglé pour que les mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, tu ouvres jusqu&rsquo;à un bon étirement et tu refermes en serrant", pres:'2 × 10-15', repos:'2 min'},
       {nom:'Tirage horizontal à la poulie, barre large', series:2, target:"Haut du dos et arrière d&rsquo;épaule · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Buste droit, prise large. Tu tires la barre vers le bas de la poitrine, coudes écartés, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
       {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Extension triceps au-dessus de la tête, à la poulie', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Dos à la poulie, corde derrière la tête, un pied devant. Coudes fixes, tu tends vers l&rsquo;avant et le haut, puis tu redescends loin derrière la tête", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Extension triceps à la poulie haute, un bras', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Poignée simple, une main. Coude collé au flanc et fixe, le buste ne bouge pas. Tu tends à fond, puis tu remontes doucement. Un bras, puis l&rsquo;autre tout de suite : ça fait une série. Même nombre de reps des deux côtés, c&rsquo;est le bras le plus faible qui décide, et c&rsquo;est lui que tu notes", pres:'2 × 10-15', repos:'1,5 min'},
       {nom:'Adducteurs à la machine', series:2, target:"Adducteurs · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Une ouverture que tu tiens sans douleur au départ. Tu refermes sans élan et tu reviens lentement", pres:'2 × 12-15', repos:'2 min'},
       {nom:'Mollets à la presse', series:2, target:"Mollets · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Pointes de pieds au bord de la plateforme, jambes tendues. Une seconde en bas, talons au plus bas, puis tu montes au maximum", pres:'2 × 12-15', repos:'1,5 min'},
     ]
