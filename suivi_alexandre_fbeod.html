@@ -191,6 +191,23 @@
   /* ---------- Chronomètre de repos (prototype) ---------- */
   .rest-chip { font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; background:var(--accent-dim); color:var(--accent); border:none; font-family:inherit; line-height:1.5; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:transform 0.1s; }
   .rest-chip:active { transform:scale(0.94); }
+  .courbe-chip { font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; background:var(--seg-bg); color:var(--text); border:none; font-family:inherit; line-height:1.5; cursor:pointer; }
+  .courbe-chip::before { content:'📈 '; }
+  .courbe-chip:active { transform:scale(0.94); }
+  .cb-voile { position:fixed; inset:0; z-index:500; background:rgba(0,0,0,0.45); display:flex; align-items:flex-end; justify-content:center; }
+  .cb-feuille { width:100%; max-width:560px; max-height:86vh; overflow:auto; background:var(--card); color:var(--text); border-radius:16px 16px 0 0; padding:16px 16px calc(22px + env(safe-area-inset-bottom)); }
+  .cb-tete { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+  .cb-sur { font-size:11px; font-weight:600; color:var(--accent); }
+  .cb-titre { font-size:19px; font-weight:700; line-height:1.2; }
+  .cb-fermer { background:var(--seg-bg); border:none; color:var(--text); border-radius:50%; width:32px; height:32px; font-size:18px; line-height:1; cursor:pointer; flex:0 0 auto; }
+  .cb-graph { width:100%; height:auto; display:block; margin:4px 0 10px; color:var(--text); }
+  .cb-ligne { display:flex; align-items:baseline; gap:10px; padding:8px 0; border-top:1px solid var(--sep); font-size:13px; }
+  .cb-w { font-weight:600; color:var(--text2); width:44px; flex:0 0 auto; }
+  .cb-s { flex:1; font-variant-numeric:tabular-nums; }
+  .cb-t { font-size:11px; font-weight:600; white-space:nowrap; }
+  .cb-up { color:var(--green); } .cb-down { color:var(--red); } .cb-eq { color:var(--text3); } .cb-warn { color:var(--orange); }
+  .cb-vide { font-size:13px; color:var(--text2); padding:10px 0; }
+  .cb-pied { font-size:11px; color:var(--text3); margin-top:8px; line-height:1.45; }
   .rest-chip::before { content:'⏱'; font-size:11px; }
   #rest-chrono { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(140%); z-index:300; width:min(340px, calc(100vw - 32px)); background:var(--card); border-radius:20px; box-shadow:0 8px 40px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.12); padding:16px 18px; opacity:0; transition:transform 0.32s cubic-bezier(0.22,1,0.36,1), opacity 0.28s; border:0.5px solid var(--sep); }
   #rest-chrono.visible { transform:translateX(-50%) translateY(0); opacity:1; }
@@ -987,7 +1004,7 @@ function buildSession(session){
     const num = String(idx+1).padStart(2,'0');
     html += `<div class="exo-card${e.adapte?' adapted':''}">`;
     html += `<div class="exo-top"><div class="exo-num">${num}</div><div class="exo-info"><div class="exo-name">${e.nom}${e.reglage?`<span class="exo-reglage"> · ${e.reglage}</span>`:''}</div><div class="exo-target">${e.cible}</div><div class="pr-badge" id="pr-${session}-${e.exo}"></div></div><div class="exo-prescription ${e.presclass}">${e.pres}</div></div>`;
-    html += `<div class="exo-meta"><span class="chip">${e.rpe}</span>${e.adapte?'<span class="chip chip-adapt">Adapté blessure</span>':''}<button class="rest-chip" onclick="restChrono.startFor()">Repos ${e.repos||''}</button></div>`;
+    html += `<div class="exo-meta"><span class="chip">${e.rpe}</span>${e.adapte?'<span class="chip chip-adapt">Adapté blessure</span>':''}<button class="rest-chip" onclick="restChrono.startFor()">Repos ${e.repos||''}</button><button class="courbe-chip" type="button" onclick="ouvrirCourbe('${session}','${e.exo}')">Courbe</button></div>`;
     if(e.special) html += `<div class="exo-special">${e.special}</div>`;
     html += `<div class="rp-badge" id="rp-${session}-${e.exo}"></div>`;
     html += `<div class="up-badge" id="up-${session}-${e.exo}"></div>`;
@@ -1273,6 +1290,82 @@ function updateMonte(session,exo){
   el.innerHTML=`⬆️ Monte la charge : la dernière fois, ${String(Math.max(...h.kg.slice(0,n))).replace('.',',')} kg × ${h.reps.slice(0,n).join(', ')}, tout en haut de la fourchette. Plus petite charge au-dessus.`;
 }
 
+/* ===== Courbe (10/12) : l'historique d'un exercice, semaine par semaine, dans CETTE
+   séance et CE club (mêmes règles que « dernière fois » et les PR). La lecture des
+   séries (charge de référence, « haut partout », ce qui a bougé) vient de
+   commun/plus.js (SuiviPlus.Regle) : la même règle que les applis clients et
+   l'espace coach. Sans ce fichier, la courbe marche quand même, en plus simple.
+   Ne fait que lire le stockage : rien n'est écrit ni envoyé. ===== */
+function etiquetteSem(w){ return w>=DEBUT_CYCLE ? 'S'+(w-DEBUT_CYCLE+1) : 'C1 S'+w; }
+function historiqueExo(session, exo){
+  const def=BLOC.sessions[session] && BLOC.sessions[session].exos.find(e=>e.exo===exo); if(!def) return [];
+  const R=window.SuiviPlus && window.SuiviPlus.Regle, out=[];
+  for(let w=1; w<=NB_SEMAINES; w++){
+    const s=blocPour(w).sessions[session]; if(!s) continue;
+    const e=s.exos.find(x=>x.nom===def.nom); if(!e) continue;
+    const series=[];
+    for(let n=1;n<=e.series;n++){
+      const kg=localStorage.getItem(getKey(session,e.exo,n,'kg',w)), reps=localStorage.getItem(getKey(session,e.exo,n,'reps',w));
+      if((kg||'')!=='' || (reps||'')!=='') series.push({kg, reps});
+    }
+    if(!series.some(x=>parseFloat(x.reps)>0)) continue;
+    let v;
+    if(R) v=R.verdict(series, R.fourchette(def.pres), def.series, {decide:def.decide});   // fourchette d'aujourd'hui
+    else { const ks=series.map(x=>parseFloat(String(x.kg||'').replace(',','.'))).filter(x=>!isNaN(x)); v={chargeNum:ks.length?Math.max(...ks):null, etat:''}; }
+    out.push({w, series, v});
+  }
+  if(R) for(let i=1;i<out.length;i++) out[i].t=R.transition(out[i-1].v, out[i].v);
+  return out;
+}
+function grapheCourbe(h){
+  const pts=h.filter(x=>x.v.chargeNum!==null && x.v.chargeNum!==undefined);
+  if(pts.length<2) return '';
+  const W=320, H=150, g0=34, d0=12, h0=18, b0=26;
+  const ks=pts.map(p=>p.v.chargeNum);
+  let lo=Math.min(...ks), hi=Math.max(...ks);
+  const emp=Math.max(hi-lo, Math.max(2.5, hi*0.08)), mid=(hi+lo)/2; lo=mid-emp/2; hi=mid+emp/2;
+  const x=i=>g0+i*(W-g0-d0)/(pts.length-1), y=k=>h0+(hi-k)*(H-h0-b0)/(hi-lo);
+  let s=`<svg class="cb-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Charge par semaine">`;
+  [hi,(hi+lo)/2,lo].forEach(k=>{ s+=`<line x1="${g0}" x2="${W-d0}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" stroke-opacity="0.1"/><text x="${g0-6}" y="${y(k)+3}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.5">${prFmt(Math.round(k*2)/2)}</text>`; });
+  s+=`<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p,i)=>`${x(i)},${y(p.v.chargeNum)}`).join(' ')}"/>`;
+  pts.forEach((p,i)=>{
+    const top=p.v.etat==='monter';
+    s+=`<circle cx="${x(i)}" cy="${y(p.v.chargeNum)}" r="${top?4.5:3.5}" fill="${top?'var(--green)':'var(--accent)'}" stroke="var(--card)" stroke-width="1.5"/>`;
+    if(pts.length<=12 || i%2===0 || i===pts.length-1) s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity="0.6">${etiquetteSem(p.w)}</text>`;
+  });
+  return s+'</svg>';
+}
+function libelleCourbe(t){
+  if(!t) return '';
+  if(t.regle==='tot') return '<span class="cb-t cb-warn">monté avant le haut</span>';
+  if(t.regle==='pasMonte') return '<span class="cb-t cb-warn">pouvait monter</span>';
+  return ({'charge+':'<span class="cb-t cb-up">charge ↑</span>','reps+':'<span class="cb-t cb-up">reps ↑</span>',
+           'charge-':'<span class="cb-t cb-down">charge ↓</span>','reps-':'<span class="cb-t cb-down">reps ↓</span>',
+           '=':'<span class="cb-t cb-eq">=</span>'})[t.sens]||'';
+}
+function ouvrirCourbe(session, exo){
+  const def=BLOC.sessions[session], e=def && def.exos.find(x=>x.exo===exo); if(!e) return;
+  const R=window.SuiviPlus && window.SuiviPlus.Regle, h=historiqueExo(session, exo);
+  const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const aff=sr=> R ? R.seriesAff(sr) : sr.map(x=>`${esc(x.kg||'?')} × ${esc(x.reps||'?')}`).join(' · ');
+  let lignes=h.slice().reverse().map(x=>`<div class="cb-ligne"><span class="cb-w">${etiquetteSem(x.w)}</span><span class="cb-s">${aff(x.series)}${x.v.etat==='monter'?' <span class="cb-t cb-up">haut partout</span>':''}</span>${libelleCourbe(x.t)}</div>`).join('');
+  if(!h.length) lignes='<div class="cb-vide">Pas encore de série notée sur cet exercice dans cette séance et ce club.</div>';
+  const club=def.club?` · ${NOM_CLUB[def.club]}`:'';
+  const f=R && R.fourchette(e.pres);
+  const voile=document.createElement('div'); voile.className='cb-voile';
+  voile.innerHTML=`<div class="cb-feuille" role="dialog" aria-modal="true" aria-label="Courbe">
+    <div class="cb-tete"><div><div class="cb-sur">${esc(def.titre.replace(/^\d+\s*·\s*/,''))}${club}${f?` · ${f.bas} à ${f.haut} reps`:''}</div><div class="cb-titre">${esc(e.nom)}</div></div>
+    <button class="cb-fermer" type="button" aria-label="Fermer">×</button></div>
+    ${grapheCourbe(h)}${lignes}
+    <div class="cb-pied">Point vert : toutes les séries en haut de la fourchette. La charge suivie est celle de tes séries de travail.</div></div>`;
+  const fermer=()=>{ voile.remove(); document.removeEventListener('keydown', echap); };
+  const echap=ev=>{ if(ev.key==='Escape') fermer(); };
+  voile.addEventListener('click', ev=>{ if(ev.target===voile) fermer(); });
+  voile.querySelector('.cb-fermer').addEventListener('click', fermer);
+  document.addEventListener('keydown', echap);
+  document.body.appendChild(voile);
+}
+
 function updateRef(session,exo){
   const refEl=document.getElementById(`ref-${session}-${exo}`);
   if(!refEl) return;
@@ -1491,6 +1584,9 @@ document.querySelectorAll('.note-input').forEach(el=>{
 buildAll();
 updateWeekFills();
 </script>
+
+<!-- Règle de progression commune (commun/plus.js) : la Courbe lit les séries avec. -->
+<script src="commun/plus.js"></script>
 
 <!-- Chronomètre de repos (prototype) -->
 <div id="rest-chrono">
