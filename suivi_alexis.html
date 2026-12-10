@@ -339,7 +339,7 @@
 
   <span class="diete-sec">Avant chaque exercice : la montée en charge</span>
   <div class="diete-intro">
-    <b>Gros exercice</b> (développés, tirages, rowings, presse) : <b>2 séries de montée</b>. Une facile à environ la moitié de ta charge pour 6 à 8 reps, puis une à environ 80 % pour 3 ou 4 reps, 1 min de repos entre les deux. Pour 40 kg de travail : 20 kg × 8, puis 32,5 kg × 4.<br>
+    <b>Gros exercice</b> (développés, tirages, rowings, presse) : <b>2 séries de montée</b>. Une facile à environ la moitié de ta charge pour 6 à 8 reps, puis une à environ 80 % pour 3 ou 4 reps, 1 min de repos entre les deux. Pour 40 kg de travail : 20 kg × 8, puis 32,5 kg × 4. Si le muscle est déjà chaud (le rowing juste après le tirage), une seule montée à 80 % suffit.<br>
     <b>Petit exercice</b> (élévations, curls, triceps, leg curl, leg extension) : 1 montée légère, ou rien si le muscle vient déjà de travailler.<br>
     <b>Les montées ne se notent pas</b> et ne comptent pas comme des séries.
   </div>
@@ -366,7 +366,8 @@
   <span class="diete-sec">La technique</span>
   <div class="diete-intro">
     Chaque exercice a sa consigne écrite sous son nom. Lis-la avant ta première série.<br>
-    <b>Filme-toi</b> : téléphone posé, de profil, une série entière. Envoie-moi la vidéo, je te corrige. Au début, c'est ce qui fait gagner le plus de temps.<br>
+    <b>Tu hésites sur un exo</b> (la machine, le réglage, le geste, où tu dois le sentir) ? <b>Demande-moi</b> avant de le faire au feeling. Une question de plus, c'est toujours mieux qu'une série faite de travers.<br>
+    <b>Et filme-toi, c'est encore mieux</b> : téléphone posé, de profil, une série entière. Envoie-moi la vidéo, je te corrige. Une vidéo me montre en 10 secondes ce qu'une description ne dit pas. Au début, surtout la première fois sur chaque machine, c'est ce qui te fait gagner le plus de temps.<br>
     Note le <b>réglage de chaque machine</b> (cran du siège, du dossier) dans les notes de séance la première fois : avec un autre réglage, tes charges ne se comparent plus.
   </div>
 
@@ -851,7 +852,7 @@ function buildSessions(){
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
         <div class="session-sub">${ordreExos(sid).length} exercices · 2 séries chacun · 35 à 45 min</div>
       </div>
-      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries : la 1re à 1-2 reps de l'échec, <b>la 2e à l'échec</b>, technique propre. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
+      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries : la 1re à 1-2 reps de l'échec, <b>la 2e à l'échec</b>, technique propre. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. <b>Un doute sur un exo ? Demande-moi, et filme-toi.</b> Le détail est dans <b>Consignes</b>.</div>`;
     ordreExos(sid).forEach((ei,pos)=>{
       const exo=s.exos[ei];
       html+=`<div class="exo-card" id="card-${sid}-e${ei}">
