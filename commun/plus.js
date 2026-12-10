@@ -159,11 +159,15 @@ function transition(avant, apres){
   return r;
 }
 
+/* Comment trouver sa charge la 1re fois. Une appli peut la remplacer avec CALAGE_RESERVE
+   (Alexis : 1re série à 1-2 reps de l'échec, 2e à l'échec). Par défaut : 2 reps en réserve. */
+function phraseCalage(){ return typeof CALAGE_RESERVE==='string' ? CALAGE_RESERVE : 'en gardant 2 répétitions en réserve'; }
+
 /* La phrase « Aujourd'hui », à partir du verdict de la dernière fois. */
 function consigne(v, f){
   if(!v || v.etat==='vide'){
-    return f ? `Première fois : trouve une charge qui te fait faire entre ${f.bas} et ${f.haut} répétitions, en gardant 2 répétitions en réserve.`
-             : `Première fois : trouve ta charge en gardant 2 répétitions en réserve.`;
+    return f ? `Première fois : trouve une charge qui te fait faire entre ${f.bas} et ${f.haut} répétitions, ${phraseCalage()}.`
+             : `Première fois : trouve ta charge ${phraseCalage()}.`;
   }
   const kg = v.chargeNum!==null ? `<b>${fr(v.chargeNum)} kg</b>` : (v.charge ? `<b>${esc(v.charge)}</b>` : 'la même charge');
   if(v.chargeNum===0 && v.etat!=='monter'){
@@ -289,8 +293,8 @@ function demarrerAppli(){
       el.className = 'plus-guide'; el.innerHTML = html; return;
     }
     if(!d){
-      if(e0.depuis && cw>=e0.depuis) html = `<div class="pg-l pg-obj"><span class="pg-k">Nouvelle machine ou nouvelle version</span>Tu repars de zéro sur celle-ci : trouve une charge qui te fait faire ${f?`entre ${f.bas} et ${f.haut} répétitions`:'ta fourchette'}, en gardant 1 à 2 répétitions en réserve.</div>`;
-      else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}en gardant 2 répétitions en réserve.</div>`;
+      if(e0.depuis && cw>=e0.depuis) html = `<div class="pg-l pg-obj"><span class="pg-k">Nouvelle machine ou nouvelle version</span>Tu repars de zéro sur celle-ci : trouve une charge qui te fait faire ${f?`entre ${f.bas} et ${f.haut} répétitions`:'ta fourchette'}, ${typeof CALAGE_RESERVE==='string' ? phraseCalage() : 'en gardant 1 à 2 répétitions en réserve'}.</div>`;
+      else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}${phraseCalage()}.</div>`;
       else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
     } else {
       const v = Regle.verdict(d.series, f, exo.series);

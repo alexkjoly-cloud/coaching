@@ -347,8 +347,13 @@
   <span class="diete-sec">Le RIR : ce qu'il te reste</span>
   <div class="diete-intro">
     Le RIR, c'est le nombre de reps que tu aurais encore pu faire à la fin de ta série. RIR 0 : tu ne peux plus. RIR 2 : il en restait deux.<br>
-    <b>Semaine 1, on cale les charges</b> : garde 2 reps en réserve partout, le temps d'apprendre les machines et de trouver tes poids.<br>
-    <b>Ensuite</b> : RIR 1 à 2 sur les gros exercices, RIR 1 sur les petits. Après un mois, sur les petits, tu peux aller jusqu'à 0.<br>
+    Quand on débute, on ne sait pas encore où est son échec : on se croit souvent à 1 ou 2 reps de la fin alors qu'il en reste 4 ou 5. Le seul moyen de l'apprendre, c'est d'y aller.<br>
+    <b>Donc sur chaque exo, dès la semaine 1 :</b><br>
+    <b>1re série</b> : tu t'arrêtes quand tu penses qu'il t'en reste 1 ou 2 (RIR 1 sur les petits exos).<br>
+    <b>2e série : à l'échec.</b> Tu vas jusqu'à la rep que tu ne peux plus faire proprement. Tu la tentes, elle ne monte pas, ou elle ne monte qu'en trichant : c'est fini. Tu notes RIR 0.<br>
+    Ta 2e série t'apprend où était vraiment ta limite sur la 1re. Au bout de quelques semaines, ton RIR devient juste.<br>
+    <b>L'échec, c'est en gardant la technique.</b> Pas d'élan, pas de dos qui décolle, pas de rep à moitié. Sur machine, c'est sans risque : la charge ne peut pas te tomber dessus. Sur la presse, tu ne verrouilles jamais les genoux, même à la dernière.<br>
+    Les premières séances, attends-toi à des courbatures pendant 2 ou 3 jours : c'est normal au début, ça passe vite.<br>
     Pousse chaque rep avec l'intention d'aller vite. Si la dernière ralentit, c'est normal : c'est le signe que tu es près de l'échec.
   </div>
 
@@ -704,6 +709,10 @@ const K = cle => CLIENT_ID + '-' + cle;
    séances connus). Les onglets des séances restent cachés et « Séances » montre la page
    « Ton programme arrive ». Le programme est quand même déclaré plus bas : l'outil de bilan
    et l'espace coach le relisent. Passer à true le jour où il est validé. */
+/* 10/12, décision d'Alexandre : il n'a jamais fait de muscu, il ne peut pas estimer un RIR.
+   Sur chaque exo, 1re série à RIR 1-2, 2e à l'échec (technique propre), dès la semaine 1.
+   Lu par commun/plus.js pour la 1re fois sur un exo. */
+const CALAGE_RESERVE = "1re série en t'arrêtant à 1 ou 2 reps de l'échec, 2e série à l'échec, technique propre";
 const PROGRAMME_PRET = true;   // validé le 10/12 (On Air a priori, 2 ou 3 séances)
 /* DEBUT : le lundi de sa semaine 1 (« 2026-12-14 »). Tant qu'il est vide, la semaine se choisit
    à la main en haut ; une fois rempli, l'appli ouvre la semaine du jour toute seule. */
@@ -722,37 +731,37 @@ const PROGRAMME = {
   'fullA': {
     nom:'SÉANCE A', couleur:'ua', tag:'Full body · Pecs · Dos · Jambes',
     exos:[
-      {nom:'Développé couché à la machine', series:2, target:"Pectoraux · RIR 1-2 · 2 min 30 · Dos et fesses collés au dossier, omoplates serrées. Tu descends jusqu&rsquo;à sentir l&rsquo;étirement dans les pecs, tu pousses sans décoller les épaules", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Tirage vertical prise large', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Cuisses calées sous les boudins. Tu pars bras tendus, tu tires les coudes vers les hanches, poitrine vers la barre, sans te balancer", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Presse à cuisses', series:2, target:"Quadriceps et fessiers · RIR 1-2 · 2 min 30 · Pieds au milieu de la plateforme, largeur de bassin. Tu descends aussi bas que possible sans que le bas du dos décolle, et tu ne verrouilles pas les genoux en haut", pres:'2 × 10-15', repos:'2,5 min'},
-      {nom:'Rowing assis à la poulie, prise serrée', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Poignée en V, buste droit. Tu tires vers le nombril, coudes collés au corps, et tu laisses les bras s&rsquo;allonger devant à chaque rep", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Leg curl assis', series:2, target:"Ischios · RIR 1 · 2 min · Bassin calé contre le dossier, le boudin juste au-dessus des genoux. Tu plies à fond et tu contrôles la remontée", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Curl biceps à la machine', series:2, target:"Biceps · RIR 1 · 1 min 30 · Bras bien calés sur le pupitre. Tu montes sans décoller les coudes et tu redescends jusqu&rsquo;à bras tendus à chaque rep", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Développé couché à la machine', series:2, target:"Pectoraux · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Dos et fesses collés au dossier, omoplates serrées. Tu descends jusqu&rsquo;à sentir l&rsquo;étirement dans les pecs, tu pousses sans décoller les épaules", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Tirage vertical prise large', series:2, target:"Grand dorsal · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Cuisses calées sous les boudins. Tu pars bras tendus, tu tires les coudes vers les hanches, poitrine vers la barre, sans te balancer", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Presse à cuisses', series:2, target:"Quadriceps et fessiers · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Pieds au milieu de la plateforme, largeur de bassin. Tu descends aussi bas que possible sans que le bas du dos décolle, et tu ne verrouilles pas les genoux en haut", pres:'2 × 10-15', repos:'2,5 min'},
+      {nom:'Rowing assis à la poulie, prise serrée', series:2, target:"Grand dorsal · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Poignée en V, buste droit. Tu tires vers le nombril, coudes collés au corps, et tu laisses les bras s&rsquo;allonger devant à chaque rep", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Leg curl assis', series:2, target:"Ischios · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Bassin calé contre le dossier, le boudin juste au-dessus des genoux. Tu plies à fond et tu contrôles la remontée", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Curl biceps à la machine', series:2, target:"Biceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Bras bien calés sur le pupitre. Tu montes sans décoller les coudes et tu redescends jusqu&rsquo;à bras tendus à chaque rep", pres:'2 × 10-15', repos:'1,5 min'},
     ]
   },
   'fullB': {
     nom:'SÉANCE B', couleur:'ub', tag:'Full body · Haut des pecs · Haut du dos · Bras',
     exos:[
-      {nom:'Développé incliné à la machine', series:2, target:"Haut des pectoraux · RIR 1-2 · 2 min 30 · Siège réglé pour que les poignées partent à hauteur du haut de la poitrine. Dos collé, coudes à 45° du buste", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Rowing machine appui poitrine, coudes ouverts', series:2, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 min 30 · Poitrine contre l&rsquo;appui, prise large. Tu tires les coudes en arrière et vers l&rsquo;extérieur, à hauteur des épaules, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Leg extension', series:2, target:"Quadriceps · RIR 1 · 2 min · Dos collé au dossier, le genou aligné avec l&rsquo;axe de la machine. Tu tends à fond, une seconde en haut, et tu redescends lentement", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Leg curl allongé', series:2, target:"Ischios · RIR 1 · 2 min · Hanches plaquées sur le banc, elles ne décollent pas quand tu remontes. Tu plies à fond et tu redescends lentement jusqu&rsquo;à jambes tendues", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Curl à la poulie basse, barre', series:2, target:"Biceps · RIR 1 · 1 min 30 · Debout face à la poulie, coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu&rsquo;à bras tendus", pres:'2 × 10-15', repos:'1,5 min'},
-      {nom:'Extension triceps à la poulie haute, corde', series:2, target:"Triceps · RIR 1 · 1 min 30 · Coudes collés au corps et fixes. Tu tends à fond en écartant la corde en bas, et tu remontes doucement", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Développé incliné à la machine', series:2, target:"Haut des pectoraux · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Siège réglé pour que les poignées partent à hauteur du haut de la poitrine. Dos collé, coudes à 45° du buste", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Rowing machine appui poitrine, coudes ouverts', series:2, target:"Haut du dos et arrière d&rsquo;épaule · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Poitrine contre l&rsquo;appui, prise large. Tu tires les coudes en arrière et vers l&rsquo;extérieur, à hauteur des épaules, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Leg extension', series:2, target:"Quadriceps · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Dos collé au dossier, le genou aligné avec l&rsquo;axe de la machine. Tu tends à fond, une seconde en haut, et tu redescends lentement", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Leg curl allongé', series:2, target:"Ischios · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Hanches plaquées sur le banc, elles ne décollent pas quand tu remontes. Tu plies à fond et tu redescends lentement jusqu&rsquo;à jambes tendues", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Curl à la poulie basse, barre', series:2, target:"Biceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Debout face à la poulie, coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu&rsquo;à bras tendus", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Extension triceps à la poulie haute, corde', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Coudes collés au corps et fixes. Tu tends à fond en écartant la corde en bas, et tu remontes doucement", pres:'2 × 10-15', repos:'1,5 min'},
     ]
   },
   'fullC': {
     nom:'SÉANCE C', couleur:'la', tag:'Full body · Dos · Pecs · Épaules',
     exos:[
-      {nom:'Tirage vertical prise serrée neutre', series:2, target:"Grand dorsal · RIR 1-2 · 2 min 30 · Poignée en V ou prise neutre. Tu pars bras tendus, tu tires les coudes vers les hanches et le haut de la poitrine vers la poignée", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Pec deck (écarté à la machine)', series:2, target:"Pectoraux · RIR 1 · 2 min · Siège réglé pour que les mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, tu ouvres jusqu&rsquo;à un bon étirement et tu refermes en serrant", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Tirage horizontal à la poulie, barre large', series:2, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 min 30 · Buste droit, prise large. Tu tires la barre vers le bas de la poitrine, coudes écartés, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Extension triceps au-dessus de la tête, à la poulie', series:2, target:"Triceps · RIR 1 · 1 min 30 · Dos à la poulie, corde derrière la tête, un pied devant. Coudes fixes, tu tends vers l&rsquo;avant et le haut, puis tu redescends loin derrière la tête", pres:'2 × 10-15', repos:'1,5 min'},
-      {nom:'Adducteurs à la machine', series:2, target:"Adducteurs · RIR 1 · 2 min · Une ouverture que tu tiens sans douleur au départ. Tu refermes sans élan et tu reviens lentement", pres:'2 × 12-15', repos:'2 min'},
-      {nom:'Mollets à la presse', series:2, target:"Mollets · RIR 1 · 1 min 30 · Pointes de pieds au bord de la plateforme, jambes tendues. Une seconde en bas, talons au plus bas, puis tu montes au maximum", pres:'2 × 12-15', repos:'1,5 min'},
+      {nom:'Tirage vertical prise serrée neutre', series:2, target:"Grand dorsal · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Poignée en V ou prise neutre. Tu pars bras tendus, tu tires les coudes vers les hanches et le haut de la poitrine vers la poignée", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Pec deck (écarté à la machine)', series:2, target:"Pectoraux · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Siège réglé pour que les mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, tu ouvres jusqu&rsquo;à un bon étirement et tu refermes en serrant", pres:'2 × 10-15', repos:'2 min'},
+      {nom:'Tirage horizontal à la poulie, barre large', series:2, target:"Haut du dos et arrière d&rsquo;épaule · 1re série RIR 1-2, 2e à l&rsquo;échec · 2 min 30 · Buste droit, prise large. Tu tires la barre vers le bas de la poitrine, coudes écartés, et tu serres les omoplates", pres:'2 × 8-12', repos:'2,5 min'},
+      {nom:'Élévations latérales à la machine', series:2, target:"Deltoïde latéral · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Léger. Tu montes les coudes sur les côtés jusqu&rsquo;à l&rsquo;horizontale, sans hausser les épaules ni donner d&rsquo;élan", pres:'2 × 12-20', repos:'1,5 min'},
+      {nom:'Extension triceps au-dessus de la tête, à la poulie', series:2, target:"Triceps · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Dos à la poulie, corde derrière la tête, un pied devant. Coudes fixes, tu tends vers l&rsquo;avant et le haut, puis tu redescends loin derrière la tête", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Adducteurs à la machine', series:2, target:"Adducteurs · 1re série RIR 1, 2e à l&rsquo;échec · 2 min · Une ouverture que tu tiens sans douleur au départ. Tu refermes sans élan et tu reviens lentement", pres:'2 × 12-15', repos:'2 min'},
+      {nom:'Mollets à la presse', series:2, target:"Mollets · 1re série RIR 1, 2e à l&rsquo;échec · 1 min 30 · Pointes de pieds au bord de la plateforme, jambes tendues. Une seconde en bas, talons au plus bas, puis tu montes au maximum", pres:'2 × 12-15', repos:'1,5 min'},
     ]
   },
 };
@@ -842,7 +851,7 @@ function buildSessions(){
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
         <div class="session-sub">${ordreExos(sid).length} exercices · 2 séries chacun · 35 à 45 min</div>
       </div>
-      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries proches de l'échec (semaine 1 : 2 reps en réserve). Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
+      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries : la 1re à 1-2 reps de l'échec, <b>la 2e à l'échec</b>, technique propre. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
     ordreExos(sid).forEach((ei,pos)=>{
       const exo=s.exos[ei];
       html+=`<div class="exo-card" id="card-${sid}-e${ei}">
