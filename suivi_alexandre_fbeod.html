@@ -1290,29 +1290,37 @@ function updateMonte(session,exo){
   el.innerHTML=`⬆️ Monte la charge : la dernière fois, ${String(Math.max(...h.kg.slice(0,n))).replace('.',',')} kg × ${h.reps.slice(0,n).join(', ')}, tout en haut de la fourchette. Plus petite charge au-dessus.`;
 }
 
-/* ===== Courbe (10/12) : l'historique d'un exercice, semaine par semaine, dans CETTE
-   séance et CE club (mêmes règles que « dernière fois » et les PR). La lecture des
+/* ===== Courbe (10/12) : l'historique d'un exercice, semaine par semaine. Le même exercice
+   (même nom) dans les autres séances du même club, et dans les séances d'avant les clubs
+   (avant la S16, sans club), y est aussi, marqué du nom de sa séance : sans ça, depuis le
+   passage en torse / membres, chaque courbe n'avait qu'un point. « Dernière fois », le
+   badge et les PR restent, eux, dans cette séance et ce club. La lecture des
    séries (charge de référence, « haut partout », ce qui a bougé) vient de
    commun/plus.js (SuiviPlus.Regle) : la même règle que les applis clients et
    l'espace coach. Sans ce fichier, la courbe marche quand même, en plus simple.
    Ne fait que lire le stockage : rien n'est écrit ni envoyé. ===== */
 function etiquetteSem(w){ return w>=DEBUT_CYCLE ? 'S'+(w-DEBUT_CYCLE+1) : 'C1 S'+w; }
 function historiqueExo(session, exo){
-  const def=BLOC.sessions[session] && BLOC.sessions[session].exos.find(e=>e.exo===exo); if(!def) return [];
-  const R=window.SuiviPlus && window.SuiviPlus.Regle, out=[];
+  const base=BLOC.sessions[session], def=base && base.exos.find(e=>e.exo===exo); if(!def) return [];
+  const R=window.SuiviPlus && window.SuiviPlus.Regle, out=[], club=base.club||null;
   for(let w=1; w<=NB_SEMAINES; w++){
-    const s=blocPour(w).sessions[session]; if(!s) continue;
-    const e=s.exos.find(x=>x.nom===def.nom); if(!e) continue;
-    const series=[];
-    for(let n=1;n<=e.series;n++){
-      const kg=localStorage.getItem(getKey(session,e.exo,n,'kg',w)), reps=localStorage.getItem(getKey(session,e.exo,n,'reps',w));
-      if((kg||'')!=='' || (reps||'')!=='') series.push({kg, reps});
+    const ses=blocPour(w).sessions;
+    // cette séance d'abord, puis les autres du même club ou d'avant les clubs
+    const sids=[session].concat(Object.keys(ses).filter(sid=>sid!==session && (!ses[sid].club || ses[sid].club===club)));
+    for(const sid of sids){
+      const s=ses[sid]; if(!s) continue;
+      const e=s.exos.find(x=>x.nom===def.nom); if(!e) continue;
+      const series=[];
+      for(let n=1;n<=e.series;n++){
+        const kg=localStorage.getItem(getKey(sid,e.exo,n,'kg',w)), reps=localStorage.getItem(getKey(sid,e.exo,n,'reps',w));
+        if((kg||'')!=='' || (reps||'')!=='') series.push({kg, reps});
+      }
+      if(!series.some(x=>parseFloat(x.reps)>0)) continue;
+      let v;
+      if(R) v=R.verdict(series, R.fourchette(def.pres), def.series, {decide:def.decide});   // fourchette d'aujourd'hui
+      else { const ks=series.map(x=>parseFloat(String(x.kg||'').replace(',','.'))).filter(x=>!isNaN(x)); v={chargeNum:ks.length?Math.max(...ks):null, etat:''}; }
+      out.push({w, series, v, ailleurs: sid!==session ? String(s.titre||sid).replace(/^\d+\s*·\s*/,'') : null});
     }
-    if(!series.some(x=>parseFloat(x.reps)>0)) continue;
-    let v;
-    if(R) v=R.verdict(series, R.fourchette(def.pres), def.series, {decide:def.decide});   // fourchette d'aujourd'hui
-    else { const ks=series.map(x=>parseFloat(String(x.kg||'').replace(',','.'))).filter(x=>!isNaN(x)); v={chargeNum:ks.length?Math.max(...ks):null, etat:''}; }
-    out.push({w, series, v});
   }
   if(R) for(let i=1;i<out.length;i++) out[i].t=R.transition(out[i-1].v, out[i].v);
   return out;
@@ -1331,7 +1339,8 @@ function grapheCourbe(h){
   pts.forEach((p,i)=>{
     const top=p.v.etat==='monter';
     s+=`<circle cx="${x(i)}" cy="${y(p.v.chargeNum)}" r="${top?4.5:3.5}" fill="${top?'var(--green)':'var(--accent)'}" stroke="var(--card)" stroke-width="1.5"/>`;
-    if(pts.length<=12 || i%2===0 || i===pts.length-1) s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity="0.6">${etiquetteSem(p.w)}</text>`;
+    const pas=Math.max(1, Math.ceil(pts.length/7));   // 7 étiquettes au plus, sinon elles se chevauchent
+    if((i%pas===0 && pts.length-1-i>=pas/2) || i===pts.length-1) s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9" fill="currentColor" fill-opacity="0.6">${etiquetteSem(p.w)}</text>`;
   });
   return s+'</svg>';
 }
@@ -1348,8 +1357,8 @@ function ouvrirCourbe(session, exo){
   const R=window.SuiviPlus && window.SuiviPlus.Regle, h=historiqueExo(session, exo);
   const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const aff=sr=> R ? R.seriesAff(sr) : sr.map(x=>`${esc(x.kg||'?')} × ${esc(x.reps||'?')}`).join(' · ');
-  let lignes=h.slice().reverse().map(x=>`<div class="cb-ligne"><span class="cb-w">${etiquetteSem(x.w)}</span><span class="cb-s">${aff(x.series)}${x.v.etat==='monter'?' <span class="cb-t cb-up">haut partout</span>':''}</span>${libelleCourbe(x.t)}</div>`).join('');
-  if(!h.length) lignes='<div class="cb-vide">Pas encore de série notée sur cet exercice dans cette séance et ce club.</div>';
+  let lignes=h.slice().reverse().map(x=>`<div class="cb-ligne"><span class="cb-w">${etiquetteSem(x.w)}</span><span class="cb-s">${x.ailleurs?`<span class="cb-t cb-eq">${esc(x.ailleurs)}</span> `:''}${aff(x.series)}${x.v.etat==='monter'?' <span class="cb-t cb-up">haut partout</span>':''}</span>${libelleCourbe(x.t)}</div>`).join('');
+  if(!h.length) lignes='<div class="cb-vide">Pas encore de série notée sur cet exercice.</div>';
   const club=def.club?` · ${NOM_CLUB[def.club]}`:'';
   const f=R && R.fourchette(e.pres);
   const voile=document.createElement('div'); voile.className='cb-voile';
