@@ -633,6 +633,14 @@ qui n'existe plus. Focus fessiers et quadriceps, un exercice pour le haut du dos
 - **Step-up → presse assise (pile de poids)**, séance 2, 2 × 10-15 (10/12, Alexandre : « pas obligé
   de les garder si pas nécessaire »). Le step-up bloquait depuis la S10 et doublait la fente
   bulgare ; la presse ajoute du quadriceps, l'objectif du cycle. Le kickback reste : il progresse
+- **Ajustements du 10/12, à la demande d'Alexandre** (« change si tu penses que c'est bien ») :
+  - séance 1 : **squat à la Smith** (pieds avancés, profond) à la place du pendulum, et la
+    **presse à disques** prend la place du **hip thrust** de cette séance. Le hip thrust bloquait
+    en séance 1 (50 × 11-9 depuis 5 semaines) et en séance 3 ; il reste en séances 2 et 3
+    (5 séries/semaine au lieu de 7). Quadriceps : environ 12 séries/semaine, le plancher de la
+    méthode pour un muscle prioritaire (contre ~8)
+  - séance 2 : **abducteurs assise buste droit** (sa demande du 23/10), buste penché gardé en
+    séances 1 et 3, pour alterner les profils
 - Le reste est identique, sur les machines de la nouvelle salle (hip thrust et abducteurs
   Matrix, fentes à la Smith, soulevé de terre roumain à la barre libre)
 - Une version plus large (dos à 14 séries, kickback et step-up retirés) a été proposée le même
@@ -644,8 +652,7 @@ machine, trouve ta charge » et ne compare plus avec l'ancienne salle. Le pendul
 gardent leur nom sur les semaines 5 à 14 (`avant`). Le nom envoyé à la Sheet est celui de la
 semaine affichée (`exoVu`). Calories : on garde la valeur actuelle tant que la prise reste dans
 la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07/12).
-**En attente** : sa demande de 3 séries sur le haut du corps (22/11) et les abducteurs assise
-droite (23/10).
+**En attente** : sa demande de 3 séries sur le haut du corps (22/11).
 
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
