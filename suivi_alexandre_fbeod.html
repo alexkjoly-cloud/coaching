@@ -877,6 +877,21 @@ const BLOCS = [
   BLOCS.push(b);
 })();
 
+/* Depuis S9 (11/12) : incliné haut au cran 4 au lieu du cran 5 (au cran 5 il était
+   presque en développé militaire). Nouvel identifiant exo8 : les charges du cran 5,
+   déjà notées, gardent leur nom et ne se mélangent pas avec celles du cran 4. */
+(()=>{
+  const b=JSON.parse(JSON.stringify(BLOCS[BLOCS.length-1]));
+  b.desDe=19;
+  b.note+=" Depuis S9 : incliné haut au cran 4.";
+  const ta=b.sessions.torseA, i=ta.exos.findIndex(x=>x.exo==="exo3");
+  ta.exos[i]={...ta.exos[i], exo:"exo8", nom:"Développé incliné à 40° à la Smith", reglage:"banc cran 4",
+    cible:"Haut des pecs · depuis S9 (11/12), banc au cran 4 au lieu du cran 5 : au cran 5 tu étais presque en développé militaire, donc surtout l'épaule, qui est déjà ton point fort. Le haut des pecs travaille le mieux entre 30 et 45°. Le cran 3 reste pour l'autre incliné. Barre vers le haut de la poitrine, coudes à environ 45° du buste, dos plat (trop cambrer te ramène à plat). Descente contrôlée, stop avant le verrouillage complet. Ton épaule : au-dessus de 3/10, tu arrêtes et tu le notes. Première fois à ce cran : RIR 2 pour trouver ta charge"};
+  ta.sub=ta.sub.replace("Incliné haut","Incliné 40°");
+  const m=ta.parClub.bron.modifie; m.exo8={reglage:"banc cran 4"}; delete m.exo3;
+  BLOCS.push(b);
+})();
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
