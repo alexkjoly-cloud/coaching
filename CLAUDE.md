@@ -18,6 +18,13 @@ décision sur un client. La méthode est dans le skill `methode-alex` : le charg
 
 ## Faire un bilan
 
+**Quand Alexandre écrit juste « bilan »** dans la conversation attitrée à un client :
+faire tout le bilan de ce client, sans rien lui demander, en suivant le skill
+`.claude/skills/bilan/SKILL.md` (données fraîches, tout passé en revue : séances,
+charges, repos, notes, bilan, poids, diète, mensurations, volume ; puis les puces pour
+Alexandre et le message au client prêt à copier). Le client, c'est celui que suit la
+conversation.
+
 Pour « fais le bilan de Franz », « quelqu'un a fait son bilan ? », « regarde ses séances » :
 
 1. **Exporter la Sheet** avec le connecteur Google Drive : `download_file_content`, fileId

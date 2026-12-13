@@ -227,6 +227,10 @@ function rapport(c, maint, force, meta){
   }
   const taille=c.mens.filter(m=>/taille/i.test(m.zone)).sort((a,b)=>a.w-b.w);
   if(taille.length) p(`- **Tour de taille** : ${taille.slice(-5).map(m=>`S${m.w} ${fr(m.v)} cm`).join(' · ')}`);
+  // Les autres mensurations (onglet Corps) : les 3 dernières prises de chaque zone, et l'écart depuis la première.
+  const zones=new Map(); c.mens.filter(m=>!/taille/i.test(m.zone) && m.w<=W+1).forEach(m=>{ const k=m.zone; (zones.get(k)||zones.set(k,new Map()).get(k)).set(m.w, m.v); });
+  if(zones.size) p(`- **Mensurations** : ${[...zones].map(([z,ws])=>{ const l=[...ws].sort((a,b)=>a[0]-b[0]); const d=l.length>1?l[l.length-1][1]-l[0][1]:null;
+    return `${z} ${l.slice(-3).map(([w,v])=>`S${w} ${fr(v)}`).join(' · ')}${d!==null&&l.length>3?` (${d>=0?'+':''}${fr(Math.round(d*10)/10)} cm depuis S${l[0][0]})`:''}`; }).join(' ; ')} (cm)`);
   if(t.n || t.debutBloc>1){
     const bloc=t.debutBloc>1 ? `bloc en cours depuis S${t.debutBloc} (nouveau programme ou technique revue, noté dans l'appli), ${t.semainesBloc} semaine${t.semainesBloc>1?'s':''}` : `programme en cours depuis S1, ${t.semainesBloc} semaine${t.semainesBloc>1?'s':''}`;
     const sansBilan=!c.conf.bilan && !Object.keys(c.bilans).length;
