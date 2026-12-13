@@ -874,6 +874,16 @@ const BLOCS = [
   const ta=b.sessions.torseA, i=ta.exos.findIndex(x=>x.exo==="exo6");
   ta.exos.splice(i,0,{exo:"exo7", nom:"Face pull à la poulie", cible:"Arrière d'épaule, coiffe et haut du dos · depuis S8 (10/12) : le Torse A n'avait rien pour l'arrière d'épaule, seulement le rear delt du Torse B. Hersovyac le range dans la prévention qui ne saute jamais, et tu l'as aimé à Bron. Corde, poulie à hauteur du visage. Tu tires vers le front en écartant les mains, coudes hauts, et tu finis en rotation externe, mains à hauteur des oreilles, une seconde de pause. Léger et contrôlé : c'est ta zone sensible, stop à la moindre gêne", pres:"2 × 10–15", presclass:"pres-push", rpe:"RIR 2–3 · jamais à l'échec", repos:"90 s", series:2, adapte:1, special:"<b>Jamais à l'échec</b> : coudes hauts, rotation externe en fin de tirage."});
   ta.sub=ta.sub.replace("Vertical large ·","Vertical large · Face pull ·");
+  /* 13/12 : à Bron, le leg extension passe après le hip thrust et les
+     hyperextensions (les quadriceps prenaient le hip thrust). S8 n'avait pas
+     encore de Membres A noté : rien n'est réécrit. */
+  const ma=b.sessions.membresA, mb=ma.parClub.bron, le=ma.exos.find(x=>x.exo==="exo3");
+  mb.retire=[...mb.retire,"exo3"];
+  mb.insere.exo4.push({...le, reglage:undefined, cible:"Quadriceps · à Bron, après le hip thrust et les hyperextensions depuis le 13/12 : fait avant, il laissait les quadriceps prendre le hip thrust. Les fessiers passent en premier, c'est ta priorité. "+le.cible.replace(/^Quadriceps · /,"")});
+  mb.remplace.exo4.cible+=". Si tu le sens dans les quadriceps : pieds un peu plus loin, tibias verticaux en haut, bassin basculé vers l'arrière, menton rentré";
+  mb.sub=mb.sub.replace("Leg extension · Hip thrust · Hyperextensions","Hip thrust · Hyperextensions · Leg extension");
+  mb.ici=mb.ici.replace("et le leg curl assis","le leg extension passe après eux, et le leg curl assis");
+  b.note+=" Depuis S8 : à Bron, leg extension après le hip thrust.";
   BLOCS.push(b);
 })();
 
