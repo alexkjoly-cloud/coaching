@@ -902,6 +902,18 @@ const BLOCS = [
   BLOCS.push(b);
 })();
 
+/* 13/12 : réglages notés par Alexandre le 06/12 (Bron) et le 09/12 (Jean Macé).
+   Ce sont les mêmes machines depuis leur arrivée : on les écrit dans tous les blocs. */
+for(const b of BLOCS){
+  const a=b.sessions.membresA?.parClub?.bron, bb=b.sessions.membresB?.parClub;
+  const ht="cran 5 visible · épaules au min", hy="support cran 3 · poignées cran 5";
+  if(a?.remplace?.exo4?.nom?.startsWith("Hip thrust")) a.remplace.exo4.reglage=ht;
+  for(const e of a?.insere?.exo4||[]) if(e.nom.startsWith("Hyperextensions")) e.reglage=hy;
+  for(const e of Object.values(bb?.bron?.remplace||{})) if(e.nom?.startsWith("Hip thrust")) e.reglage=ht;
+  const cp=b.sessions.membresB?.exos.find(x=>x.nom==="Curl pupitre");
+  if(bb?.jm && cp){ const m=bb.jm.modifie=bb.jm.modifie||{}; m[cp.exo]={...(m[cp.exo]||{}), reglage:"cran 4 visible"}; }
+}
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
