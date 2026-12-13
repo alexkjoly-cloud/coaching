@@ -679,6 +679,20 @@ latérales 5 · presse 80 · mollets 15.
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
 
+### Philippe · semaine 6 · bilan le 13/12
+
+**3 séances sur 4** au 13/12 : Haut 1 le 07/12, Bas 1 le 08/12, Haut 2 le 10/12. Bas 2 pas encore faite.
+- **Durée en baisse** : de la 1re à la dernière série, ~1 h 20 en Haut 1 (1 h 35 en S5), ~1 h 10 en
+  Bas 1, ~1 h 10 en Haut 2, sans compter l'échauffement
+- **Presse** : revenu à 90, une seule charge, 90 × 12 ×3. Rien de noté
+- **Ça monte** : développé 50 → 55 · LOW ROW 55 → 60 · tirage vertical serré 45 → 50 · tirage
+  vertical large 45 × 12 → 14 · curl 14 ×2 · écarté 35 × 15 ×2 (on monte) · triceps 15 → 17,5
+  (monté alors qu'une série de la S5 n'avait pas de répétitions notées)
+- **Stagne** : **leg curl 45 × 12 depuis la S3**, 2 fois par semaine depuis la S5. Le volume a déjà
+  augmenté, donc on regarde l'effort : pousser les dernières répétitions. Tirage coudes écartés
+  15 × 12 depuis 3 séances. Adducteurs et crunch 50 × 12
+- Latérales : 5 × 12 depuis 3 semaines, toujours en attente d'Alexandre
+
 ### Philippe · semaine 5 · premier tour Haut / Bas, bilan le 07/12
 
 **4 séances sur 4** : Haut 1 le 01/12, Bas 1 le 02/12, Haut 2 + Bas 2 le même jour le 05/12
