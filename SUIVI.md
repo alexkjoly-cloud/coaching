@@ -691,6 +691,13 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 - **Hack squat pieds hauts en séance 2** (14/12, Alexandre : la salle a un bon hack squat Olympe), seul
   polyarticulaire jambes de la séance, après trois isolations : charge modérée. Le reste de la
   salle : machines Panatta, presse et machine adducteurs/abducteurs Olympe
+- **14/12, réglages et bas du dos** (questions d'Alexandre) : hyperextension fessiers = support
+  sous le pli de la hanche, pointes de pieds vers l'extérieur, haut du dos arrondi ; back
+  extension lombaires = support au bassin, pieds droits, dos neutre. Le support bas se justifie
+  par la mécanique (le bassin peut plier) ; les pieds vers l'extérieur sont un repère de terrain,
+  aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
+  d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
+  repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
 - **Back extension en fin de séance**, loin de l'échec (2 à 3 reps en réserve) : renforcement,
   pas performance. Hyperextension bias fessier (exercice fessiers) en séance 3
 - Grand fessier ~16 séries par semaine, 6 max par séance · ischios : leg curl + hyperextension
