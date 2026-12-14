@@ -682,13 +682,15 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 | Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Hyperextension (bias fessier) 2 × 12-15 |
 | Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
 | Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
-| Back extension 2 × 12-15 | Presse pieds hauts 2 × 10-15 | Back extension 2 × 12-15 |
+| Back extension 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Back extension 2 × 12-15 |
 | Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
 
 - **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
   position par séance (décision du 10/12). 9 séries directes par semaine, plus les fentes
 - **Hip thrust 3 fois par semaine** (décision du 10/12), 6 séries, toujours après une isolation
-- **Presse plutôt que hack squat** : les épaulettes du hack chargent la colonne, la presse non
+- **Hack squat pieds hauts en séance 2** (14/12, Alexandre : la salle a un bon hack squat Olympe), seul
+  polyarticulaire jambes de la séance, après trois isolations : charge modérée. Le reste de la
+  salle : machines Panatta, presse et machine adducteurs/abducteurs Olympe
 - **Back extension en fin de séance**, loin de l'échec (2 à 3 reps en réserve) : renforcement,
   pas performance. Hyperextension bias fessier (exercice fessiers) en séance 3
 - Grand fessier ~16 séries par semaine, 6 max par séance · ischios : leg curl + hyperextension
