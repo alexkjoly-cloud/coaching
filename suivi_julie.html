@@ -307,7 +307,7 @@ const PREMIERE_SEMAINE = 5;
    (→ seated row) changent d'exercice. « depuis » marque le changement de salle : les charges
    d'avant ne se comparent plus. La séance 3 de la S14 a déjà été faite dans la nouvelle salle
    (10/12), d'où depuis:14 sur la séance 3. */
-const PROGRAMME = {
+const PROGRAMME_S15 = {
   'lower-a': {
     nom:'SÉANCE 1', couleur:'upper-a', tag:'Fessiers · position longue',
     exos:[
@@ -351,11 +351,56 @@ const PROGRAMME = {
   },
 };
 
+
+/* Cycle 2, à partir de la S16 (semaine du 21/12/2026) : salle Panatta. Objectif : la largeur
+   des fessiers (moyen fessier en premier) et leur volume. Choix d'Alexandre : plus de RDL,
+   chaque polyarticulaire arrive après une isolation qui pré-fatigue le muscle (charges plus
+   légères, séances peu nerveuses), back extension et hyperextension pour le bas du dos. Chaque créneau garde dans « avant » ce qui s'y faisait jusqu'à la S15. */
+const A15 = (sid,i) => PROGRAMME_S15[sid].exos[i];
+const PROGRAMME = {
+  'lower-a': {
+    nom:'SÉANCE 1', couleur:'upper-a', tag:'Fessiers · position longue',
+    exos:[
+      {nom:'Abducteurs buste penché (machine)', target:'Moyen fessier · c\'est lui qui fait la largeur du fessier vu de dos, donc on commence par lui. Penchée en avant sur le siège : c\'est la version qui l\'étire le plus. Les séances 2 et 3 font buste droit et buste en arrière.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-a',0)},
+      {nom:'Leg extension', target:'Quadriceps · en isolation avant la fente : la cuisse est déjà fatiguée, donc la fente se fait plus légère et le dos est moins chargé.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-a',1)},
+      {nom:'Fente bulgare buste penché à la Smith (par jambe)', target:'Fessiers en position longue · la barre guidée règle l\'équilibre. Grand pas, buste penché en avant, tu descends jusqu\'à ce que le genou arrière frôle le sol. Charge modérée : les cuisses sont déjà pré-fatiguées. Garde 1 à 2 reps en réserve.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:16, avant:A15('lower-a',2)},
+      {nom:'Hip thrust', target:'Grand fessier · contraction maximale. Menton rentré, côtes basses, tu serres 1 seconde en haut. Le bas du dos ne se cambre jamais : c\'est la hanche qui monte, pas les reins.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:16, avant:A15('lower-a',3)},
+      {nom:'Back extension (lombaires)', target:'Bas du dos · pour le renforcer, pas pour aller lourd. Dos droit, tu descends en contrôlant et tu remontes jusqu\'à l\'alignement du corps, sans cambrer au-dessus. Loin de l\'échec, 2 à 3 reps en réserve.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-a',4)},
+      {nom:'Tractions', target:'Dos · largeur et posture. Tu pars bras tendus, épaules basses, et tu tires les coudes vers les hanches.', series:3, pres:'3 × 6-10', repos:'Repos 2 min', depuis:16, avant:A15('lower-a',5)},
+    ]
+  },
+  'lower-b': {
+    nom:'SÉANCE 2', couleur:'lower-a', tag:'Fessiers · largeur',
+    exos:[
+      {nom:'Abducteurs assise, buste droit (machine)', target:'Moyen fessier · la séance largeur commence par lui. Dos calé contre le dossier, tu ouvres en contrôlant et tu serres 1 seconde jambes ouvertes.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-b',0)},
+      {nom:'Kickback en diagonale à la poulie (par jambe)', target:'Grand fessier, partie haute · sangle à la cheville, buste penché en appui. Tu pousses la jambe en arrière et un peu vers l\'extérieur, et tu serres 1 seconde. Bassin fixe, sans cambrer.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-b',1)},
+      {nom:'Leg curl assis', target:'Ischios · hanche fléchie, l\'ischio travaille en position étirée. Tu contrôles la remontée, tu ne laisses pas la charge retomber.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-b',2)},
+      {nom:'Hip thrust', target:'Grand fessier · la séance en reps plus hautes, après le kickback : charge plus légère. Côtes basses, le bas du dos ne se cambre pas.', series:2, pres:'2 × 12-15', repos:'Repos 2 min', depuis:16, avant:A15('lower-b',3)},
+      {nom:'Presse à cuisses, pieds hauts', target:'Fessiers · Quadriceps · pieds en haut du plateau et un peu écartés : plus de fessiers. Dos et bassin collés au dossier du début à la fin, tu descends seulement tant que le bas du dos ne décolle pas. Pas de hack squat pour l\'instant : les épaulettes chargent la colonne.', series:2, pres:'2 × 10-15', repos:'Repos 2 min', depuis:16, avant:A15('lower-b',4)},
+      {nom:'Seated row, coudes ouverts', target:'Haut et milieu du dos · poitrine contre l\'appui, coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates 1 seconde.', series:3, pres:'3 × 10-12', repos:'Repos 2 min', depuis:16, avant:A15('lower-b',5)},
+    ]
+  },
+  'lower-c': {
+    nom:'SÉANCE 3', couleur:'upper-b', tag:'Fessiers · contraction',
+    exos:[
+      {nom:'Abducteurs assise, buste en arrière (machine)', target:'Moyen fessier · dos penché en arrière contre le dossier, ou les mains en appui derrière toi : le muscle travaille raccourci. Tu serres 1 seconde jambes ouvertes.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-c',0)},
+      {nom:'Hyperextension (bias fessier)', target:'Grand fessier · dos arrondi volontairement, menton rentré, tu montes uniquement par la hanche. Ce n\'est pas un exercice de lombaires. Il pré-fatigue le fessier avant le hip thrust.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-c',1)},
+      {nom:'Hip thrust', target:'Grand fessier · contraction maximale, 1 seconde en haut. Côtes basses, le bas du dos ne se cambre pas.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:16, avant:A15('lower-c',2)},
+      {nom:'Fente inversée en déficit à la Smith (par jambe)', target:'Fessiers en position longue · debout sur un step, tu recules la jambe vers le bas. Buste un peu penché, charge modérée.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:16, avant:A15('lower-c',3)},
+      {nom:'Back extension (lombaires)', target:'Bas du dos · renforcement, en fin de séance. Dos droit, tu remontes jusqu\'à l\'alignement du corps, sans cambrer au-dessus. Loin de l\'échec, 2 à 3 reps en réserve.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-c',4)},
+      {nom:'Face pull', target:'Arrière d\'épaule · haut du dos · posture. Poulie à hauteur du visage, tu tires la corde vers le front en écartant les mains.', series:3, pres:'3 × 12-15', repos:'Repos 90 s', depuis:16, avant:A15('lower-c',5)},
+    ]
+  },
+};
+
 const MENSURATIONS = ['Poitrine','Taille','Hanches','Bras G','Bras D','Cuisse G','Cuisse D','Mollet G'];
 const BILAN_FIELDS = ['poids','calories','nutrition','sommeil','energie','fatigue','ressenti','difficultes','modifs','question'];
 const SESSIONS = Object.keys(PROGRAMME);
 let currentWeek = PREMIERE_SEMAINE;
 
+/* Nombre de lignes de séries d'un créneau : le maximum sur toutes ses versions (avant),
+   pour que les anciennes semaines restent lisibles en entier. */
+function maxSeries(exo){ let n=0, v=exo; while(v){ n=Math.max(n,v.series||0); v=v.avant; } return n; }
 function getKey(s,exoIdx,serie,field,week){ return `${s}-e${exoIdx}-s${serie}-${field}-w${week}`; }
 
 let syncStatusTimer=null;
@@ -429,8 +474,8 @@ function buildSessions(){
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
         <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RPE</div><div class="col-h">✓</div></div>
         <div class="series-rows">`;
-      for(let s2=1;s2<=exo.series;s2++){
-        html+=`<div class="serie-row">
+      for(let s2=1;s2<=maxSeries(exo);s2++){
+        html+=`<div class="serie-row" id="row-${sid}-e${ei}-s${s2}">
           <div class="serie-num">S${s2}</div>
           <div class="kg-wrap">
             <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
@@ -461,7 +506,7 @@ function save(session,exoIdx,exoName,serie,field,value){
 function loadAll(){
   SESSIONS.forEach(sid=>{
     PROGRAMME[sid].exos.forEach((exo,ei)=>{
-      for(let s=1;s<=exo.series;s++){
+      for(let s=1;s<=maxSeries(exo);s++){
         ['kg','reps','rir'].forEach(f=>{
           const el=document.getElementById(`${sid}-e${ei}-s${s}-${f}`);
           if(el) el.value=localStorage.getItem(getKey(sid,ei,s,f,currentWeek))||'';
@@ -550,7 +595,7 @@ function saveSession(session){
 function resetSession(session){
   if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
   PROGRAMME[session].exos.forEach((exo,ei)=>{
-    for(let s=1;s<=exo.series;s++){
+    for(let s=1;s<=maxSeries(exo);s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
     }
   });
@@ -587,7 +632,7 @@ function weekHasData(week){
   for(const sid of SESSIONS){
     const exos=PROGRAMME[sid].exos;
     for(let ei=0;ei<exos.length;ei++){
-      for(let s=1;s<=exos[ei].series;s++){
+      for(let s=1;s<=maxSeries(exos[ei]);s++){
         if((localStorage.getItem(getKey(sid,ei,s,'kg',week))||'')!=='') return true;
         if((localStorage.getItem(getKey(sid,ei,s,'reps',week))||'')!=='') return true;
         if(localStorage.getItem(getKey(sid,ei,s,'chk',week))==='1') return true;
@@ -611,6 +656,12 @@ function exoVu(sid,ei,w){
   while(v.depuis && w<v.depuis && v.avant) v=v.avant;
   return v;
 }
+/* Séries de la version affichée ; une ancienne version sans « series » garde celles de la version suivante. */
+function seriesVu(sid,ei,w){
+  let v=PROGRAMME[sid].exos[ei], n=v.series;
+  while(v.depuis && w<v.depuis && v.avant){ v=v.avant; if(v.series) n=v.series; }
+  return n;
+}
 function majNomsSemaine(){
   SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
     if(!exo.depuis) return;
@@ -618,6 +669,7 @@ function majNomsSemaine(){
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.textContent=t||''; };
     set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target);
     set(`pres-${sid}-e${ei}`,v.pres); set(`rep-${sid}-e${ei}`,v.repos);
+    for(let s=1;s<=maxSeries(exo);s++){ const r=document.getElementById(`row-${sid}-e${ei}-s${s}`); if(r) r.style.display = s<=seriesVu(sid,ei,currentWeek) ? '' : 'none'; }
   }));
 }
 

@@ -663,6 +663,42 @@ la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07
   séance contraction). Pour la séance 3, la nouvelle version démarre en S15 (la S14 a été
   faite buste penché)
 
+
+### Julie · S16 (semaine du 21/12) · salle Panatta, programme refait le 14/12
+
+**Demande d'Alexandre** : elle s'entraîne surtout sur des machines Panatta (plus de glute
+builder). Objectif : **la largeur des fessiers vue de dos et leur volume** (le profil est déjà
+bon). Méthode Alexandre, Hersovyac en lecture secondaire.
+
+**Ses consignes (14/12)** :
+- plus de soulevé de terre roumain ;
+- **chaque polyarticulaire qui peut charger le dos arrive après une isolation qui pré-fatigue le
+  muscle** : charges plus légères, séances peu nerveuses (la croissance n'en souffre pas) ;
+- **back extension et hyperextension** pour consolider le bas du dos.
+
+| Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
+|---|---|---|
+| Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
+| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Hyperextension (bias fessier) 2 × 12-15 |
+| Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
+| Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
+| Back extension 2 × 12-15 | Presse pieds hauts 2 × 10-15 | Back extension 2 × 12-15 |
+| Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
+
+- **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
+  position par séance (décision du 10/12). 9 séries directes par semaine, plus les fentes
+- **Hip thrust 3 fois par semaine** (décision du 10/12), 6 séries, toujours après une isolation
+- **Presse plutôt que hack squat** : les épaulettes du hack chargent la colonne, la presse non
+- **Back extension en fin de séance**, loin de l'échec (2 à 3 reps en réserve) : renforcement,
+  pas performance. Hyperextension bias fessier (exercice fessiers) en séance 3
+- Grand fessier ~16 séries par semaine, 6 max par séance · ischios : leg curl + hyperextension
+  · quadriceps en entretien · haut du dos 9 séries (3 par exercice, décision du 10/12)
+
+**Dans l'appli** : `depuis:16` sur tout le programme ; l'ancien programme (S15) est gardé dans
+`PROGRAMME_S15` et sert d'`avant` à chaque créneau, donc les semaines 5 à 15 gardent leurs
+exercices. Les lignes de séries suivent le maximum des versions (`maxSeries`), celles en trop
+sont cachées selon la semaine (`seriesVu`).
+
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
 **6 séances en deux semaines, dans l'ordre A, B, C**, avec un jour de repos entre deux
