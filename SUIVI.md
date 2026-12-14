@@ -679,10 +679,10 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 | Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
 |---|---|---|
 | Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
-| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 |
+| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Hyperextension (bias fessier) 2 × 12-15 |
 | Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
 | Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
-| RDL très léger haltères 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Leg curl allongé 2 × 10-15 |
+| Back extension 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Back extension isométrique 2 × 30-60 s |
 | Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
 
 - **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
@@ -698,6 +698,11 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
   aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
   d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
   repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
+- **14/12, dernière version : elle a un banc à back extension** (Alexandre). Retour à la version
+  « réglages » : séance 1 back extension dynamique légère ; séance 3 hyperextension bias fessier
+  (support sous le pli de la hanche, pieds vers l'extérieur) puis back extension isométrique
+  2 × 30-60 s. On garde l'intensité de confirmée (machines à 0-1 rep de l'échec). **Les puces
+  suivantes sur le bird dog, la reverse hyperextension et le RDL léger ne valent plus**
 - **14/12, reverse hyperextension retirée** (Alexandre : elle serait gênée). Séance 1 : **RDL très
   léger aux haltères** 2 × 12-15, 3 reps en réserve, amplitude limitée à un dos plat, 2 s de tenue
   en bas (ce qui reste de l'idée d'isométrique), après la fente et le hip thrust. Séance 3 :
