@@ -254,6 +254,7 @@
   details.jour-type summary::-webkit-details-marker { display:none; }
   details.jour-type summary span { color:var(--gold,#c9a54a); font-size:12px; white-space:nowrap; }
   details.jour-type[open] summary { border-bottom:none; }
+  .liste-encas .le.ou { justify-content:center; padding:4px 14px; color:var(--gold,#c9a54a); font-size:11px; letter-spacing:2px; text-transform:uppercase; }
   .liste-encas { margin-top:8px; background:var(--card); border:1px solid var(--border); border-radius:2px; }
   .liste-encas .le { display:flex; justify-content:space-between; gap:12px; padding:8px 14px; border-bottom:1px solid var(--border); font-size:12px; color:var(--muted); font-weight:300; line-height:1.45; }
   .liste-encas .le:last-child { border-bottom:none; }
@@ -465,34 +466,43 @@
     <b>Garde environ 500 à 600 kcal pour le soir.</b> Le repère : après ton encas de 17 h, tu en es autour de 1 300 à 1 450 sur ta journée.
   </div>
 
-  <span class="diete-sec">Tes repas : 3 options à chaque fois</span>
+  <span class="diete-sec">Tes repas : 1 option au choix</span>
   <div class="diete-intro">
-    Pour chaque moment de la journée, trois options. <b>Tu en prends une par moment, celle que tu veux</b> : n'importe quelle combinaison tombe entre <b>1 850 et 2 000 kcal, avec au moins 145 g de protéines et 60 g de lipides</b>. Tu n'as rien à calculer, et tu peux manger la même chose plusieurs jours de suite.<br>
+    <b>Tu ne manges pas les trois.</b> Pour chaque moment de la journée, je te donne 3 idées : <b>tu en choisis une seule</b>, celle qui te fait envie. Le matin, c'est le bol <b>ou</b> les tartines <b>ou</b> la viennoiserie. Pareil le midi, à l'encas et le soir.<br>
+    Une option le matin + une le midi + une à l'encas + une le soir = ta journée : <b>4 repas en tout</b>, entre 1 850 et 2 000 kcal, avec au moins 145 g de protéines. Tu n'as rien à calculer, et tu peux reprendre la même option plusieurs jours de suite.<br>
     Tu pèses : <b>cru</b> pour le riz, les pâtes et le steak, <b>cuit</b> pour le poulet, <b>égoutté</b> pour le thon. Touche un moment pour l'ouvrir.
   </div>
-    <details class="jour-type"><summary>Le matin<span>≈ 460 à 480 kcal · P35 à 41</span></summary>
+    <details class="jour-type"><summary>Le matin : 1 au choix<span>≈ 460 à 480 kcal · P35 à 41</span></summary>
     <div class="liste-encas">
-      <div class="le"><span><b>Bol skyr</b> · 300 g de skyr nature, 25 g de flocons d'avoine, 1 petite banane (100 g), 20 g d'amandes</span><span class="v">≈ 480 · P38</span></div>
-      <div class="le"><span><b>Tartines jambon</b> · 60 g de pain complet, 80 g de jambon blanc (2 tranches), 30 g d'emmental, 100 g de skyr nature, 1 clémentine</span><span class="v">≈ 460 · P41</span></div>
-      <div class="le"><span><b>Viennoiserie</b> · 1 pain au chocolat (≈ 70 g), 300 g de skyr nature</span><span class="v">≈ 480 · P35</span></div>
+      <div class="le"><span><b>Option 1 · Bol skyr</b> · 300 g de skyr nature, 25 g de flocons d'avoine, 1 petite banane (100 g), 20 g d'amandes</span><span class="v">≈ 480 · P38</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 2 · Tartines jambon</b> · 60 g de pain complet, 80 g de jambon blanc (2 tranches), 30 g d'emmental, 100 g de skyr nature, 1 clémentine</span><span class="v">≈ 460 · P41</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 3 · Viennoiserie</b> · 1 pain au chocolat (≈ 70 g), 300 g de skyr nature</span><span class="v">≈ 480 · P35</span></div>
     </div></details>
-    <details class="jour-type"><summary>Le midi, 12 h 30<span>≈ 580 à 630 kcal · P41 à 46</span></summary>
+    <details class="jour-type"><summary>Le midi, 12 h 30 : 1 au choix<span>≈ 580 à 630 kcal · P41 à 46</span></summary>
     <div class="liste-encas">
-      <div class="le"><span><b>Wraps poulet</b> · 2 tortillas de blé (≈ 60 g chacune), 100 g de poulet cuit, sans la peau, 20 g d'emmental, 100 g de crudités (salade, carotte râpée)</span><span class="v">≈ 630 · P46</span></div>
-      <div class="le"><span><b>Riz thon</b> · 55 g de riz pesé cru (≈ 165 g cuit), 140 g de thon au naturel, égoutté, 150 g de légumes surgelés nature, 20 g d'huile d'olive</span><span class="v">≈ 580 · P42</span></div>
-      <div class="le"><span><b>Pâtes jambon</b> · 60 g de pâtes pesées crues (≈ 140 g cuites), 120 g de jambon blanc (3 tranches), 25 g d'emmental, 150 g de tomates cerises, 10 g d'huile d'olive</span><span class="v">≈ 580 · P41</span></div>
+      <div class="le"><span><b>Option 1 · Wraps poulet</b> · 2 tortillas de blé (≈ 60 g chacune), 100 g de poulet cuit, sans la peau, 20 g d'emmental, 100 g de crudités (salade, carotte râpée)</span><span class="v">≈ 630 · P46</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 2 · Riz thon</b> · 55 g de riz pesé cru (≈ 165 g cuit), 140 g de thon au naturel, égoutté, 150 g de légumes surgelés nature, 20 g d'huile d'olive</span><span class="v">≈ 580 · P42</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 3 · Pâtes jambon</b> · 60 g de pâtes pesées crues (≈ 140 g cuites), 120 g de jambon blanc (3 tranches), 25 g d'emmental, 150 g de tomates cerises, 10 g d'huile d'olive</span><span class="v">≈ 580 · P41</span></div>
     </div></details>
-    <details class="jour-type"><summary>Ton encas, 16 h 30<span>≈ 310 à 320 kcal · P28 à 30</span></summary>
+    <details class="jour-type"><summary>Ton encas, 16 h 30 : 1 au choix<span>≈ 310 à 320 kcal · P28 à 30</span></summary>
     <div class="liste-encas">
-      <div class="le"><span><b>Skyr pomme</b> · 250 g de skyr nature, 1 pomme (100 g), 20 g d'amandes</span><span class="v">≈ 320 · P30</span></div>
-      <div class="le"><span><b>Fromage blanc</b> · 350 g de fromage blanc 0 %, 20 g de beurre de cacahuète, 1 clémentine</span><span class="v">≈ 310 · P30</span></div>
-      <div class="le"><span><b>Œufs durs</b> · 2 œufs durs, 150 g de skyr nature, 1 pomme (150 g)</span><span class="v">≈ 310 · P28</span></div>
+      <div class="le"><span><b>Option 1 · Skyr pomme</b> · 250 g de skyr nature, 1 pomme (100 g), 20 g d'amandes</span><span class="v">≈ 320 · P30</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 2 · Fromage blanc</b> · 350 g de fromage blanc 0 %, 20 g de beurre de cacahuète, 1 clémentine</span><span class="v">≈ 310 · P30</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 3 · Œufs durs</b> · 2 œufs durs, 150 g de skyr nature, 1 pomme (150 g)</span><span class="v">≈ 310 · P28</span></div>
     </div></details>
-    <details class="jour-type"><summary>Le soir<span>≈ 500 à 560 kcal · P42 à 50</span></summary>
+    <details class="jour-type"><summary>Le soir : 1 au choix<span>≈ 500 à 560 kcal · P42 à 50</span></summary>
     <div class="liste-encas">
-      <div class="le"><span><b>Poulet riz</b> · 40 g de riz pesé cru (≈ 120 g cuit), 150 g de poulet cuit, sans la peau, 200 g de légumes surgelés nature, 15 g d'huile d'olive</span><span class="v">≈ 560 · P50</span></div>
-      <div class="le"><span><b>Steak pâtes</b> · 150 g de steak haché 5 %, pesé cru, 55 g de pâtes pesées crues (≈ 125 g cuites), 200 g de légumes surgelés nature, 10 g d'huile d'olive</span><span class="v">≈ 530 · P42</span></div>
-      <div class="le"><span><b>Omelette</b> · 3 œufs, 80 g de jambon blanc (2 tranches), 50 g de pain complet, 100 g de crudités (salade, carotte râpée), 5 g d'huile d'olive</span><span class="v">≈ 500 · P42</span></div>
+      <div class="le"><span><b>Option 1 · Poulet riz</b> · 40 g de riz pesé cru (≈ 120 g cuit), 150 g de poulet cuit, sans la peau, 200 g de légumes surgelés nature, 15 g d'huile d'olive</span><span class="v">≈ 560 · P50</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 2 · Steak pâtes</b> · 150 g de steak haché 5 %, pesé cru, 55 g de pâtes pesées crues (≈ 125 g cuites), 200 g de légumes surgelés nature, 10 g d'huile d'olive</span><span class="v">≈ 530 · P42</span></div>
+      <div class="le ou">ou</div>
+      <div class="le"><span><b>Option 3 · Omelette</b> · 3 œufs, 80 g de jambon blanc (2 tranches), 50 g de pain complet, 100 g de crudités (salade, carotte râpée), 5 g d'huile d'olive</span><span class="v">≈ 500 · P42</span></div>
     </div></details>
   <div class="diete-intro">
     <b>Presque rien à cuisiner.</b> Le poulet est un poulet rôti ou des émincés déjà cuits, le thon sort de la boîte, les légumes surgelés passent au micro-ondes. Ce qui chauffe : le steak et l'omelette, 5 minutes à la poêle.<br>
