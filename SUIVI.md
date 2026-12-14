@@ -682,7 +682,7 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 | Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 |
 | Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
 | Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
-| Reverse hyperextension sur banc 2 × 10-15 | Hack squat pieds hauts 2 × 10-15 | Reverse hyperextension tenue 2 × 30-60 s |
+| RDL très léger haltères 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Leg curl allongé 2 × 10-15 |
 | Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
 
 - **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
@@ -698,6 +698,11 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
   aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
   d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
   repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
+- **14/12, reverse hyperextension retirée** (Alexandre : elle serait gênée). Séance 1 : **RDL très
+  léger aux haltères** 2 × 12-15, 3 reps en réserve, amplitude limitée à un dos plat, 2 s de tenue
+  en bas (ce qui reste de l'idée d'isométrique), après la fente et le hip thrust. Séance 3 :
+  **leg curl allongé** 2 × 10-15 (le step-up à la poulie aurait porté la séance à 8 séries de
+  fessiers et doublé la fente inversée). Plus d'exercice d'isométrique pur
 - **14/12, « ne pas oublier les objectifs, ce n'est pas une débutante »** (Alexandre) : la reverse
   hyperextension de la séance 1 devient un vrai exercice fessiers (2 × 10-15, lestée, 1 à 2 reps
   de l'échec) ; le kickback de la séance 3 passe en diagonale comme en séance 2 (largeur) ;
