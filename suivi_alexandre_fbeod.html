@@ -930,6 +930,16 @@ for(const b of BLOCS){
       exo6:{...P, exo:"exo6", nom:"Tirage coudes serrés", cible:"Dos, grand dorsal · à la place du Low Row. Coudes le long du corps, tu tires vers le bas du ventre", pres:"2 × 6–10", rpe:"RIR 1–2", repos:"3 min"}
     }
   };
+  /* Depuis S9 : le pullover à la poulie remplace le tirage coudes ouverts. Le
+     dorsal (le V) est une priorité, le haut du dos non, et l'arrière d'épaule a
+     déjà le tirage arc et le face pull du Torse A. Nouvel identifiant exo9 : les
+     coudes ouverts notés en S8 gardent leur nom. */
+  if(b.desDe>=19){
+    const af=tb.parClub.af;
+    af.remplace.exo4={...P, exo:"exo9", nom:"Pullover à la poulie, bras tendus", cible:"Grand dorsal · depuis S9, à la place du tirage coudes ouverts : à Appart Fitness il n'y a pas de pullover machine, et le dorsal est une de tes priorités. Poulie haute, corde ou barre droite, buste un peu penché en avant, bras presque tendus : tu ramènes les mains jusqu'aux cuisses en pensant coudes vers les hanches, puis tu remontes jusqu'à sentir le dorsal s'étirer. Première fois : RIR 2 pour trouver ta charge", pres:"2 × 10–15", rpe:"RIR 1–2"};
+    af.sub=af.sub.replace("Coudes ouverts","Pullover poulie");
+    af.ici=af.ici.replace("tirage coudes ouverts à la place du pullover","pullover à la poulie à la place du pullover machine");
+  }
 }
 
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
