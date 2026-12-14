@@ -1191,6 +1191,8 @@ const PLAN = { depart:73.3, parSem:0.17, kcal:3440, P:190, G:438, L:98, pas:150,
 // les mêmes semaines. 08/11 : −150 dès la S4, deux semaines de prise rapide avec le tour de taille.
 const PALIERS = [
   {des:4, kcal:-150, msg:k=>`Semaine 4 : <b>on descend à ${nbFr(k)} kcal</b>. Deux semaines de suite, tu as pris plus vite que la cible, et ton tour de taille a monté avec. Une partie, c'est l'eau et le glycogène de la reprise, mais on ne laisse pas le ventre s'installer : <b>−150 kcal en glucides</b>, soit environ 42 g de riz cru en moins par jour. <b>On ne touche jamais aux protéines.</b> On relit ta moyenne et ton tour de taille lundi prochain.`},
+  // 14/12 : +150 dès la S9, règle des deux semaines (décision d'Alexandre, détail dans la conversation).
+  {des:9, kcal:+150, msg:k=>`Semaine 9 : <b>on remonte à ${nbFr(k)} kcal</b>, soit <b>+150 kcal en glucides</b> (environ 42 g de riz cru en plus par jour). <b>Les protéines ne bougent pas.</b> On relit ta moyenne et ton tour de taille lundi prochain.`},
 ];
 function baseSemaine(w){ return PLAN.kcal+PLAN.surplus+PALIERS.filter(p=>p.des<=w).reduce((a,p)=>a+p.kcal,0); }
 function debutTendance(w){ const p=PALIERS.filter(p=>p.des<=w).pop(); return p ? p.des-1 : 2; }

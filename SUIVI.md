@@ -846,6 +846,18 @@ Latérales du samedi à 20 kg au lieu de 27,5, sans explication. Il a changé l'
   que des questions ouvertes, de l'argot, des majuscules pour insister, de l'humour qui pique. À
   reprendre dans les prochains messages.
 
+### Franz · semaine 8 · décisions du 14/12
+
+Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépôt public).
+- **Diète : +150 kcal dès la S9**, règle des deux semaines de l'appli. Palier posé dans `PALIERS`.
+- **Pecs** (couché et incliné qui ne montent plus) : proposé pec fly 2 → 3 dès la S9, en attente
+  d'Alexandre.
+- Charges : un cran sur les deux mollets. Haussements, triceps, rear delt : voir la conversation.
+- Il a réordonné le Lower A lui-même : à lui rappeler de garder les gros exercices en tête.
+- ⚠️ **Calendrier** : le cycle de l'appli s'arrête à la S10 (semaine du 21/12). **Le bloc suivant
+  part de la S11, le lundi 28/12** (et non le 21/12 comme écrit plus haut) : à construire et à
+  mettre en ligne avant.
+
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
 Elles repartaient toujours en semaine 1 : c'est ce qui a fait noter Jean et Alexia
