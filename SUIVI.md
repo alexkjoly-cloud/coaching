@@ -682,7 +682,7 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 | Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Kickback poulie 2 × 12-15 |
 | Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
 | Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
-| Bird dog 2 × 8-10 | Hack squat pieds hauts 2 × 10-15 | Gainage dorsal au sol 2 × 30-60 s |
+| Reverse hyperextension sur banc 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Reverse hyperextension tenue 2 × 30-60 s |
 | Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
 
 - **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
@@ -698,6 +698,12 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
   aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
   d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
   repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
+- **14/12, bird dog et gainage au sol refusés par Alexandre** (« un peu nul ») : remplacés par la
+  **reverse hyperextension sur banc** (hanches au bord d'un banc plat, on monte les jambes) :
+  2 × 12-15 en séance 1, tenue isométrique 2 × 30-60 s en séance 3 (à 2 × 60 s : petit poids
+  entre les pieds ou chevillères, on repart à 30 s). Fessiers et bas du dos, buste posé, sans
+  charge sur la colonne. Pas d'étude solide sur l'exercice : on ne lui prête aucun effet de
+  « décompression ». Le kickback poulie de la séance 3 reste
 - **14/12, pas de banc à lombaires ni d'hyperextension dans sa salle** (Alexandre) : séance 1,
   back extension → **bird dog** 2 × 8-10 par côté (tenue 5 s) ; séance 3, hyperextension →
   **kickback à la poulie** jambe droite vers l'arrière (pré-fatigue avant le hip thrust), et
