@@ -914,11 +914,29 @@ for(const b of BLOCS){
   if(bb?.jm && cp){ const m=bb.jm.modifie=bb.jm.modifie||{}; m[cp.exo]={...(m[cp.exo]||{}), reglage:"cran 4 visible"}; }
 }
 
+/* 14/12 : Appart Fitness devient un club (Torse B fait là-bas le 08/12 et le 14/12).
+   Ses machines remplacent celles de Brotteaux ; ses charges sont notées à part. */
+for(const b of BLOCS){
+  const tb=b.sessions.torseB; if(!tb?.parClub) continue;
+  const P={presclass:"pres-pull", repos:"2 min", series:2};
+  tb.parClub.af={
+    sub:"Chest press · Pec fly · Tirage arc · Coudes ouverts · Vertical large · Coudes serrés · Haussements · Latéral buste en appui",
+    ici:"À Appart Fitness : chest press à la place du décliné Hammer, tirage arc pour l'arrière d'épaule, tirage coudes ouverts à la place du pullover, tirage coudes serrés à la place du Low Row. Tes charges ici sont notées à part.",
+    remplace:{
+      exo1:{...P, exo:"exo1", nom:"Chest press machine", cible:"Pectoraux · à Appart Fitness, à la place du décliné Hammer. Une série de montée avant, qui ne se note pas. Omoplates serrées, poitrine sortie, poignées à hauteur du bas des pecs", pres:"3 × 6–10", rpe:"RIR 1–2", series:3},
+      exo2:{...P, exo:"exo2", nom:"Pec fly", cible:"Pectoraux · la machine d'Appart Fitness, ses charges ne se comparent pas avec les autres clubs. Bras légèrement fléchis, tu vas chercher l'étirement sans laisser l'épaule partir en avant", pres:"2 × 6–10", rpe:"RIR 0–1"},
+      exo3:{...P, exo:"exo3", nom:"Tirage arc, arrière d'épaule", reglage:"cran 16", cible:"Arrière d'épaule · testé le 14/12. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos", pres:"2 × 10–15", rpe:"RIR 2–3 · jamais à l'échec"},
+      exo4:{...P, exo:"exo4", nom:"Tirage coudes ouverts", cible:"Haut du dos et arrière d'épaule · à la place du pullover. Coudes ouverts, à hauteur d'épaule, tu tires vers le haut de la poitrine", pres:"2 × 10–15", rpe:"RIR 1–2"},
+      exo6:{...P, exo:"exo6", nom:"Tirage coudes serrés", cible:"Dos, grand dorsal · à la place du Low Row. Coudes le long du corps, tu tires vers le bas du ventre", pres:"2 × 6–10", rpe:"RIR 1–2", repos:"3 min"}
+    }
+  };
+}
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
    part (autre identifiant de séance), donc jamais mélangées entre clubs. */
-const CLUBS=[['bron','Bron'],['jm','Jean Macé'],['brot','Brotteaux']];
+const CLUBS=[['bron','Bron'],['jm','Jean Macé'],['brot','Brotteaux'],['af','Appart Fitness']];
 const NOM_CLUB=Object.fromEntries(CLUBS);
 for(const b of BLOCS){
   for(const sid of Object.keys(b.sessions)){
