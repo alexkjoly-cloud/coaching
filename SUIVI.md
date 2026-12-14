@@ -854,6 +854,8 @@ Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépô
   d'Alexandre.
 - Charges : un cran sur les deux mollets. Haussements, triceps, rear delt : voir la conversation.
 - Il a réordonné le Lower A lui-même : à lui rappeler de garder les gros exercices en tête.
+- Postérieur de la S8 non fait : **validé par Alexandre** (le rattraper cette semaine ou le sauter).
+  Pas une absence à relever.
 - ⚠️ **Calendrier** : le cycle de l'appli s'arrête à la S10 (semaine du 21/12). **Le bloc suivant
   part de la S11, le lundi 28/12** (et non le 21/12 comme écrit plus haut) : à construire et à
   mettre en ligne avant.
