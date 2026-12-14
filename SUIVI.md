@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **02/12/2026**
+Dernière mise à jour : **10/12/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -617,6 +617,52 @@ Pas de séance ni de bilan cette semaine. Le bilan S11 a été fait le 08/11 (me
 15/11 avec la reprise : mêmes charges qu'avant les vacances). Sa demande d'abducteurs assise
 droite attend toujours la réponse d'Alexandre.
 
+### Julie · cycle 2 (S15 à S24) · nouvelle salle, même programme (10/12)
+
+**Changement de salle** : sa séance 3 de la S14 (10/12) est la première dans la nouvelle salle,
+équipée en Matrix (presse à disques, presse à pile, leg extension, leg curl, Smith, barre
+libre, hyperextension, hip thrust Matrix, adducteurs/abducteurs, seated row, poulies,
+tractions, haltères). Plus de pendulum ni de glute builder. Les charges d'avant ne se
+comparent plus.
+
+**Décision d'Alexandre (10/12)** : on garde le programme du cycle 1, on remplace seulement ce
+qui n'existe plus. Focus fessiers et quadriceps, un exercice pour le haut du dos par séance
+(tractions en séance 1).
+- **Pendulum squat → presse à cuisses (disques)**, séance 1, même 2 × 8-12
+- **Rowing appui poitrine → seated row coudes ouverts**, séance 2, même 2 × 10-12
+- **Step-up → presse assise (pile de poids)**, séance 2, 2 × 10-15 (10/12, Alexandre : « pas obligé
+  de les garder si pas nécessaire »). Le step-up bloquait depuis la S10 et doublait la fente
+  bulgare ; la presse ajoute du quadriceps, l'objectif du cycle. Le kickback reste : il progresse
+- **Ajustements du 10/12, à la demande d'Alexandre** (« change si tu penses que c'est bien ») :
+  - séance 1 : **squat à la Smith** (pieds avancés, profond) à la place du pendulum, et la
+    **presse à disques** prend la place du **hip thrust** de cette séance. Le hip thrust bloquait
+    en séance 1 (50 × 11-9 depuis 5 semaines) et en séance 3 ; il reste en séances 2 et 3
+    (5 séries/semaine au lieu de 7). Quadriceps : environ 12 séries/semaine, le plancher de la
+    méthode pour un muscle prioritaire (contre ~8)
+  - séance 2 : **abducteurs assise buste droit** (sa demande du 23/10), buste penché gardé en
+    séances 1 et 3, pour alterner les profils
+- Le reste est identique, sur les machines de la nouvelle salle (hip thrust et abducteurs
+  Matrix, fentes à la Smith, soulevé de terre roumain à la barre libre)
+- Une version plus large (dos à 14 séries, kickback et step-up retirés) a été proposée le même
+  jour puis abandonnée
+
+**Dans l'appli** : 10 semaines ajoutées (S15 à S24). `depuis:15` sur les séances 1 et 2,
+`depuis:14` sur la séance 3 (déjà faite dans la nouvelle salle) : l'appli affiche « nouvelle
+machine, trouve ta charge » et ne compare plus avec l'ancienne salle. Le pendulum et le rowing
+gardent leur nom sur les semaines 5 à 14 (`avant`). Le nom envoyé à la Sheet est celui de la
+semaine affichée (`exoVu`). Calories : on garde la valeur actuelle tant que la prise reste dans
+la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07/12).
+**Décisions d'Alexandre (10/12)** :
+- **3 séries sur le haut du corps** (sa demande du 22/11) : tractions 3 × 6-10, seated row
+  3 × 10-12, face pull 3 × 12-15. Le haut du dos passe de 6 à 9 séries par semaine
+- **Hip thrust 3 fois par semaine** : il revient en séance 1 (2 × 8-12, 2ᵉ exercice), à la place
+  du kickback, qui faisait le même travail (grand fessier en contraction). La presse à disques
+  passe en fin de séance 1, en 2 × 10-15. Même nombre de séries qu'avant : 14 en séance 1
+- **Abducteurs, une position par séance** : buste penché en séance 1 (le plus étiré, séance
+  position longue), buste droit en séance 2, buste en arrière en séance 3 (le plus raccourci,
+  séance contraction). Pour la séance 3, la nouvelle version démarre en S15 (la S14 a été
+  faite buste penché)
+
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
 **6 séances en deux semaines, dans l'ordre A, B, C**, avec un jour de repos entre deux
@@ -632,6 +678,20 @@ latérales 5 · presse 80 · mollets 15.
 - Leg extension redescendu de lui-même à 30 (genoux) : bien, on garde
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
+
+### Philippe · semaine 6 · bilan le 13/12
+
+**3 séances sur 4** au 13/12 : Haut 1 le 07/12, Bas 1 le 08/12, Haut 2 le 10/12. Bas 2 pas encore faite.
+- **Durée en baisse** : de la 1re à la dernière série, ~1 h 20 en Haut 1 (1 h 35 en S5), ~1 h 10 en
+  Bas 1, ~1 h 10 en Haut 2, sans compter l'échauffement
+- **Presse** : revenu à 90, une seule charge, 90 × 12 ×3. Rien de noté
+- **Ça monte** : développé 50 → 55 · LOW ROW 55 → 60 · tirage vertical serré 45 → 50 · tirage
+  vertical large 45 × 12 → 14 · curl 14 ×2 · écarté 35 × 15 ×2 (on monte) · triceps 15 → 17,5
+  (monté alors qu'une série de la S5 n'avait pas de répétitions notées)
+- **Stagne** : **leg curl 45 × 12 depuis la S3**, 2 fois par semaine depuis la S5. Le volume a déjà
+  augmenté, donc on regarde l'effort : pousser les dernières répétitions. Tirage coudes écartés
+  15 × 12 depuis 3 séances. Adducteurs et crunch 50 × 12
+- Latérales : 5 × 12 depuis 3 semaines, toujours en attente d'Alexandre
 
 ### Philippe · semaine 5 · premier tour Haut / Bas, bilan le 07/12
 
@@ -842,6 +902,38 @@ que le dépôt n'est pas privé. Ils iront dans la Sheet et dans son appli.
 | Ce que l'appli fait | Ouvre directement **la prochaine séance** (bouton « J'ai fini ma séance », ou 3 h après sa dernière saisie). Sous chaque exercice : **la dernière fois**, **la montée en charge calculée** sur sa charge, et **l'objectif du jour** (même charge et une répétition de plus, ou monter d'un cran sur toutes les séries). Chrono de repos qui passe au vert à 2 min. Données envoyées dans la Sheet, onglet `philippe` : **il existe** (une ligne vide le 01/11 à 22 h 17, sans doute un essai d'Alexandre) |
 | Montée en charge | ✅ **Tranché le 27/11 : 2 paliers, ceux de la méthode (50 % × 8, 80 % × 4)**. Les 3 paliers à 12 / 8 / 6 coûtaient ~18 séries d'échauffement par séance, une bonne partie de ses 2 h. Alexandre peut revenir dessus |
 | Limite | Une même séance faite deux fois dans la même semaine s'écrase (les données sont rangées par semaine). Avec 4 séances différentes, ça n'arrive qu'à partir d'une 5e dans la semaine : d'où « 4 au plus » |
+
+---
+
+## ALEXIS — appli en route, semaine 1 = lundi 14/12/2026 (`suivi_alexis.html`)
+
+⚠️ **Dépôt public** : son poids, sa taille, ses mensurations, son sommeil et ses photos ne
+vont **pas** ici. Ils sont dans son formulaire, dans la Sheet et dans la conversation.
+
+| | |
+|---|---|
+| Qui | Débutant (moins de 6 mois de pratique, rien en ce moment), bureau, peu de pas. Formule **suivi + diète, 3 mois**. Objectif : **recomposition, remise en forme**, pas de muscle prioritaire, pas de blessure. Mange mal : saute le dîner, grignote au bureau. Ne sait pas compter les macros. Une échéance perso dans 3 mois : **on y va fort** |
+| Salle | Pas encore choisie. **On Air en premier**, sinon Fitness Park ou Rituel Fitness. Le formulaire dit « maison », il va en salle |
+| Format | **3 full body A, B, C faits à la suite, sans jour fixe**, 2 ou 3 par semaine (3 visées), 35 à 45 min, surtout des machines, **2 séries par exo** près de l'échec. A/B/C plutôt qu'A/B : les données sont rangées par semaine, un 2e A dans la même semaine écraserait le 1er. 13 semaines |
+| Séance A | Développé couché machine 2 × 8-12 · tirage vertical prise large 2 × 8-12 · presse 2 × 10-15 · rowing poulie prise serrée 2 × 8-12 · leg curl assis 2 × 10-15 · élévations latérales machine 2 × 12-20 · curl machine 2 × 10-15 |
+| Séance B | Développé incliné machine 2 × 8-12 · rowing appui poitrine coudes ouverts 2 × 8-12 · leg extension 2 × 10-15 · leg curl allongé 2 × 10-15 · latérales machine · curl poulie basse 2 × 10-15 · extension triceps poulie haute **barre** (droite ou en V) 2 × 10-15 |
+| Séance C | Tirage vertical prise serrée neutre 2 × 8-12 · pec deck 2 × 10-15 · tirage horizontal barre large 2 × 8-12 · latérales machine · extension triceps poulie haute **un bras** 2 × 10-15 · adducteurs 2 × 12-15 · mollets à la presse 2 × 12-15 |
+| Volume | Tour A+B+C = 42 séries : **haut 30 (71 %), jambes 12**, compté par muscle. Pecs 6 · grand dorsal 6 · latérales 6 · haut du dos et arrière d'épaule 4 · biceps 4 · triceps 4 · quadris 4 · ischios 4 · adducteurs 2 · mollets 2. Pas de RDL. Sous le plancher de 12 : normal pour un débutant à 2 séries, le levier si ça stagne avec une bonne récup = +1 série sur l'exo qui bloque |
+| Repos, RIR | 2 min 30 gros exos · 2 min leg curl, leg ext, pec deck, adducteurs · 1 min 30 latérales, bras, mollets. 🔁 **10/12, décision d'Alexandre : il n'a jamais fait de muscu, il ne peut pas estimer un RIR. Sur chaque exo, dès la S1 : 1re série à RIR 1-2 (RIR 1 sur les petits), 2e série à l'échec, technique propre.** La 2e série lui apprend où est sa limite. Dans l'appli : cibles, Consignes, Rappel, et `CALAGE_RESERVE` (lu par `commun/plus.js` pour la 1re fois sur un exo ; les autres applis gardent « 2 reps en réserve »). ⚠️ Le skill dit l'inverse pour un débutant (« on s'approche de l'échec sans le forcer ») : à mettre à jour par Alexandre s'il en fait une règle générale. Échauffement : 50 % × 6-8 puis 80 % × 3-4 sur les gros, une série sur l'isolation |
+| À vérifier à la salle | Élévations latérales **à la machine**, développé **incliné machine**, rowing **appui poitrine**, leg curl **allongé** ET assis, **pec deck**, mollets à la presse. S'il manque une machine : la remplacer dans `PROGRAMME`, garder le muscle en tête de `target` |
+| Diète | Maintenance estimée **~2 200 kcal** (Mifflin × 1,3 à 1,35, gardée basse : en déficit on ne surestime jamais la dépense). **Budget 13 300 kcal par semaine** (repère 1 900 par jour), il répartit comme il veut. **Protéines 145 g par jour minimum, ne bougent jamais. Lipides 60 g minimum.** Le reste est libre. Déficit ~300 kcal au départ, ~450-500 quand les pas sont montés : pas plus, sinon il ne gagne plus de muscle. Visée **0,5 à 1 % du poids par semaine** |
+| Pas | Montée progressive : **5 000 en S1, 6 500 en S2, 7 500 ensuite, puis stable** (`PAS_SEM`). Stable pour que la balance ne mesure qu'une chose : ce qu'il mange |
+| Règle d'ajustement (dans l'appli, `calculCible`) | Sur la **moyenne de la semaine des pesées du matin**, jamais un jour isolé. S1 = pas de jugement (eau, sel, reprise). **Perte < 0,5 %/sem deux semaines de suite → −1 000 kcal/semaine** (plancher 11 900), **sauf** si le tour de taille a baissé d'1 cm ou plus (recompo, on garde) ou si les pas sont sous la cible de plus de 1 500 (on corrige les pas d'abord). **Perte > 1 %/sem deux semaines de suite (S1 → S2 non compté) → +1 000.** Une seule semaine = on ne touche à rien. Les protéines ne bougent pas. L'appli annonce, Alexandre confirme au bilan ; chaque palier va dans `PALIERS` |
+| Appli | Onglets : Consignes (ouvert par défaut), Séances (page « Ton programme arrive » tant que `PROGRAMME_PRET=false`), Diète (budget de la semaine, encas de bureau, soir express, guide Yazio, cru/cuit, week-end), Pesées (poids, kcal, protéines par jour ; la moyenne part dans le bilan), Bilan (dimanche), Corps (mensurations toutes les 4 semaines). Clés préfixées `alexis-`. Dans `CLIENTS` (`commun/analyse.js`) avec `rotation:true`, `seancesSemaine:3` |
+| Au démarrage | 1) Ajuster le programme à sa salle et à 2 ou 3 séances. 2) `PROGRAMME_PRET = true`. 3) `DEBUT = 'AAAA-MM-JJ'` (lundi de sa S1) : la semaine se cale seule |
+| À vérifier côté Sheet | L'onglet `alexis` se crée à la 1re saisie (le script n'est pas lisible depuis Drive, constaté sur les autres clients). **Champs de bilan nouveaux : `proteines`, `stress`, `faim`, `ecarts`** (et `pas`, `taille`, jamais vus dans la Sheet) : vérifier après son 1er bilan qu'ils arrivent, sinon les ajouter au script |
+| Physique de départ | **09/12 : vidéo reçue (face, profil, dos), gardée hors du dépôt**, lecture dans la conversation. Elle sert de repère visuel, pas de base de comparaison : téléphone tenu à la main par moments, jambes coupées, conditions (heure, à jeun) inconnues. Base de comparaison = ses photos de départ selon le protocole (matin à jeun, téléphone posé, retardateur, en pied) |
+| Ses réponses (10/12) | **2 séances par semaine, 3 peut-être** · salle : **On Air a priori**, inscription à sa paie (date à confirmer) · il ira **vers 20 h** · bureau 8 h 30 - 18 h, midi 12 h 30, **le soir vers 21-22 h, pas tous les jours** · mange de tout, sait cuisiner mais **n'aime pas cuisiner** · **pas de mètre ruban** pour l'instant · **bilans le dimanche : OK**. Sa journée alimentaire envoyée : dans la conversation, pas ici |
+| Mis à jour le 10/12 | `PROGRAMME_PRET = true`, `DEBUT = '2026-12-14'` (fin S13 : 14/03/2027). Programme inchangé, A/B/C sert aussi à 2 par semaine ; « 2 au minimum, 3 quand tu peux », `seancesSemaine:2` dans `CLIENTS`. Diète : journée calée sur ses horaires (encas 16-17 h avant la salle, repas après la salle à ne pas sauter), **soirs sans cuisine** (plats Picard ou traiteur à 25 g de protéines au moins, assiette riz express + poulet cuit + légumes surgelés), **ce qu'il boit** (coca ≈ 140 kcal, caféine des boissons énergisantes 8-9 h avant le coucher), mètre ruban à acheter. **Semaines des fêtes S2 et S3 (`FETES`) : notées, pas jugées**, sorties de la tendance. Séances : si sa 1re séance tombe après la S1, mettre `PREMIERE_SEMAINE = N` pour que la semaine de calage suive |
+| Semaine type (10/12) | Dans l'onglet Diète, à la place de la journée type : 7 jours dépliables (séances lun, mer, ven), **≈ 13 300 kcal, ≥ 145 g de protéines et ≈ 60 g de lipides par jour**, aliments génériques (valeurs CIQUAL courantes, table d'Alexandre pour skyr, fromage blanc, avoine, jambon, emmental, steak haché, beurre de cacahuète), presque sans cuisine, pas de whey obligatoire, samedi soir resto compté ~950 kcal, liste de courses. Le détail est dans le fichier ; calcul dans la conversation du 10/12 |
+| Triceps (10/12, Alexandre) | **Corde et extension au-dessus de la tête retirées.** Ses raisons : la corde, le débutant resserre les mains en remontant ; l'extension au-dessus de la tête est dure à placer, et longue et courte portion travaillent déjà sur une extension simple, donc peu à gagner chez lui. B : poulie haute à la barre, mains fixes à largeur d'épaules ; C : poulie haute à un bras. 🔑 **Sa règle pour un débutant : la version la plus simple à bien exécuter d'abord, les variantes plus dures viendront avec les améliorations.** |
+| Encore sans réponse | Le « je t'explique en pv », photos de départ (protocole), balance de cuisine et pèse-personne, prêt pour 3 séances ?, ce qui ferait que ça colle à sa vie, la date d'inscription, l'heure de sa boisson énergisante et de son coucher |
+| Questions envoyées | 2 ou 3 séances, salle et machines, quand il s'inscrit et à quelle heure il ira, horaires de travail et de repas, journée type, ce qu'il aime ou pas, s'il cuisine, le « je t'explique en pv », photos de départ + tour de taille, balance de cuisine et pèse-personne, ce qui ferait que ça colle à sa vie. Bilan proposé le dimanche |
 
 ---
 

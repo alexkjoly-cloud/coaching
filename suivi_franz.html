@@ -721,6 +721,9 @@ const K = cle => CLIENT_ID + '-' + cle;
 // ont été faits avec l'ancienne technique, il n'a pas à les battre. Les semaines 1 à 4 gardent les leurs.
 // 07/12 : leg extension, nouvelle machine (Life Fitness au lieu de la Hammer) dès la S7, sa note du 01/12 :
 // depuis:7, records et référence repartent de la S7 (avant : depuis:2, changement de machine en S2).
+// 07/12 : rowing appui poitrine coudes ouverts, exception décidée par Alexandre (bilan S7) : il peut rester plus léger
+// s'il sent mieux le muscle, la progression passe alors par le repos, le tempo et la pause en contraction. Champ
+// exception : « Aujourd'hui » l'affiche à la place de la règle, et l'outil de bilan ne le compte plus comme une faute.
 const PR_DEPUIS = 5;
 const PROGRAMME = {
   'upperA': {
@@ -735,7 +738,7 @@ const PROGRAMME = {
       {nom:'Tractions', series:3, target:"Grand dorsal · RIR 1-2 · 4 à 5 min · Prise un peu plus large que les épaules, tu pars bras tendus et tu tires les coudes vers les hanches, poitrine vers la barre, sans élan. Au-delà de 12 au poids du corps, lest à la ceinture ou haltère entre les pieds : note le lest dans la case kg, 0 = poids du corps", pres:'3 × 8-12', repos:'4,5 min',
         depuis:3, avant:{nom:'Tirage vertical prise large', target:"Grand dorsal · RIR 1-2 · 4 à 5 min · Tu pars bras tendus, puis tu tires les coudes vers les hanches, poitrine vers la barre", pres:'3 × 8-12', repos:'4,5 min'}},
       {nom:'Développé incliné (Smith ou machine)', series:3, target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc vers 30°, coudes à 45° du buste, dos plat. Toujours le même matériel et le même cran, sinon tes charges ne se comparent plus", pres:'3 × 8-12', repos:'4,5 min'},
-      {nom:'Rowing appui poitrine coudes ouverts', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
+      {nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Curl pupitre', series:2, target:"Biceps · RIR 0-1 · 2 min · Bras calés sur le pupitre, tu redescends jusqu&rsquo;en bas à chaque répétition", pres:'2 × 8-12', repos:'2 min'},
       {nom:'Crunch à la poulie haute', series:3, target:"Abdominaux · RIR 0-1 · 2 min · À genoux face à la poulie, tu enroules le buste vers les cuisses, le bassin ne bouge pas", pres:'3 × 10-15', repos:'2 min'},
@@ -791,7 +794,7 @@ const PROGRAMME = {
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Presse à cuisses, pieds hauts et écartés', series:3, target:"Fessiers et adducteurs · RIR 1-2 · 4 à 5 min · Pieds en haut de la plateforme, un peu plus larges que le bassin. Tu descends les genoux vers les épaules aussi bas que possible sans que le bassin décolle du dossier. La charge sera différente de la presse du Lower B, c&rsquo;est normal", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Leg curl assis', series:3, target:"Ischios · RIR 0-1 · 2 à 3 min · Bassin calé contre le dossier, tu contrôles la remontée", pres:'3 × 8-12', repos:'2,5 min'},
-      {nom:'Rowing appui poitrine coudes ouverts', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
+      {nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
       {nom:'Hyperextension buste très penché', series:3, target:"Fessiers · RIR 0-1 · 2 à 3 min · Haut du dos arrondi, menton rentré, pieds tournés vers l&rsquo;extérieur : tu montes avec les fessiers, pas avec le bas du dos. Un disque contre la poitrine pour charger", pres:'3 × 10-15', repos:'2,5 min'},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Mollets debout à la machine', series:3, target:"Mollets · RIR 0-1 · 2 min · Une seconde de pause en bas, talons au plus bas", pres:'3 × 10-15', repos:'2 min'},

@@ -18,6 +18,13 @@ décision sur un client. La méthode est dans le skill `methode-alex` : le charg
 
 ## Faire un bilan
 
+**Quand Alexandre écrit juste « bilan »** dans la conversation attitrée à un client :
+faire tout le bilan de ce client, sans rien lui demander, en suivant le skill
+`.claude/skills/bilan/SKILL.md` (données fraîches, tout passé en revue : séances,
+charges, repos, notes, bilan, poids, diète, mensurations, volume ; puis les puces pour
+Alexandre et le message au client prêt à copier). Le client, c'est celui que suit la
+conversation.
+
 Pour « fais le bilan de Franz », « quelqu'un a fait son bilan ? », « regarde ses séances » :
 
 1. **Exporter la Sheet** avec le connecteur Google Drive : `download_file_content`, fileId
@@ -49,9 +56,20 @@ L'espace coach (`coach.html`) affiche les mêmes chiffres : il utilise le même 
 
 - `suivi_<client>.html` : une appli par client. Le programme est dans `PROGRAMME`
   (ou `BLOCS`) : `pres:'3 × 8-12'`, `repos:'2 min'`, la cible (`target`) commence par le
-  muscle. L'outil et l'espace coach y relisent fourchettes, repos et muscles : garder ces
-  champs à jour quand on modifie un programme, et noter un nouveau bloc (`desDe`) ou une
-  technique revue (`PR_DEPUIS`) pour que les comparaisons repartent de là.
+  muscle. L'outil, l'espace coach et « Aujourd'hui » relisent ces objets tels quels : garder
+  les champs à jour quand on modifie un programme, et écrire chaque décision dans le
+  programme, pas seulement dans SUIVI.md :
+  - un nouveau bloc (`desDe`) ou une technique revue (`PR_DEPUIS`) : les comparaisons
+    repartent de là, et la 1re semaine d'un programme sert à caler les charges ;
+  - un exo sur une nouvelle machine ou une nouvelle version : `depuis:N` sur l'exo (avec
+    `avant:{…}` si le nom change) ;
+  - `min:N` : le nombre de séries à faire (la dernière est facultative), et toutes celles
+    qui sont notées comptent pour la règle (appli de Philippe) ;
+  - `decide:N` : seules les N premières séries décident de la montée, la suivante est en
+    plus (appli d'Alexandre, comme son badge « Monte la charge ») ;
+  - **une exception décidée par Alexandre** sur un exo : `exception:"…"`, écrite pour le
+    client (« Aujourd'hui » l'affiche à la place de la règle ; l'outil de bilan ne la compte
+    plus comme une faute et la rappelle en tête du rapport).
 - `commun/plus.js` : la règle de progression, et dans les applis « Aujourd'hui » et la Courbe.
 - `commun/analyse.js` : le moteur commun. `outils/bilan.js` : l'outil de bilan.
 - `outils/README.md` : le détail de ce qui est calculé et comment.

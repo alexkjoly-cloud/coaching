@@ -64,19 +64,20 @@ function seriesAff(series){
    f : la fourchette (ou null). requis : séries à faire (sinon celles de la fourchette).
    Une charge laissée vide après une série chargée est lue comme la même charge :
    beaucoup ne retapent pas le poids à chaque série. */
-function verdict(series, f, requis){
+function verdict(series, f, requis, opts){
+  opts = opts || {};
   let derniere = '', nonNotees = 0;
   const faites = [];
-  (series||[]).forEach(s=>{
+  (series||[]).forEach((s,n)=>{
     const reps = nombre(s && s.reps);
     if((reps===null || reps<=0) && s && String(s.kg===null||s.kg===undefined?'':s.kg).trim()!=='') nonNotees++;
     let kg = charge(s && s.kg);
     if(kg==='' && derniere!=='') kg = derniere;
     if(kg!=='') derniere = kg;
-    if(reps!==null && reps>0) faites.push({kg, reps});
+    if(reps!==null && reps>0) faites.push({kg, reps, n});   // n : le rang de la série (1re, 2e…)
   });
-  const out = {etat:'vide', charge:null, chargeNum:null, faites, toutesEnHaut:false, sousBas:false,
-               plusieursCharges:false, typo:false, nonNotees, f:f||null, requis:0};
+  const out = {etat:'vide', charge:null, chargeNum:null, conseil:null, faites, toutesEnHaut:false, sousBas:false,
+               plusieursCharges:false, typo:false, nonNotees, f:f||null, requis:0, decide:0};
   if(!faites.length) return out;
   // Un chiffre oublié ou doublé (« 6 » au lieu de « 65 ») n'est pas une autre charge : on le lit
   // comme la charge des autres séries, et on le signale. Il faut que cette charge revienne au moins deux fois.
@@ -94,12 +95,19 @@ function verdict(series, f, requis){
   const charges = [...new Set(faites.map(s=>s.kg).filter(k=>k!==''))];
   out.plusieursCharges = charges.length>1;
   out.requis = requis || (f && f.series) || faites.length;
+  // decide (appli d'Alexandre) : seules les N premières séries décident de la montée, la suivante est
+  // facultative (même lecture que son badge « Monte la charge »). Sans decide, toutes les séries notées comptent.
+  out.decide = +opts.decide || 0;
+  const juge = out.decide ? faites.slice(0, out.decide) : faites;
+  const besoin = out.decide ? Math.min(out.decide, Math.max(2, Math.min(out.requis, out.decide))) : out.requis;
+  const chargesJuge = [...new Set(juge.map(s=>s.kg).filter(k=>k!==''))];
   if(f){
-    out.toutesEnHaut = !out.plusieursCharges && faites.length>=out.requis && faites.every(s=>s.reps>=f.haut);
-    out.sousBas = faites.some(s=>s.reps<f.bas);
+    out.toutesEnHaut = chargesJuge.length<=1 && juge.length>=besoin && juge.every(s=>s.reps>=f.haut);
+    out.sousBas = juge.some(s=>s.reps<f.bas);
   }
-  // Charge de référence : la seule ; sinon la plus lourde avec laquelle le bas de la
-  // fourchette est atteint ; sinon la plus légère (même choix que l'appli de Philippe).
+  // Charge de référence (celle qui sert aux comparaisons) : la seule ; sinon la plus lourde avec
+  // laquelle le bas de la fourchette est atteint ; sinon la plus légère. La charge CONSEILLÉE pour la
+  // prochaine fois est la même, sauf opts.unifier='legere' (Philippe, 07/12, par prudence) : la plus légère.
   let ref = '';
   if(charges.length===1) ref = charges[0];
   else if(charges.length>1){
@@ -107,6 +115,7 @@ function verdict(series, f, requis){
     if(nums.every(v=>v!==null)){
       const ok = faites.filter(s=>!f || s.reps>=f.bas).map(s=>nombre(s.kg)).filter(v=>v!==null);
       ref = String(ok.length ? Math.max(...ok) : Math.min(...nums));
+      if(opts.unifier==='legere') out.conseil = ok.length ? Math.min(...ok) : Math.min(...nums);
     } else {
       const compte = {}; faites.forEach(s=>{ if(s.kg!=='') compte[s.kg]=(compte[s.kg]||0)+1; });
       ref = Object.keys(compte).sort((a,b)=>compte[b]-compte[a])[0];
@@ -114,7 +123,8 @@ function verdict(series, f, requis){
   }
   out.charge = ref;
   out.chargeNum = nombre(ref);
-  out.etat = out.toutesEnHaut ? 'monter' : (out.plusieursCharges ? 'unifier' : 'garder');
+  if(out.conseil===null) out.conseil = out.chargeNum;
+  out.etat = out.toutesEnHaut ? 'monter' : ((out.decide ? chargesJuge.length>1 : out.plusieursCharges) ? 'unifier' : 'garder');
   return out;
 }
 
@@ -132,17 +142,32 @@ function transition(avant, apres){
   }
   if(a!==null && b!==null && b<a){ r.sens='charge-'; return r; }
   if(a===null || b===null){ if(avant.charge!==apres.charge && avant.charge && apres.charge){ r.sens='autre'; return r; } }
-  const sa = avant.faites.reduce((x,s)=>x+s.reps,0), sb = apres.faites.reduce((x,s)=>x+s.reps,0);
+  // Reps comparées série par série, sur les séries faites les deux fois : 3 séries contre 2 (séance plus
+  // courte, série facultative) n'est pas une baisse, et une série non notée ne décale pas les autres.
+  const rangs = new Set(apres.faites.map(s=>s.n));
+  let communes = avant.faites.filter(s=>s.n!==undefined && rangs.has(s.n)).map(s=>s.n);
+  let sa, sb;
+  if(communes.length){
+    const c = new Set(communes);
+    sa = avant.faites.filter(s=>c.has(s.n)).reduce((x,s)=>x+s.reps,0); sb = apres.faites.filter(s=>c.has(s.n)).reduce((x,s)=>x+s.reps,0);
+  } else {
+    const n = Math.min(avant.faites.length, apres.faites.length);
+    sa = avant.faites.slice(0,n).reduce((x,s)=>x+s.reps,0); sb = apres.faites.slice(0,n).reduce((x,s)=>x+s.reps,0);
+  }
   r.sens = sb>sa ? 'reps+' : (sb<sa ? 'reps-' : '=');
   if(avant.etat==='monter' && !apres.plusieursCharges) r.regle='pasMonte';
   return r;
 }
 
+/* Comment trouver sa charge la 1re fois. Une appli peut la remplacer avec CALAGE_RESERVE
+   (Alexis : 1re série à 1-2 reps de l'échec, 2e à l'échec). Par défaut : 2 reps en réserve. */
+function phraseCalage(){ return typeof CALAGE_RESERVE==='string' ? CALAGE_RESERVE : 'en gardant 2 répétitions en réserve'; }
+
 /* La phrase « Aujourd'hui », à partir du verdict de la dernière fois. */
 function consigne(v, f){
   if(!v || v.etat==='vide'){
-    return f ? `Première fois : trouve une charge qui te fait faire entre ${f.bas} et ${f.haut} répétitions, en gardant 2 répétitions en réserve.`
-             : `Première fois : trouve ta charge en gardant 2 répétitions en réserve.`;
+    return f ? `Première fois : trouve une charge qui te fait faire entre ${f.bas} et ${f.haut} répétitions, ${phraseCalage()}.`
+             : `Première fois : trouve ta charge ${phraseCalage()}.`;
   }
   const kg = v.chargeNum!==null ? `<b>${fr(v.chargeNum)} kg</b>` : (v.charge ? `<b>${esc(v.charge)}</b>` : 'la même charge');
   if(v.chargeNum===0 && v.etat!=='monter'){
@@ -154,7 +179,10 @@ function consigne(v, f){
       ? `Tu as fait ${f.haut} à chaque série : <b>ajoute un peu de lest</b>, sur toutes tes séries.`
       : `Tu as fait ${f.haut} à chaque série : <b>monte la charge</b> du plus petit cran possible, sur toutes tes séries.`;
   }
-  if(v.etat==='unifier') return `Tes charges changeaient d'une série à l'autre. Aujourd'hui, garde ${kg} sur toutes tes séries.`;
+  if(v.etat==='unifier'){
+    const c = v.conseil!==null && v.conseil!==undefined ? `<b>${fr(v.conseil)} kg</b>` : kg;
+    return `Tes charges changeaient d'une série à l'autre. Aujourd'hui, garde ${c} sur toutes tes séries.`;
+  }
   if(v.sousBas && f) return `Garde ${kg} et essaie de revenir dans ta fourchette, ${f.bas} à ${f.haut} répétitions, sur chaque série.`;
   return `Garde ${kg} et essaie de faire une répétition de plus sur au moins une série.`;
 }
@@ -199,8 +227,11 @@ function demarrerAppli(){
   // Même exercice que celui affiché cette semaine (un exercice remplacé en cours de cycle
   // ne se compare pas à l'ancien), et déjà commencé (des).
   function memeExo(sid,ei,w,ref){
-    const e = PROGRAMME[sid].exos[ei];
+    const e = PROGRAMME[sid].exos[ei], cw = semaine();
     if(e.des && w<e.des) return false;
+    // depuis : l'exo a changé (machine, variante) cette semaine-là, avec ou sans « avant » :
+    // les semaines d'avant ne se comparent pas à celles d'après, même sous le même nom.
+    if(e.depuis && ((cw>=e.depuis && w<e.depuis) || (cw<e.depuis && w>=e.depuis))) return false;
     return vu(sid,ei,w).nom === ref;
   }
   function derniereFois(sid,ei){
@@ -255,8 +286,15 @@ function demarrerAppli(){
     const f = Regle.fourchette(exo.pres);
     const d = derniereFois(sid,ei);
     let html = '', cls = '';
+    if(typeof exo.exception==='string' && exo.exception){
+      // Une exception décidée par Alexandre pour cet exo passe avant la règle de charge.
+      if(d && (!ref.textContent.trim() || d.w!==cw-1)) html += `<div class="pg-l"><span class="pg-k">La dernière fois · semaine ${d.w}</span>${seriesAff(d.series)}</div>`;
+      html += `<div class="pg-l pg-obj"><span class="pg-k">Ta consigne sur cet exo</span>${esc(exo.exception)}</div>`;
+      el.className = 'plus-guide'; el.innerHTML = html; return;
+    }
     if(!d){
-      if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}en gardant 2 répétitions en réserve.</div>`;
+      if(e0.depuis && cw>=e0.depuis) html = `<div class="pg-l pg-obj"><span class="pg-k">Nouvelle machine ou nouvelle version</span>Tu repars de zéro sur celle-ci : trouve une charge qui te fait faire ${f?`entre ${f.bas} et ${f.haut} répétitions`:'ta fourchette'}, ${typeof CALAGE_RESERVE==='string' ? phraseCalage() : 'en gardant 1 à 2 répétitions en réserve'}.</div>`;
+      else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}${phraseCalage()}.</div>`;
       else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
     } else {
       const v = Regle.verdict(d.series, f, exo.series);

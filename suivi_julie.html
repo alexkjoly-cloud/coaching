@@ -183,7 +183,7 @@
     <div class="eyebrow">Suivi d'entraînement</div>
     <h1>JULIE<span>.</span></h1>
   </div>
-  <div class="cycle-badge">Semaines 5 à 14<strong id="cycle-label">Lower · Focus fessiers</strong></div>
+  <div class="cycle-badge">Cycle 2 · S15 à S24<strong id="cycle-label">Lower · Focus fessiers</strong></div>
 </div>
 
 <div class="week-selector" id="week-selector"></div>
@@ -296,46 +296,57 @@
 const SYNC_URL = "https://script.google.com/macros/s/AKfycbwk80wp47P-Yz0EpFcBj7vsWHWjCWssV7zNV4Og4TrqQtcSTv5u7kHVVsnXe0Opluj_/exec";
 const CLIENT_ID = "julie";
 
-const NB_SEMAINES = 14;
+const NB_SEMAINES = 24;
 /* Les semaines 1 à 4 ne s'affichent plus depuis le 15/10/2026 : leurs données restent
    dans la Sheet et sur le téléphone, et la numérotation ne bouge pas (S5 reste S5),
    sinon les nouvelles séries écraseraient les anciennes dans la Sheet. */
 const PREMIERE_SEMAINE = 5;
 
+/* Cycle 2 à partir de la S15 (semaine du 14/12/2026) : le même programme, dans la nouvelle
+   salle (machines Matrix). Seuls le pendulum (→ presse à disques) et le rowing appui poitrine
+   (→ seated row) changent d'exercice. « depuis » marque le changement de salle : les charges
+   d'avant ne se comparent plus. La séance 3 de la S14 a déjà été faite dans la nouvelle salle
+   (10/12), d'où depuis:14 sur la séance 3. */
 const PROGRAMME = {
   'lower-a': {
     nom:'SÉANCE 1', couleur:'upper-a', tag:'Fessiers · position longue',
     exos:[
-      {nom:'Pendulum squat', target:'Fessiers en position longue · Quadriceps. Dos calé, trajectoire guidée : tu n\'as pas à gérer l\'équilibre, donc tu peux descendre vraiment profond. C\'est la profondeur qui met le fessier en position étirée, et c\'est là qu\'il construit. Tu descends autant que tu peux sans que le bassin bascule en arrière.', series:2, pres:'2 × 8-12', repos:'Repos 2 min'},
-      {nom:'Hip thrust', target:'Grand fessier · contraction maximale. Menton rentré, côtes basses, tu serres 1 seconde en haut sans cambrer le bas du dos.', series:2, pres:'2 × 8-12', repos:'Repos 2 min'},
-      {nom:'Fente bulgare buste penché (par jambe)', target:'Fessiers en position longue · le buste penché en avant à 45° déplace le travail du quadriceps vers le fessier. Grand pas.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'},
-      {nom:'Abducteurs (buste penché)', target:'Moyen fessier · c\'est LUI qui fait la largeur. Buste penché en avant, c\'est la position qui le cible le mieux.', series:3, pres:'3 × 10-15', repos:'Repos 90 s'},
-      {nom:'Kickback fessier (par jambe)', target:'Grand fessier · isolation. Bassin fixe, tu ne cambres pas le bas du dos pour aller plus loin. Tu serres 1 seconde en fin de mouvement.', series:2, pres:'2 × 12-15', repos:'Repos 90 s'},
-      {nom:'Tractions', target:'Dos · posture. Le seul exo du haut du corps de la séance.', series:2, pres:'2 × 6-10', repos:'Repos 2 min'},
+      {nom:'Squat à la Smith', target:'Fessiers en position longue · Quadriceps · remplace le pendulum. Barre guidée, pieds un peu avancés devant la barre, largeur de hanches. Tu descends le plus bas possible sans que le bassin bascule en arrière : c\'est la profondeur qui étire le fessier. Garde 1 rep en réserve.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:15,
+        avant:{nom:'Pendulum squat', target:'Fessiers en position longue · Quadriceps.', series:2, pres:'2 × 8-12', repos:'Repos 2 min'}},
+      {nom:'Hip thrust', target:'Grand fessier · contraction maximale. Menton rentré, côtes basses, tu serres 1 seconde en haut sans cambrer le bas du dos. Machine Matrix.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:15},
+      {nom:'Fente bulgare buste penché (par jambe)', target:'Fessiers en position longue · le buste penché en avant à 45° déplace le travail du quadriceps vers le fessier. Grand pas. À la Smith si tu préfères, pour ne pas gérer l\'équilibre.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:15},
+      {nom:'Abducteurs (buste penché)', target:'Moyen fessier · c\'est LUI qui fait la largeur. Buste penché en avant, c\'est la version qui l\'étire le plus, elle va avec la séance position longue. Les séances 2 et 3 font buste droit et buste en arrière : on alterne les trois positions dans la semaine. Machine Matrix.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:15},
+      {nom:'Presse à cuisses (disques)', target:'Quadriceps · Fessiers · en fin de séance, quand les fessiers ont déjà travaillé. Pieds au milieu du plateau, largeur de hanches. Tu descends autant que tu peux sans que le bas du dos décolle du dossier, et tu remontes sans verrouiller les genoux. Sur machine, tu peux aller très près de l\'échec.', series:2, pres:'2 × 10-15', repos:'Repos 2 min', depuis:15,
+        avant:{nom:'Kickback fessier (par jambe)', target:'Grand fessier · isolation.', series:2, pres:'2 × 12-15', repos:'Repos 90 s'}},
+      {nom:'Tractions', target:'Dos · largeur et posture. Le seul exo du haut du corps de la séance. Tu pars bras tendus, épaules basses, et tu tires les coudes vers les hanches.', series:3, pres:'3 × 6-10', repos:'Repos 2 min', depuis:15},
     ]
   },
   'lower-b': {
     nom:'SÉANCE 2', couleur:'lower-a', tag:'Fessiers · largeur',
     exos:[
-      {nom:'Hip thrust', target:'Grand fessier · séance en reps plus hautes que la 1', series:3, pres:'3 × 12-15', repos:'Repos 2 min'},
-      {nom:'Leg curl assis', target:'Ischios · hanche fléchie, l\'ischio travaille en position étirée. Tu contrôles la remontée, tu ne laisses pas la charge retomber. Remplace l\'abduction debout depuis la semaine 8, à ta demande.', series:3, pres:'3 × 10-15', repos:'Repos 90 s',
-        depuis:8, avant:{nom:'Abduction debout (par jambe)', target:'Moyen fessier · sangle à la cheville, tu montes la jambe sur le côté sans pencher le buste. Amplitude complète, léger.', pres:'3 × 12-15', repos:'Repos 90 s'}},
-      {nom:'Step-up haut, buste penché (par jambe)', target:'Fessiers · banc haut, buste penché en avant. Tu pousses avec le talon de la jambe du haut, l\'autre ne fait qu\'effleurer le sol.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'},
-      {nom:'Abducteurs (buste penché)', target:'Moyen fessier · deuxième passage de la séance', series:3, pres:'3 × 10-15', repos:'Repos 90 s'},
-      {nom:'Leg extension unilatérale (buste penché en arrière)', target:'Quadriceps · entretien', series:2, pres:'2 × 12-15', repos:'Repos 90 s'},
-      {nom:'Rowing appui poitrine, coudes ouverts', target:'Milieu du dos · rhomboïdes · posture. Coudes ÉCARTÉS du corps, tu tires vers le sternum et tu serres les omoplates. Coudes serrés le long du corps, ce serait le grand dorsal : ce n\'est pas ce qu\'on cherche ici. Le seul exo du haut du corps de la séance.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'},
+      {nom:'Hip thrust', target:'Grand fessier · séance en reps plus hautes que la 1. Machine Matrix.', series:3, pres:'3 × 12-15', repos:'Repos 2 min', depuis:15},
+      {nom:'Leg curl assis', target:'Ischios · hanche fléchie, l\'ischio travaille en position étirée. Tu contrôles la remontée, tu ne laisses pas la charge retomber.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:15,
+        avant:{nom:'Leg curl assis', target:'Ischios · hanche fléchie.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:8, avant:{nom:'Abduction debout (par jambe)', target:'Moyen fessier · sangle à la cheville, tu montes la jambe sur le côté sans pencher le buste. Amplitude complète, léger.', pres:'3 × 12-15', repos:'Repos 90 s'}}},
+      {nom:'Presse assise (pile de poids)', target:'Quadriceps · remplace le step-up. Pieds au milieu du plateau, tu descends le plus bas possible en gardant le bas du dos collé au dossier. Ici tu peux aller très près de l\'échec.', series:2, pres:'2 × 10-15', repos:'Repos 2 min', depuis:15,
+        avant:{nom:'Step-up haut, buste penché (par jambe)', target:'Fessiers · banc haut, buste penché.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'}},
+      {nom:'Abducteurs assise, buste droit', target:'Moyen fessier · dos calé contre le dossier, à ta demande. Séance 1 buste penché, séance 3 buste en arrière : les trois positions ne chargent pas le muscle pareil. Machine Matrix.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:15,
+        avant:{nom:'Abducteurs (buste penché)', target:'Moyen fessier.', series:3, pres:'3 × 10-15', repos:'Repos 90 s'}},
+      {nom:'Leg extension unilatérale (buste penché en arrière)', target:'Quadriceps · une jambe à la fois, dossier incliné en arrière. La même charge sur les deux séries.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:15},
+      {nom:'Seated row, coudes ouverts', target:'Haut et milieu du dos · rhomboïdes · posture · remplace le rowing appui poitrine. Poitrine contre l\'appui, coudes ÉCARTÉS du corps, tu tires vers le sternum et tu serres les omoplates 1 seconde. Coudes serrés le long du corps, ce serait le grand dorsal : ce n\'est pas ce qu\'on cherche ici.', series:3, pres:'3 × 10-12', repos:'Repos 2 min', depuis:15,
+        avant:{nom:'Rowing appui poitrine, coudes ouverts', target:'Milieu du dos · rhomboïdes · posture.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'}},
     ]
   },
   'lower-c': {
     nom:'SÉANCE 3', couleur:'upper-b', tag:'Fessiers · contraction',
     exos:[
-      {nom:'Hip thrust', target:'Grand fessier · la charge la plus lourde des trois séances', series:2, pres:'2 × 8-12', repos:'Repos 2 min'},
-      {nom:'Hyperextension (bias fessier)', target:'Grand fessier · dos arrondi volontairement, menton rentré, tu montes uniquement par la hanche. Ce n\'est pas un exercice de lombaires.', series:2, pres:'2 × 12-15', repos:'Repos 90 s'},
-      {nom:'Soulevé de terre roumain', target:'Ischios et fessiers · genoux à peine fléchis et figés, tu pousses les fesses vers l\'arrière, la barre reste collée aux cuisses. Tu t\'arrêtes avant que le bas du dos s\'arrondisse. Si ta prise lâche avant tes jambes, prends des sangles. Remplace la version unilatérale depuis la semaine 8, à ta demande.', series:2, pres:'2 × 8-12', repos:'Repos 2 min',
-        depuis:8, avant:{nom:'Soulevé de terre roumain unilatéral (par jambe)', target:'Ischios en entretien + moyen et petit fessier. Une seule jambe au sol : le bassin doit rester horizontal, et c\'est ça qui fait travailler le côté de la hanche.', pres:'2 × 10-12', repos:'Repos 2 min'}},
-      {nom:'Abducteurs (buste penché)', target:'Moyen fessier · troisième passage de la semaine', series:3, pres:'3 × 10-15', repos:'Repos 90 s'},
-      {nom:'Fente inversée en déficit (par jambe)', target:'Fessiers en position longue · debout sur un step, tu recules la jambe vers le bas. L\'amplitude en plus va chercher le fessier étiré.', series:2, pres:'2 × 10-12', repos:'Repos 2 min'},
-      {nom:'Face pull', target:'Arrière d\'épaule · coiffe des rotateurs · posture. Le seul exo du haut du corps de la séance.', series:2, pres:'2 × 12-15', repos:'Repos 90 s'},
+      {nom:'Hip thrust', target:'Grand fessier · la charge la plus lourde des trois séances. Machine Matrix.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:14},
+      {nom:'Hyperextension (bias fessier)', target:'Grand fessier · dos arrondi volontairement, menton rentré, tu montes uniquement par la hanche. Ce n\'est pas un exercice de lombaires.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:14},
+      {nom:'Soulevé de terre roumain', target:'Ischios et fessiers · barre libre. Genoux à peine fléchis et figés, tu pousses les fesses vers l\'arrière, la barre reste collée aux cuisses. Tu t\'arrêtes avant que le bas du dos s\'arrondisse. Si ta prise lâche avant tes jambes, prends des sangles.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:14,
+        avant:{nom:'Soulevé de terre roumain', target:'Ischios et fessiers.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:8, avant:{nom:'Soulevé de terre roumain unilatéral (par jambe)', target:'Ischios en entretien + moyen et petit fessier. Une seule jambe au sol : le bassin doit rester horizontal, et c\'est ça qui fait travailler le côté de la hanche.', pres:'2 × 10-12', repos:'Repos 2 min'}}},
+      {nom:'Abducteurs assise, buste en arrière', target:'Moyen fessier · dos penché en arrière contre le dossier, ou les mains en appui derrière toi. C\'est la position où le muscle est le plus raccourci : elle va avec la séance contraction. Tu serres 1 seconde jambes ouvertes. Machine Matrix.', series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:15,
+        avant:{nom:'Abducteurs (buste penché)', target:'Moyen fessier · troisième passage de la semaine.', series:3, pres:'3 × 10-15', repos:'Repos 90 s'}},
+      {nom:'Fente inversée en déficit (par jambe)', target:'Fessiers en position longue · debout sur un step, tu recules la jambe vers le bas. L\'amplitude en plus va chercher le fessier étiré. À la Smith.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:14},
+      {nom:'Face pull', target:'Arrière d\'épaule · coiffe des rotateurs · posture. Le seul exo du haut du corps de la séance.', series:3, pres:'3 × 12-15', repos:'Repos 90 s', depuis:14},
     ]
   },
 };
@@ -442,7 +453,7 @@ function buildSessions(){
 
 function save(session,exoIdx,exoName,serie,field,value){
   localStorage.setItem(getKey(session,exoIdx,serie,field,currentWeek),value);
-  syncField(session,exoIdx,exoName,serie,field,value,currentWeek);
+  syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
   if(field==='kg') updatePR(session,exoIdx);
   updateWeekFills();
 }
@@ -519,7 +530,7 @@ function toggleCheck(session,exoIdx,serie){
   localStorage.setItem(key,cur?'0':'1');
   const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
   if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
-  const exoName=PROGRAMME[session].exos[exoIdx].nom;
+  const exoName=exoVu(session,exoIdx,currentWeek).nom;
   syncField(session,exoIdx,exoName,serie,'chk',cur?'0':'1',currentWeek);
   updateWeekFills();
 }
@@ -593,11 +604,17 @@ function updateWeekFills(){
 }
 
 /* Un exercice changé en cours de cycle garde son ancien nom sur les semaines d'avant :
-   les données de ces semaines restent lisibles sous le bon exercice. */
+   les données de ces semaines restent lisibles sous le bon exercice. « avant » peut
+   lui-même avoir un « depuis » et un « avant » (deux changements sur le même créneau). */
+function exoVu(sid,ei,w){
+  let v=PROGRAMME[sid].exos[ei];
+  while(v.depuis && w<v.depuis && v.avant) v=v.avant;
+  return v;
+}
 function majNomsSemaine(){
   SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
     if(!exo.depuis) return;
-    const v = currentWeek<exo.depuis ? exo.avant : exo;
+    const v = exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.textContent=t||''; };
     set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target);
     set(`pres-${sid}-e${ei}`,v.pres); set(`rep-${sid}-e${ei}`,v.repos);
@@ -608,7 +625,8 @@ function switchWeek(week){
   currentWeek=week;
   try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
   document.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelector(`.week-btn[data-week="${week}"]`).classList.add('active');
+  const wb=document.querySelector(`.week-btn[data-week="${week}"]`); wb.classList.add('active');
+  try{ wb.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
   SESSIONS.forEach(sid=>{
     const pill=document.getElementById(`pill-${sid}`); if(pill) pill.textContent=`Semaine ${week}`;
     const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
