@@ -679,10 +679,10 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 | Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
 |---|---|---|
 | Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
-| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Hyperextension (bias fessier) 2 × 12-15 |
+| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Kickback poulie 2 × 12-15 |
 | Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
 | Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
-| Back extension 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Back extension 2 × 12-15 |
+| Bird dog 2 × 8-10 | Hack squat pieds hauts 2 × 10-15 | Gainage dorsal au sol 2 × 30-60 s |
 | Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
 
 - **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
@@ -698,6 +698,12 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
   aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
   d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
   repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
+- **14/12, pas de banc à lombaires ni d'hyperextension dans sa salle** (Alexandre) : séance 1,
+  back extension → **bird dog** 2 × 8-10 par côté (tenue 5 s) ; séance 3, hyperextension →
+  **kickback à la poulie** jambe droite vers l'arrière (pré-fatigue avant le hip thrust), et
+  back extension isométrique → **gainage dorsal au sol tenu** 2 × 30-60 s (à 2 × 60 s : bras
+  tendus devant, repartir à 30 s ; `exception` dans l'appli). Les lignes ci-dessous sur la back
+  extension et l'hyperextension ne valent plus
 - **Back extension en fin de séance**, loin de l'échec (2 à 3 reps en réserve) : renforcement,
   pas performance. Hyperextension bias fessier (exercice fessiers) en séance 3
 - Grand fessier ~16 séries par semaine, 6 max par séance · ischios : leg curl + hyperextension
