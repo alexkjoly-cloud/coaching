@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarifs coaching présentiel</title>
+<meta name="description" content="Fiche de tarifs pour des séances de coaching sportif en salle : une séance à l'unité et trois packs de 5, 10 et 20 séances, avec le prix par séance, le total et l'économie réalisée. Page sombre à accents rouges, façon grille tarifaire ou carte de prix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--line:#262626;--ink:#f0ede8;--mut:#9a958e;--red:#e63232}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,6vw,72px))}
+.hero p.k{margin:0 0 6px;font-weight:500;opacity:.9}
+h1{font:400 clamp(48px,9vw,96px)/.95 'Bebas Neue',Impact,sans-serif;margin:0;letter-spacing:.01em}
+.hero .sub{margin:14px 0 0;font-size:18px;max-width:34em}
+.prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.c.top{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.c h2{margin:0;font-size:16px;font-weight:700}
+.c .badge{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px}
+.c .v{font:400 64px/1 'Bebas Neue',Impact,sans-serif;margin-top:6px}
+.c .v small{font:500 16px/1 'DM Sans',sans-serif;color:var(--mut);margin-left:4px}
+.c .t{color:var(--mut)}
+.c .eco{color:var(--ink);font-weight:700}
+.c .eco b{color:var(--red)}
+h3{font:400 34px/1.05 'Bebas Neue',Impact,sans-serif;margin:0 0 16px;letter-spacing:.01em}
+.bars{display:grid;gap:12px}
+.r{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:12px;align-items:center}
+.r .lab{font-weight:500}
+.r .tr{background:var(--line);border-radius:6px;height:26px;overflow:hidden}
+.r .f{height:100%;background:var(--red);border-radius:6px}
+.r .n{text-align:right;font-weight:700}
+.note{color:var(--mut);margin:18px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:480px){.r{grid-template-columns:6em 1fr 4em}}
+</style>
+
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <p class="k">Alexandre Joly · coaching en salle</p>
+  <h1>Tarifs des séances</h1>
+  <p class="sub">Plus tu prends de séances, moins chacune te coûte.</p>
+</div></header>
+
+<main>
+  <section class="band"><div class="wrap prix" id="prix"></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h3>Le prix d'une séance selon le pack</h3>
+    <div class="bars" id="bars"></div>
+  </div></section>
+</main>
+
+<footer class="band"><div class="wrap">© 2026 Alexandre Joly</div></footer>
+
+<script>
+{
+  const P=[
+    {n:1,p:50,nom:'À l\'unité'},
+    {n:5,p:40,nom:'Pack 5 séances'},
+    {n:10,p:35,nom:'Pack 10 séances'},
+    {n:20,p:30,nom:'Pack 20 séances',top:true},
+  ];
+  const e=x=>x.toLocaleString('fr-FR');
+  document.getElementById('prix').innerHTML=P.map(o=>{
+    const tot=o.n*o.p, eco=o.n*50-tot;
+    return `<div class="c${o.top?' top':''}">
+      ${o.top?'<span class="badge">Le meilleur prix</span>':''}
+      <h2>${o.nom}</h2>
+      <div class="v">${o.p} €<small>la séance</small></div>
+      <div class="t">${o.n>1?`${e(tot)} € les ${o.n} séances`:'Sans engagement'}</div>
+      ${eco?`<div class="eco">Tu économises <b>${e(eco)} €</b></div>`:''}
+    </div>`;
+  }).join('');
+  document.getElementById('bars').innerHTML=P.map(o=>`<div class="r"><span class="lab">${o.n===1?'1 séance':o.n+' séances'}</span><div class="tr"><div class="f" style="width:${o.p/50*100}%"></div></div><span class="n">${o.p} €</span></div>`).join('');
+}
+</script>
+</body>
+</html>
