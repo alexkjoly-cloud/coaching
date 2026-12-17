@@ -899,6 +899,13 @@ const BLOCS = [
     cible:"Haut des pecs · depuis S9 (11/12), banc au cran 4 au lieu du cran 5 : au cran 5 tu étais presque en développé militaire, donc surtout l'épaule, qui est déjà ton point fort. Le haut des pecs travaille le mieux entre 30 et 45°. Le cran 3 reste pour l'autre incliné. Barre vers le haut de la poitrine, coudes à environ 45° du buste, dos plat (trop cambrer te ramène à plat). Descente contrôlée, stop avant le verrouillage complet. Ton épaule : au-dessus de 3/10, tu arrêtes et tu le notes. Première fois à ce cran : RIR 2 pour trouver ta charge"};
   ta.sub=ta.sub.replace("Incliné haut","Incliné 40°");
   const m=ta.parClub.bron.modifie; m.exo8={reglage:"banc cran 4"}; delete m.exo3;
+  /* 17/12 : à Jean Macé, le tirage arc remplace le face pull (sa demande). Bron
+     garde le face pull. Nouvel identifiant exo10. */
+  const j=ta.exos.findIndex(x=>x.exo==="exo7"), fp=ta.exos[j];
+  ta.exos[j]={exo:"exo10", nom:"Tirage arc, arrière d'épaule", cible:"Arrière d'épaule · depuis S9 (17/12), à la place du face pull à Jean Macé : la machine que tu as testée à Appart Fitness. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos. Première fois : RIR 3 pour trouver ta charge, et note ton cran", pres:"2 × 10–15", presclass:fp.presclass, rpe:"RIR 2–3 · jamais à l'échec", repos:"2 min", series:2};
+  (ta.parClub.bron.remplace=ta.parClub.bron.remplace||{}).exo10=fp;
+  ta.sub=ta.sub.replace("Face pull","Tirage arc");
+  ta.parClub.bron.sub=(ta.parClub.bron.sub||ta.sub.replace("Tirage arc","Face pull"));
   BLOCS.push(b);
 })();
 
