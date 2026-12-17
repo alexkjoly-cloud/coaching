@@ -175,9 +175,10 @@ function consigne(v, f){
     return `Au poids du corps : essaie de faire une répétition de plus sur au moins une série.`;
   }
   if(v.etat==='monter'){
+    const ou = v.decide ? `sur tes ${v.decide} premières séries` : 'à chaque série';
     return v.chargeNum===0
-      ? `Tu as fait ${f.haut} à chaque série : <b>ajoute un peu de lest</b>, sur toutes tes séries.`
-      : `Tu as fait ${f.haut} à chaque série : <b>monte la charge</b> du plus petit cran possible, sur toutes tes séries.`;
+      ? `Tu as fait ${f.haut} ${ou} : <b>ajoute un peu de lest</b>, sur toutes tes séries.`
+      : `Tu as fait ${f.haut} ${ou} : <b>monte la charge</b> du plus petit cran possible, sur toutes tes séries.`;
   }
   if(v.etat==='unifier'){
     const c = v.conseil!==null && v.conseil!==undefined ? `<b>${fr(v.conseil)} kg</b>` : kg;
@@ -297,7 +298,7 @@ function demarrerAppli(){
       else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}${phraseCalage()}.</div>`;
       else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
     } else {
-      const v = Regle.verdict(d.series, f, exo.series);
+      const v = Regle.verdict(d.series, f, exo.series, {decide:exo.decide});   // decide : la 3e série est facultative
       // La ligne de l'appli montre déjà la semaine d'avant ; on ne répète que si elle est vide.
       if(!ref.textContent.trim() || d.w!==cw-1){
         html += `<div class="pg-l"><span class="pg-k">La dernière fois · semaine ${d.w}</span>${seriesAff(d.series)}</div>`;
@@ -327,7 +328,7 @@ function demarrerAppli(){
       const series = seriesDe(sid,ei,w);
       if(!series.some(s=>Regle.nombre(s.reps)!==null)) continue;
       const exo = vu(sid,ei,w);
-      out.push({w, series, v:Regle.verdict(series, Regle.fourchette(exo.pres), exo.series)});
+      out.push({w, series, v:Regle.verdict(series, Regle.fourchette(exo.pres), exo.series, {decide:exo.decide})});
     }
     for(let i=1;i<out.length;i++) out[i].t = Regle.transition(out[i-1].v, out[i].v);
     return out;
