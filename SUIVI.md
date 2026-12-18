@@ -735,6 +735,38 @@ bon). Méthode Alexandre, Hersovyac en lecture secondaire.
 exercices. Les lignes de séries suivent le maximum des versions (`maxSeries`), celles en trop
 sont cachées selon la semaine (`seriesVu`).
 
+### Julie · programme final (18/12) · méthode ultime
+
+**Demande d'Alexandre** : « Utilise la méthode ultime pour faire le programme final de Julie. Mets-le
+à jour à partir d'aujourd'hui. » **Séance 3 dès la S15** (pas encore faite cette semaine), séances 1
+et 2 dès la S16 (déjà faites en S15 à l'ancienne salle). Toutes ses consignes du 10/12 et du 14/12
+restent.
+
+| Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
+|---|---|---|
+| Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
+| Leg extension 2 × 12-15 | Leg curl couché 3 × 10-15 | Hyperextension (bias fessier) 2 × 12-15 |
+| Fente bulgare buste penché Smith **3 × 8-10** | Hack squat pieds hauts 2 × 10-12 | Hip thrust 2 × 10-12 |
+| Hip thrust **3 × 8-12** | Hip thrust 2 × 12-15 | **Step-up haut Smith buste penché 2 × 10-12** |
+| Back extension 2 × 12-15 | **Kickback diagonale poulie, en dernier** 2 × 12-15 | Back extension isométrique 2 × 30-60 s |
+| Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
+
+- **Comptage ultime** : grand fessier 6 séries par séance, ~18 par semaine ; abducteurs 9 directes.
+  Chaque séance a un exercice où le fessier s'étire (fente bulgare, hack squat, hyperextension) et un
+  où il se contracte (hip thrust)
+- **Séance 1 = la séance lourde** : fente bulgare et hip thrust passent à 3 séries (Jacks : la fente
+  plus lourde, 8-10 plutôt que 6-8 pour garder une séance peu nerveuse)
+- **Séance 3 = une jambe et l'équilibre** : le step-up haut remplace la fente inversée en déficit
+  (moins nerveux, et la fente est déjà en séance 1)
+- **Kickback en dernier exo fessier de la séance 2** (🟡 méthode ultime : jamais à la place d'un
+  exercice qui étire)
+- **Leg curl couché à la place du leg curl assis** : sa note de S15 (elle a déjà basculé sur la
+  machine couchée)
+- **Hip thrust** : 3 s tenues en haut sur la dernière rep ; pieds plus loin si les cuisses brûlent
+- **Abducteurs gardés en premier**, alors que la méthode ultime les met en fin de séance : la
+  largeur est la priorité et l'isolation passe avant les polyarticulaires (consigne d'Alexandre).
+  L'ordre change la force, pas la croissance. À trancher par Alexandre
+
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
 **6 séances en deux semaines, dans l'ordre A, B, C**, avec un jour de repos entre deux
