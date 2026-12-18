@@ -31,6 +31,8 @@ const CLIENTS = {
   // unifier:'legere' : quand ses charges diffèrent d'une série à l'autre, la référence est la plus légère (07/12).
   // 10/12 : 3 full body A, B, C à la suite, 2 par semaine au minimum, 3 quand il peut.
   alexis:         {nom:'Alexis',   appli:'suivi_alexis.html', bilan:true, rotation:true, seancesSemaine:2},
+  // 18/12 : séances en salle avec Alexandre, deux full body A et B à la suite. Pas de bilan, pas de diète (16 ans).
+  zayneb:         {nom:'Zayneb',   appli:'suivi_zayneb.html', bilan:false, rotation:true, seancesSemaine:3},
   philippe:       {nom:'Philippe', appli:'suivi_philippe.html', bilan:false, reposDefaut:120, rotation:true, unifier:'legere'},
   julie:          {nom:'Julie',    appli:'suivi_julie.html',  bilan:false, seancesSemaine:3},
   jean:           {nom:'Jean',     appli:'suivi_jean.html',   bilan:true},
