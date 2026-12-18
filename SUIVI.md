@@ -765,7 +765,7 @@ restent.
 - **Hip thrust** : 3 s tenues en haut sur la dernière rep ; pieds plus loin si les cuisses brûlent
 - **Abducteurs gardés en premier**, alors que la méthode ultime les met en fin de séance : la
   largeur est la priorité et l'isolation passe avant les polyarticulaires (consigne d'Alexandre).
-  L'ordre change la force, pas la croissance. À trancher par Alexandre
+  L'ordre change la force, pas la croissance. **Validé par Alexandre le 18/12 : abducteurs en premier**
 
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
