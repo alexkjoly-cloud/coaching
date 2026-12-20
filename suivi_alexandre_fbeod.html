@@ -911,18 +911,19 @@ const BLOCS = [
   ta.parClub.bron.sub=(ta.parClub.bron.sub||ta.sub.replace("Tirage arc","Face pull"));
   /* 20/12 : Membres A à Bron allégé, à sa demande (« elle me détruit nerveusement,
      je n'arrive pas à la finir »). Hip thrust en premier (3 séries), plus
-     d'hyperextensions, leg curls à 2 + 2, bras à 2. 15 séries au lieu de 19.
+     d'hyperextensions, leg curls à 2 + 2. Les bras restent à 3 (sa demande).
+     17 séries au lieu de 19.
      S9 n'avait pas encore de Membres A noté : rien n'est réécrit. */
   const MA=b.sessions.membresA, B=MA.parClub.bron, lc=MA.exos.find(x=>x.exo==="exo1");
   const ht={...B.remplace.exo4, series:3, pres:"3 × 6–10",
-    cible:"Fessiers · EN PREMIER à Bron depuis S9 (20/12) : c'est l'exo qui te coûte le plus nerveusement, tu le fais frais. 3 séries, et plus d'hyperextensions après : la séance passe de 19 à 15 séries pour que tu la finisses. Pieds un peu plus loin si tu le sens dans les quadriceps, tibias verticaux en haut, bassin basculé vers l'arrière, menton rentré"};
+    cible:"Fessiers · EN PREMIER à Bron depuis S9 (20/12) : c'est l'exo qui te coûte le plus nerveusement, tu le fais frais. 3 séries, et plus d'hyperextensions après : la séance passe de 19 à 17 séries pour que tu la finisses. Pieds un peu plus loin si tu le sens dans les quadriceps, tibias verticaux en haut, bassin basculé vers l'arrière, menton rentré"};
   B.remplace={exo1:ht};
   B.insere={exo1:[{...lc, reglage:undefined, series:2, pres:"2 × 6–10", cible:"Ischio-jambiers · 2 séries à Bron depuis S9 (20/12), au lieu de 3 : avec le leg curl assis, ça fait 4 séries de leg curl dans la séance, et tes ischios rattrapent leur retard. "+lc.cible.replace(/^[^·]*· /,"")}]};
   B.retire=["exo4","exo5"];
-  B.modifie={exo2:{series:2, pres:"2 × 6–10"}, exo6:{series:2, pres:"2 × 6–10"}, exo7:{series:2, pres:"2 × 6–10"}};
+  B.modifie={exo2:{series:2, pres:"2 × 6–10"}};
   B.sub="Hip thrust · Leg curl allongé · Leg curl assis · Leg extension · Triceps overhead · Curl marteau · Mollets";
-  B.ici="À Bron, séance focus fessiers, allégée depuis S9 : hip thrust en premier, puis 2 leg curls à 2 séries, leg extension, et les bras à 2 séries. Plus d'hyperextensions. 15 séries au lieu de 19. Tes charges ici sont notées à part.";
-  b.note+=" Depuis S9 : Membres A à Bron allégé (15 séries, hip thrust en premier).";
+  B.ici="À Bron, séance focus fessiers, allégée depuis S9 : hip thrust en premier, puis 2 leg curls à 2 séries, leg extension, puis les bras. Plus d'hyperextensions. 17 séries au lieu de 19. Tes charges ici sont notées à part.";
+  b.note+=" Depuis S9 : Membres A à Bron allégé (17 séries, hip thrust en premier).";
   BLOCS.push(b);
 })();
 
