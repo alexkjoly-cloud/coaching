@@ -317,7 +317,7 @@
   <span class="diete-sec">Tes séances</span>
   <div class="diete-intro">
     <b>Deux full body, A et B</b>, que tu fais à la suite : A, B, A, B… 3 séances par semaine, 4 si tu as le temps et l'envie, avec au moins un jour de repos de temps en temps.<br>
-    Chaque séance travaille le haut et le bas du corps, avec un exercice d'abdos à la fin. Comptes 1 h à 1 h 15.<br>
+    Chaque séance travaille le haut et le bas du corps, avec un exercice d'abdos à la fin. Compte 1 h 15 à 1 h 30.<br>
     Surtout des machines : simples à apprendre, sûres, et elles te laissent pousser fort sans avoir peur.
   </div>
 
@@ -338,7 +338,7 @@
   <span class="diete-sec">Comment on progresse : la double progression</span>
   <div class="diete-intro">
     Chaque exercice a une fourchette, par exemple 8 à 12 répétitions. Tu gardes la même charge tant que tu n'as pas atteint le <b>haut de la fourchette sur toutes tes séries</b>.<br>
-    12 et 10 : tu restes à cette charge. 12 et 12 : la fois d'après, tu montes d'un petit cran et tu repars vers 8. C'est le signe que ça a marché.<br>
+    12, 12 et 10 : tu restes à cette charge. 12, 12 et 12 : la fois d'après, tu montes d'un petit cran et tu repars vers 8. C'est le signe que ça a marché.<br>
     <b>La 1re fois sur chaque exercice, on cherche ta charge</b> : celle qui te fait atteindre la fourchette en gardant 1 ou 2 reps en réserve.<br>
     Sous chaque exercice, l'appli te dit ce que tu as fait la dernière fois et ce qu'il faut viser. Le bouton <b>Courbe</b> montre ta progression.
   </div>
@@ -719,9 +719,9 @@ const K = cle => CLIENT_ID + '-' + cle;
    séances connus). Les onglets des séances restent cachés et « Séances » montre la page
    « Ton programme arrive ». Le programme est quand même déclaré plus bas : l'outil de bilan
    et l'espace coach le relisent. Passer à true le jour où il est validé. */
-/* Débutante, séances avec Alexandre : la 1re fois sur un exo, les 2 séries à 1 ou 2 reps de
+/* Débutante, séances avec Alexandre : la 1re fois sur un exo, les 3 séries à 1 ou 2 reps de
    l'échec, technique propre. Lu par commun/plus.js pour la 1re fois sur un exo. */
-const CALAGE_RESERVE = "les 2 séries en t'arrêtant à 1 ou 2 reps de l'échec, technique propre";
+const CALAGE_RESERVE = "les 3 séries en t'arrêtant à 1 ou 2 reps de l'échec, technique propre";
 const PROGRAMME_PRET = true;
 /* DEBUT : le lundi de sa semaine 1 (« 2026-12-14 »). Tant qu'il est vide, la semaine se choisit
    à la main en haut ; une fois rempli, l'appli ouvre la semaine du jour toute seule. */
@@ -729,8 +729,8 @@ const DEBUT = '2026-12-15';   // 1re séance le dimanche 21/12, semaine 1
 
 /* Deux full body à la suite, sans jour fixe : A, B, puis A. Séances avec Alexandre en salle,
    notées par lui. Objectif : physique athlétique, abdos visibles, bras dessinés, silhouette en X
-   (épaules, dos et fessiers plus développés). Débutante : machines et Smith, 2 séries par exo.
-   Volume d'un tour A + B : 32 séries. Fessiers 6 (grand fessier 4 : hip thrust, hyperextension ;
+   (épaules, dos et fessiers plus développés). Débutante : machines et Smith, 3 séries par exo depuis le 20/12 (2 au départ).
+   Volume d'un tour A + B (comptes à 2 séries, à multiplier par 1,5 avec les 3 séries : 48) : 32 séries. Fessiers 6 (grand fessier 4 : hip thrust, hyperextension ;
    côté 2 : abducteurs) + presse 2 · grand dorsal 4 · haut du dos 2 · pecs 2 · épaules 4 (latéral 2,
    développé 2) · biceps 2 · triceps 2 · ischios 2 · abdos 4. À 3 séances par semaine, chaque
    séance revient 1 à 2 fois : 12 à 15 séries par semaine sur les fessiers et le dos. */
@@ -739,27 +739,27 @@ const PROGRAMME = {
   'fullA': {
     nom:'SÉANCE A', couleur:'ua', tag:'Full body · Fessiers · Dos · Épaules · Abdos',
     exos:[
-      {nom:'Hip thrust (machine ou Smith)', series:2, target:"Grand fessier · RIR 1-2 · 2 min 30 · Haut du dos calé sur le banc, pieds à largeur de bassin. Tu pousses dans les talons, menton rentré, et tu serres les fessiers une seconde en haut sans cambrer le bas du dos", pres:'2 × 8-12', repos:'2,5 min'},
-      {nom:'Tirage vertical prise neutre', series:2, target:"Grand dorsal · RIR 1-2 · 2 min · Cuisses calées sous les boudins. Tu pars bras tendus, tu tires les coudes vers les hanches, poitrine vers la poignée, sans te balancer", pres:'2 × 8-12', repos:'2 min'},
-      {nom:'Presse à cuisses, pieds hauts', series:2, target:"Fessiers et quadriceps · RIR 1-2 · 2 min 30 · Pieds en haut de la plateforme, largeur de bassin. Tu descends aussi bas que possible sans que le bas du dos décolle, et tu pousses dans les talons", pres:'2 × 10-15', repos:'2,5 min'},
-      {nom:'Développé assis à la machine', series:2, target:"Pectoraux · RIR 1-2 · 2 min · Dos collé au dossier, omoplates serrées. Tu pousses sans décoller les épaules et tu reviens jusqu'à sentir l'étirement dans les pecs", pres:'2 × 8-12', repos:'2 min'},
-      {nom:'Rowing assis à la poulie, prise serrée', series:2, target:"Grand dorsal et haut du dos · RIR 1-2 · 2 min · Poignée en V, buste droit. Tu tires vers le nombril, coudes près du corps, et tu laisses les bras s'allonger devant à chaque rep", pres:'2 × 10-12', repos:'2 min'},
-      {nom:'Élévations latérales à la poulie ou à la machine', series:2, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes le coude sur le côté jusqu'à l'horizontale, sans hausser l'épaule ni donner d'élan", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Abducteurs à la machine', series:2, target:"Moyen fessier (fessiers du côté) · RIR 1 · 1 min 30 · Buste penché en avant, mains sur les poignées. Tu ouvres jusqu'au bout, une seconde jambes ouvertes, et tu reviens lentement", pres:'2 × 12-20', repos:'1,5 min'},
-      {nom:'Crunch à la poulie haute', series:2, target:"Abdos · RIR 1 · 1 min 30 · À genoux face à la poulie, corde derrière la tête. Tu enroules le buste vers le bassin, les hanches ne bougent pas", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Hip thrust (machine ou Smith)', series:3, target:"Grand fessier · RIR 1-2 · 2 min 30 · Haut du dos calé sur le banc, pieds à largeur de bassin. Tu pousses dans les talons, menton rentré, et tu serres les fessiers une seconde en haut sans cambrer le bas du dos", pres:'3 × 8-12', repos:'2,5 min'},
+      {nom:'Tirage vertical prise neutre', series:3, target:"Grand dorsal · RIR 1-2 · 2 min · Cuisses calées sous les boudins. Tu pars bras tendus, tu tires les coudes vers les hanches, poitrine vers la poignée, sans te balancer", pres:'3 × 8-12', repos:'2 min'},
+      {nom:'Presse à cuisses, pieds hauts', series:3, target:"Fessiers et quadriceps · RIR 1-2 · 2 min 30 · Pieds en haut de la plateforme, largeur de bassin. Tu descends aussi bas que possible sans que le bas du dos décolle, et tu pousses dans les talons", pres:'3 × 10-15', repos:'2,5 min'},
+      {nom:'Développé assis à la machine', series:3, target:"Pectoraux · RIR 1-2 · 2 min · Dos collé au dossier, omoplates serrées. Tu pousses sans décoller les épaules et tu reviens jusqu'à sentir l'étirement dans les pecs", pres:'3 × 8-12', repos:'2 min'},
+      {nom:'Rowing assis à la poulie, prise serrée', series:3, target:"Grand dorsal et haut du dos · RIR 1-2 · 2 min · Poignée en V, buste droit. Tu tires vers le nombril, coudes près du corps, et tu laisses les bras s'allonger devant à chaque rep", pres:'3 × 10-12', repos:'2 min'},
+      {nom:'Élévations latérales à la poulie ou à la machine', series:3, target:"Deltoïde latéral · RIR 1 · 1 min 30 · Léger. Tu montes le coude sur le côté jusqu'à l'horizontale, sans hausser l'épaule ni donner d'élan", pres:'3 × 12-20', repos:'1,5 min'},
+      {nom:'Abducteurs à la machine', series:3, target:"Moyen fessier (fessiers du côté) · RIR 1 · 1 min 30 · Buste penché en avant, mains sur les poignées. Tu ouvres jusqu'au bout, une seconde jambes ouvertes, et tu reviens lentement", pres:'3 × 12-20', repos:'1,5 min'},
+      {nom:'Crunch à la poulie haute', series:3, target:"Abdos · RIR 1 · 1 min 30 · À genoux face à la poulie, corde derrière la tête. Tu enroules le buste vers le bassin, les hanches ne bougent pas", pres:'3 × 10-15', repos:'1,5 min'},
     ]
   },
   'fullB': {
     nom:'SÉANCE B', couleur:'ub', tag:'Full body · Fessiers · Épaules · Bras · Abdos',
     exos:[
-      {nom:'Hyperextension, version fessiers', series:2, target:"Grand fessier · RIR 1-2 · 2 min · Le boudin sous le bassin, dos légèrement arrondi, pieds tournés vers l'extérieur. Tu remontes en serrant les fessiers, sans cambrer en haut", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Développé épaules à la machine', series:2, target:"Épaules · RIR 1-2 · 2 min · Dos collé au dossier. Tu pousses jusqu'en haut sans verrouiller, et tu redescends jusqu'à hauteur du menton", pres:'2 × 8-12', repos:'2 min'},
-      {nom:'Tirage vertical prise large', series:2, target:"Grand dorsal · RIR 1-2 · 2 min · Prise un peu plus large que les épaules. Tu tires la barre vers le haut de la poitrine, coudes vers le bas, sans te balancer", pres:'2 × 8-12', repos:'2 min'},
-      {nom:'Leg curl assis', series:2, target:"Ischios · RIR 1 · 2 min · Bassin calé contre le dossier, le boudin juste au-dessus des chevilles. Tu plies à fond et tu contrôles la remontée", pres:'2 × 10-15', repos:'2 min'},
-      {nom:'Rowing machine appui poitrine, coudes ouverts', series:2, target:"Haut du dos et arrière d'épaule · RIR 1-2 · 2 min · Poitrine contre l'appui, prise large. Tu tires les coudes en arrière et vers l'extérieur, et tu serres les omoplates", pres:'2 × 10-12', repos:'2 min'},
-      {nom:'Curl biceps à la poulie basse', series:2, target:"Biceps · RIR 1 · 1 min 30 · Coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu'à bras tendus", pres:'2 × 10-15', repos:'1,5 min'},
-      {nom:'Extension triceps à la poulie haute', series:2, target:"Triceps · RIR 1 · 1 min 30 · Corde ou barre, coudes collés au corps et fixes : seuls les avant-bras bougent. Tu tends à fond à chaque rep", pres:'2 × 10-15', repos:'1,5 min'},
-      {nom:'Relevé de jambes à la chaise romaine', series:2, target:"Abdos · RIR 1 · 1 min 30 · Avant-bras calés, dos collé au dossier. Tu montes les genoux vers la poitrine en enroulant le bassin, sans élan, et tu redescends lentement", pres:'2 × 10-15', repos:'1,5 min'},
+      {nom:'Hyperextension, version fessiers', series:3, target:"Grand fessier · RIR 1-2 · 2 min · Le boudin sous le bassin, dos légèrement arrondi, pieds tournés vers l'extérieur. Tu remontes en serrant les fessiers, sans cambrer en haut", pres:'3 × 10-15', repos:'2 min'},
+      {nom:'Développé épaules à la machine', series:3, target:"Épaules · RIR 1-2 · 2 min · Dos collé au dossier. Tu pousses jusqu'en haut sans verrouiller, et tu redescends jusqu'à hauteur du menton", pres:'3 × 8-12', repos:'2 min'},
+      {nom:'Tirage vertical prise large', series:3, target:"Grand dorsal · RIR 1-2 · 2 min · Prise un peu plus large que les épaules. Tu tires la barre vers le haut de la poitrine, coudes vers le bas, sans te balancer", pres:'3 × 8-12', repos:'2 min'},
+      {nom:'Leg curl assis', series:3, target:"Ischios · RIR 1 · 2 min · Bassin calé contre le dossier, le boudin juste au-dessus des chevilles. Tu plies à fond et tu contrôles la remontée", pres:'3 × 10-15', repos:'2 min'},
+      {nom:'Rowing machine appui poitrine, coudes ouverts', series:3, target:"Haut du dos et arrière d'épaule · RIR 1-2 · 2 min · Poitrine contre l'appui, prise large. Tu tires les coudes en arrière et vers l'extérieur, et tu serres les omoplates", pres:'3 × 10-12', repos:'2 min'},
+      {nom:'Curl biceps à la poulie basse', series:3, target:"Biceps · RIR 1 · 1 min 30 · Coudes collés au corps. Tu montes sans balancer le buste et tu redescends jusqu'à bras tendus", pres:'3 × 10-15', repos:'1,5 min'},
+      {nom:'Extension triceps à la poulie haute', series:3, target:"Triceps · RIR 1 · 1 min 30 · Corde ou barre, coudes collés au corps et fixes : seuls les avant-bras bougent. Tu tends à fond à chaque rep", pres:'3 × 10-15', repos:'1,5 min'},
+      {nom:'Relevé de jambes à la chaise romaine', series:3, target:"Abdos · RIR 1 · 1 min 30 · Avant-bras calés, dos collé au dossier. Tu montes les genoux vers la poitrine en enroulant le bassin, sans élan, et tu redescends lentement", pres:'3 × 10-15', repos:'1,5 min'},
     ]
   },
 };
@@ -847,9 +847,9 @@ function buildSessions(){
       <div class="session-header">
         <div class="session-tag tag-${s.couleur}">${s.tag}</div>
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
-        <div class="session-sub">${ordreExos(sid).length} exercices · 2 séries chacun · 1 h à 1 h 15</div>
+        <div class="session-sub">${ordreExos(sid).length} exercices · 3 séries chacun · 1 h 15 à 1 h 30</div>
       </div>
-      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 2 séries, <b>chacune à 1 ou 2 reps de l'échec</b>, technique propre. Tu montes la charge quand <b>tes 2 séries touchent le haut de la fourchette</b>. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
+      <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis tes 3 séries, <b>chacune à 1 ou 2 reps de l'échec</b>, technique propre. Tu montes la charge quand <b>tes 3 séries touchent le haut de la fourchette</b>. Les repos se prennent en entier. Le détail est dans <b>Consignes</b>.</div>`;
     ordreExos(sid).forEach((ei,pos)=>{
       const exo=s.exos[ei];
       html+=`<div class="exo-card" id="card-${sid}-e${ei}">
