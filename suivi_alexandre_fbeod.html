@@ -902,7 +902,7 @@ const BLOCS = [
   /* 17/12 : à Jean Macé, le tirage arc remplace le face pull (sa demande). Bron
      garde le face pull. Nouvel identifiant exo10. */
   const j=ta.exos.findIndex(x=>x.exo==="exo7"), fp=ta.exos[j];
-  ta.exos[j]={exo:"exo10", nom:"Tirage arc, arrière d'épaule", cible:"Arrière d'épaule · depuis S9 (17/12), à la place du face pull à Jean Macé : la machine que tu as testée à Appart Fitness. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos. Première fois : RIR 3 pour trouver ta charge, et note ton cran", pres:"2 × 10–15", presclass:fp.presclass, rpe:"RIR 2–3 · jamais à l'échec", repos:"2 min", series:2};
+  ta.exos[j]={exo:"exo10", nom:"Tirage arc, arrière d'épaule", cible:"Arrière d'épaule · depuis S9 (17/12), à la place du face pull à Jean Macé : la machine que tu as testée à Appart Fitness. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos. Première fois : RIR 3 pour trouver ta charge, et note ton cran", pres:"2 × 10–15", presclass:fp.presclass, rpe:"RIR 2–3 · jamais à l'échec", repos:"2 min", series:2, reglage:"cran 4 visible"};
   (ta.parClub.bron.remplace=ta.parClub.bron.remplace||{}).exo10=fp;
   ta.sub=ta.sub.replace("Face pull","Tirage arc");
   ta.parClub.bron.sub=(ta.parClub.bron.sub||ta.sub.replace("Tirage arc","Face pull"));
