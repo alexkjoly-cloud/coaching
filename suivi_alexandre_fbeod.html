@@ -69,6 +69,9 @@
   .s-dot { width:8px; height:8px; border-radius:50%; background:var(--sep); margin:0 auto; transition:background 0.2s; }
   .s-dot.done { background:var(--green); }
   .s-dot.partial { background:var(--orange); }
+  .s-club { font-size:9.5px; font-weight:600; color:var(--text2); margin-top:4px; min-height:11px; line-height:1.15; }
+  .tab.club-btn.a-series::after { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--green); margin-left:6px; vertical-align:middle; }
+  .tab.club-btn.active-club.a-series::after { background:#fff; }
 
   .bandeau { margin:10px 0 0; padding:11px 14px; background:var(--card2,#f7f4ef); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:6px; font-size:12.5px; line-height:1.55; }
   .bandeau.derniere { border-left-color:#c0392b; }
@@ -1127,7 +1130,7 @@ function buildChrome(){
   const bar=document.getElementById('summary-bar');
   bar.innerHTML = SESSIONS.map(s=>{
     const t=BLOC.sessions[s].titre;
-    return `<div class="summary-cell" id="cell-${s}" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div></div>`;
+    return `<div class="summary-cell" id="cell-${s}" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div><div class="s-club" id="sclub-${s}"></div></div>`;
   }).join('');
   const tabs=document.getElementById('tabs');
   [...tabs.querySelectorAll('.tab')].forEach(t=>{ if(t.id!=='tab-bilan' && t.id!=='tab-corp') t.remove(); });
@@ -1572,7 +1575,10 @@ function updateDots(){
     });
     const dot=document.getElementById(`dot-${base}`);
     if(dot) dot.className='s-dot'+(p.checked===p.total&&p.total>0?' done':p.checked>0?' partial':'');
+    const sc=document.getElementById(`sclub-${base}`);
+    if(sc) sc.textContent=clubsNotes(base,currentWeek).map(c=>CLUB_COURT[c]||c).join(' + ');
   });
+  if(SESSIONS.includes(_ongletActif)) majClubs(_ongletActif);
   TOUS_IDS.forEach(session=>{
     const{total,checked}=getProgress(session);
     const bar=document.getElementById(`prog-${session}`);
@@ -1620,6 +1626,8 @@ function switchWeek(week){
   });
   buildChrome();
   loadAll();
+  const surPage=['bilan','corp'].some(p=>document.getElementById('session-'+p)?.classList.contains('visible'));
+  if(!surPage) switchTab(_ongletActif);
 }
 
 /* Le club choisi vaut pour la journée : le lendemain, chaque séance revient
@@ -1629,13 +1637,42 @@ function clubDuJour(){
   try{ const o=JSON.parse(localStorage.getItem(CLIENT_ID+'-club')||'null'); if(o && o.d===aujourdhui()) return o.c; }catch(e){}
   return null;
 }
+/* 20/12 : une séance s'ouvre sur le club où elle a déjà des séries cette
+   semaine-là, pour ne plus tomber sur un club vide et croire qu'elle n'a pas
+   été faite. Un club choisi à la main pour cette séance et cette semaine passe
+   avant (une séance coupée en deux clubs, par exemple). */
+const CLUB_COURT={bron:'Bron', jm:'J. Macé', brot:'Brotteaux', af:'Appart'};
+const _choixClub={};
+function aDesSeries(sid, w){
+  const conf=CONFIG[sid]; if(!conf) return false;
+  for(const [exo,n] of Object.entries(conf)) for(let s=1;s<=n;s++){
+    if((localStorage.getItem(getKey(sid,exo,s,'kg',w))||'')!=='') return true;
+    if((localStorage.getItem(getKey(sid,exo,s,'reps',w))||'')!=='') return true;
+    if(localStorage.getItem(getKey(sid,exo,s,'chk',w))==='1') return true;
+  }
+  return false;
+}
+function clubsNotes(base, w){
+  const def=BLOC.sessions[base]; if(!def || !def.club) return [];
+  return CLUBS.map(([c])=>c).filter(c=>aDesSeries(c===def.club?base:`${base}_${c}`, w));
+}
 function idAffiche(base){
   const def=BLOC.sessions[base]; if(!def || !def.club) return base;
-  const c=clubDuJour()||def.club;
+  let c=_choixClub[base+'|'+currentWeek];
+  if(!c){
+    c=clubDuJour()||def.club;
+    const notes=clubsNotes(base,currentWeek);
+    if(notes.length && !notes.includes(c)) c=notes[0];
+  }
   return c===def.club ? base : `${base}_${c}`;
+}
+function majClubs(base){
+  const notes=clubsNotes(base,currentWeek);
+  CLUBS.forEach(([c])=>{ const b=document.getElementById('club-'+c); if(b) b.classList.toggle('a-series', notes.includes(c)); });
 }
 function choisirClub(c){
   try{ localStorage.setItem(CLIENT_ID+'-club', JSON.stringify({c, d:aujourdhui()})); }catch(e){}
+  _choixClub[_ongletActif+'|'+currentWeek]=c;
   switchTab(_ongletActif);
 }
 function switchTab(id){
@@ -1652,7 +1689,7 @@ function switchTab(id){
   document.getElementById(`session-${vue}`).classList.add('visible');
   const t=document.getElementById(`tab-${base}`); if(t) t.className=`tab active-${base}`;
   document.querySelectorAll('.summary-cell').forEach(c=>c.classList.toggle('actif', c.id===`cell-${base}`));
-  if(!page){ const cb=document.getElementById('club-'+BLOC.sessions[vue].club); if(cb) cb.classList.add('active-club'); }
+  if(!page){ const cb=document.getElementById('club-'+BLOC.sessions[vue].club); if(cb) cb.classList.add('active-club'); majClubs(base); }
   document.getElementById('week-selector').style.display='flex';
   window.scrollTo(0,0);
 }
