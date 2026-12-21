@@ -785,6 +785,16 @@ restent.
     séance S16 notée au moment du changement) ; le 7e créneau (tractions) n'existe pas avant la S16
   - **Séance 2 : hip thrust avant le RDL** (abducteurs, leg curl couché, hip thrust, RDL, kickback,
     seated row) : le RDL arrive encore plus pré-fatigué, donc plus léger
+- **21/12, troisième retouche (Alexandre), dès la S16 : le leg extension quitte la séance 1** (elle a
+  déjà fente bulgare et hack squat). Il va en **séance 3, juste avant le step-up** plutôt qu'en séance 2 :
+  il pré-fatigue la cuisse (sa règle), donc le step-up se fait plus léger et plus fessier, ce qu'il
+  voulait pour le réessayer ; la séance 2 reste celle de l'arrière de la cuisse (leg curl, RDL), où il
+  ne servirait à aucun polyarticulaire. Même volume de quadriceps sur la semaine
+  - Séance 1 : abducteurs 3 · hip thrust 2 · fente bulgare 2 · hack squat 2 · back extension 2 · tractions 3
+  - Séance 3 : abducteurs 3 · hyperextension 2 · hip thrust 2 · **leg extension 2 × 12-15** · step-up 2 ·
+    back extension isométrique 2 · face pull 3
+  - Dans l'appli, la séance 3 passe à 7 créneaux ; la tenue de back extension et le face pull ont
+    `depuis:16` pour garder lisible la S15 déjà notée : leur comparaison repart en S16
   - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
     `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
 
