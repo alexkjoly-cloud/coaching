@@ -248,29 +248,40 @@ function demarrerAppli(){
   /* ---------- Styles (couleurs de l'appli) ---------- */
   const st = document.createElement('style');
   st.textContent = `
-  .plus-guide{margin:0 14px 8px;padding:7px 10px;border-left:2px solid var(--muted2,#333);background:rgba(240,237,232,0.025);border-radius:0 3px 3px 0;font-size:11px;line-height:1.45;color:var(--white,#f0ede8)}
-  .plus-guide .pg-k{display:block;font-size:8.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted,#777);margin-bottom:1px}
-  .plus-guide .pg-l + .pg-l{margin-top:5px}
-  .plus-guide b{font-weight:500;color:var(--white,#f0ede8)}
-  .plus-guide.up{border-left-color:var(--green,#3eb87a)}
+  /* Lisible d'un coup d'œil entre deux séries : 13,5 px, étiquettes à 12 px, gris assez clair sur le noir.
+     Les couleurs de texte secondaire sont fixées ici : le --muted de certaines applis est trop pâle pour du texte utile. */
+  .plus-guide{margin:0 14px 10px;padding:9px 12px;border-left:3px solid rgba(240,237,232,0.28);background:rgba(240,237,232,0.04);border-radius:0 4px 4px 0;font-size:13.5px;line-height:1.45;color:var(--white,#f0ede8)}
+  .plus-guide .pg-k{display:block;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(240,237,232,0.66);margin-bottom:2px}
+  .plus-guide .pg-l + .pg-l{margin-top:7px}
+  .plus-guide b{font-weight:700;color:var(--white,#f0ede8)}
+  .plus-guide.up{border-left-color:var(--green,#3eb87a);background:rgba(62,184,122,0.07)}
   .plus-guide.up .pg-obj .pg-k{color:var(--green,#3eb87a)}
-  .plus-guide.warn{border-left-color:var(--gold,#c9a84c)}
+  .plus-guide.warn{border-left-color:var(--gold,#c9a84c);background:rgba(201,168,76,0.06)}
   .plus-guide.warn .pg-obj .pg-k{color:var(--gold,#c9a84c)}
-  .plus-chip{display:inline-block;margin-top:6px;margin-left:4px;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px;background:rgba(240,237,232,0.05);color:var(--white,#f0ede8);border:1px solid var(--border,#1e1e1e);cursor:pointer}
+  .plus-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin-top:6px;margin-left:4px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:rgba(240,237,232,0.07);color:var(--white,#f0ede8);border:1px solid rgba(240,237,232,0.18);cursor:pointer;touch-action:manipulation}
+  .plus-chip::after{content:'';position:absolute;inset:-6px -3px}   /* zone de toucher portée à 44 px sans grossir le bouton */
   .plus-chip:active{transform:scale(0.94)}
-  .plus-voile{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;justify-content:center}
-  .plus-feuille{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--dark,#111);border-top:1px solid var(--border,#1e1e1e);border-radius:10px 10px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));color:var(--white,#f0ede8);font-family:'DM Sans',sans-serif}
-  .plus-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-  .plus-sur{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--red,#e63232)}
-  .plus-titre{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em;line-height:1.1}
-  .plus-fermer{background:none;border:1px solid var(--border,#1e1e1e);color:var(--white,#f0ede8);border-radius:50%;width:32px;height:32px;font-size:18px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .plus-chip:focus-visible,.plus-fermer:focus-visible,.plus-bas:focus-visible{outline:2px solid var(--red,#e63232);outline-offset:2px}
+  .plus-voile{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.7);display:flex;align-items:flex-end;justify-content:center;animation:plus-fondu .18s ease-out}
+  .plus-feuille{width:100%;max-width:560px;max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--dark,#111);border-top:1px solid rgba(240,237,232,0.14);border-radius:12px 12px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));color:var(--white,#f0ede8);font-family:'DM Sans',sans-serif;animation:plus-monte .22s cubic-bezier(0.22,1,0.36,1)}
+  .plus-tete{position:sticky;top:0;z-index:1;background:var(--dark,#111);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0 10px;margin-bottom:4px;touch-action:none}
+  .plus-tete::before{content:'';position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(240,237,232,0.22)}
+  .plus-tete > div{padding-top:12px;min-width:0}
+  .plus-sur{font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--red,#e63232)}
+  .plus-titre{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em;line-height:1.1;overflow-wrap:anywhere}
+  .plus-fermer{background:rgba(240,237,232,0.06);border:1px solid rgba(240,237,232,0.18);color:var(--white,#f0ede8);border-radius:50%;width:44px;height:44px;margin-top:8px;font-size:24px;line-height:1;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
   .plus-graph{width:100%;height:auto;display:block;margin:4px 0 12px}
-  .plus-ligne{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--border,#1e1e1e);font-size:12px}
-  .plus-ligne .pl-w{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0.05em;color:var(--muted,#777);width:30px;flex:0 0 auto}
-  .plus-ligne .pl-s{flex:1;font-variant-numeric:tabular-nums}
-  .plus-ligne .pl-t{font-size:10px;letter-spacing:0.06em;white-space:nowrap}
-  .pl-up{color:var(--green,#3eb87a)} .pl-down{color:var(--red,#e63232)} .pl-eq{color:var(--muted,#777)} .pl-warn{color:var(--gold,#c9a84c)}
-  .plus-vide{font-size:12px;color:var(--muted,#777);padding:10px 0}
+  .plus-ligne{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-top:1px solid rgba(240,237,232,0.09);font-size:14px}
+  .plus-ligne .pl-w{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:0.05em;color:rgba(240,237,232,0.62);width:32px;flex:0 0 auto}
+  .plus-ligne .pl-s{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+  .plus-ligne .pl-t{font-size:12px;font-weight:500;letter-spacing:0.04em;white-space:nowrap}
+  .plus-ligne .pl-s .pl-t{margin-left:4px}
+  .pl-up{color:var(--green,#3eb87a)} .pl-down{color:#f05a5a} .pl-eq{color:rgba(240,237,232,0.62)} .pl-warn{color:var(--gold,#c9a84c)}
+  .plus-vide{font-size:14px;color:rgba(240,237,232,0.66);padding:12px 0}
+  .plus-bas{display:block;width:100%;min-height:48px;margin-top:14px;border-radius:6px;border:1px solid rgba(240,237,232,0.18);background:rgba(240,237,232,0.06);color:var(--white,#f0ede8);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;touch-action:manipulation}
+  @keyframes plus-fondu{from{opacity:0}}
+  @keyframes plus-monte{from{transform:translateY(40px);opacity:0.4}}
+  @media (prefers-reduced-motion: reduce){ .plus-voile,.plus-feuille{animation:none} .plus-chip:active{transform:none} }
   `;
   document.head.appendChild(st);
 
@@ -282,6 +293,8 @@ function demarrerAppli(){
     if(!el){ el = document.createElement('div'); el.id = `plus-${sid}-e${ei}`; el.className = 'plus-guide'; ref.insertAdjacentElement('afterend', el); }
     const cw = semaine(), exo = vu(sid,ei,cw);
     const e0 = PROGRAMME[sid].exos[ei];
+    const bc = document.getElementById(`courbe-${sid}-e${ei}`);
+    if(bc) bc.setAttribute('aria-label', `Courbe : ${exo.nom}`);   // le nom suit la semaine affichée
     if(e0.des && cw<e0.des){ el.style.display='none'; return; }
     el.style.display = '';
     const f = Regle.fourchette(exo.pres);
@@ -336,7 +349,7 @@ function demarrerAppli(){
   function graphe(h){
     const pts = h.filter(x=>x.v.chargeNum!==null);
     if(pts.length<2) return '';
-    const W=320, H=150, g0=34, d0=12, h0=18, b0=26;
+    const W=320, H=160, g0=38, d0=12, h0=18, b0=28;
     const ks = pts.map(p=>p.v.chargeNum);
     let lo = Math.min(...ks), hi = Math.max(...ks);
     const emp = Math.max(hi-lo, Math.max(2.5, hi*0.08));
@@ -344,12 +357,12 @@ function demarrerAppli(){
     const x = i => g0 + (pts.length===1 ? (W-g0-d0)/2 : i*(W-g0-d0)/(pts.length-1));
     const y = k => h0 + (hi-k)*(H-h0-b0)/(hi-lo);
     let s = `<svg class="plus-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Charge par semaine">`;
-    [hi, (hi+lo)/2, lo].forEach(k=>{ s += `<line x1="${g0}" x2="${W-d0}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" stroke-opacity="0.08"/><text x="${g0-6}" y="${y(k)+3}" text-anchor="end" font-size="9" fill="currentColor" fill-opacity="0.45">${fr(Math.round(k*2)/2)}</text>`; });
+    [hi, (hi+lo)/2, lo].forEach(k=>{ s += `<line x1="${g0}" x2="${W-d0}" y1="${y(k)}" y2="${y(k)}" stroke="currentColor" stroke-opacity="0.08"/><text x="${g0-6}" y="${y(k)+3}" text-anchor="end" font-size="11" fill="currentColor" fill-opacity="0.7">${fr(Math.round(k*2)/2)}</text>`; });
     s += `<polyline fill="none" stroke="var(--red,#e63232)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p,i)=>`${x(i)},${y(p.v.chargeNum)}`).join(' ')}"/>`;
     pts.forEach((p,i)=>{
       const top = p.v.etat==='monter';
       s += `<circle cx="${x(i)}" cy="${y(p.v.chargeNum)}" r="${top?4.5:3.5}" fill="${top?'var(--green,#3eb87a)':'var(--red,#e63232)'}" stroke="var(--dark,#111)" stroke-width="1.5"/>`;
-      s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">S${p.w}</text>`;
+      s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.7">S${p.w}</text>`;
     });
     return s + `</svg>`;
   }
@@ -372,16 +385,34 @@ function demarrerAppli(){
       return `<div class="plus-ligne"><span class="pl-w">S${x.w}</span><span class="pl-s">${txt}${top}</span>${libelle(x.t)}</div>`;
     }).join('');
     if(!h.length) lignes = `<div class="plus-vide">Pas encore de série notée sur cet exercice.</div>`;
-    voile.innerHTML = `<div class="plus-feuille" role="dialog" aria-modal="true" aria-label="Courbe">
+    voile.innerHTML = `<div class="plus-feuille" role="dialog" aria-modal="true" aria-label="Courbe : ${esc(exo.nom)}">
       <div class="plus-tete"><div><div class="plus-sur">Courbe${f?` · ${f.bas} à ${f.haut} reps`:''}</div><div class="plus-titre">${esc(exo.nom)}</div></div>
-      <button class="plus-fermer" type="button" aria-label="Fermer">×</button></div>
-      ${graphe(h)}${lignes}</div>`;
-    const fermer = ()=>{ voile.remove(); document.removeEventListener('keydown', echap); };
+      <button class="plus-fermer" type="button" aria-label="Fermer la courbe">×</button></div>
+      ${graphe(h)}${lignes}
+      <button class="plus-bas" type="button">Fermer</button></div>`;
+    // Fermer : la croix, le bouton du bas (à portée du pouce), un toucher sur le fond, Échap,
+    // ou glisser la feuille vers le bas depuis son en-tête. Le fond ne défile pas pendant ce temps.
+    // Le focus revient au bouton Courbe, pas au champ en cours (sur iPhone, rendre le focus à un champ rouvre le clavier).
+    const retour = document.getElementById(`courbe-${sid}-e${ei}`) || document.activeElement, corps = document.body.style.overflow;
+    const fermer = ()=>{
+      if(!voile.isConnected) return;
+      voile.remove(); document.removeEventListener('keydown', echap);
+      document.body.style.overflow = corps;
+      try{ if(retour && retour.focus) retour.focus({preventScroll:true}); }catch(e){}
+    };
     const echap = e=>{ if(e.key==='Escape') fermer(); };
     voile.addEventListener('click', e=>{ if(e.target===voile) fermer(); });
     voile.querySelector('.plus-fermer').addEventListener('click', fermer);
+    voile.querySelector('.plus-bas').addEventListener('click', fermer);
     document.addEventListener('keydown', echap);
+    const feuille = voile.querySelector('.plus-feuille'), tete = voile.querySelector('.plus-tete');
+    let y0 = null, dy = 0;
+    tete.addEventListener('touchstart', e=>{ if(e.target.closest('.plus-fermer')) return; y0 = e.touches[0].clientY; dy = 0; feuille.style.transition = 'none'; }, {passive:true});
+    tete.addEventListener('touchmove', e=>{ if(y0===null) return; dy = Math.max(0, e.touches[0].clientY - y0); feuille.style.transform = dy ? `translateY(${dy}px)` : ''; }, {passive:true});
+    tete.addEventListener('touchend', ()=>{ if(y0===null) return; y0 = null; if(dy>90) fermer(); else { feuille.style.transition = 'transform .15s'; feuille.style.transform = ''; } });
+    document.body.style.overflow = 'hidden';
     document.body.appendChild(voile);
+    try{ voile.querySelector('.plus-fermer').focus({preventScroll:true}); }catch(e){}
   }
   function boutonsCourbe(){
     SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((_,ei)=>{
@@ -391,6 +422,7 @@ function demarrerAppli(){
       if(!pres || !pres.parentElement || document.getElementById(`courbe-${sid}-e${ei}`)) return;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'plus-chip'; b.id = `courbe-${sid}-e${ei}`; b.textContent = 'Courbe';
+      b.setAttribute('aria-haspopup', 'dialog');
       b.addEventListener('click', ()=>ouvrirCourbe(sid,ei));
       pres.parentElement.appendChild(b);
     }));

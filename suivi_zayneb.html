@@ -9,7 +9,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Suivi · Zayneb</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@
     --blue: #4a9fe8; --blue-dim: rgba(74,159,232,0.08);
     --purple: #9b7ede; --purple-dim: rgba(155,126,222,0.08);
     --teal: #5db8a8; --teal-dim: rgba(93,184,168,0.08);
-    --green: #3eb87a; --white: #f0ede8; --muted: #555; --muted2: #333;
+    --green: #3eb87a; --white: #f0ede8; --muted: #8f8f8f; --muted2: #6f6f6f;
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; min-height:100vh; padding-bottom:40px; }
@@ -265,6 +265,116 @@
   .budget-barre { height:6px; background:var(--dark); border:1px solid var(--border); border-radius:3px; margin-top:10px; overflow:hidden; }
   .budget-barre > div { height:100%; background:var(--green); }
   .budget-barre.trop > div { background:var(--red); }
+
+  /* ================= ERGONOMIE AU TÉLÉPHONE =================
+     Saisie d'une main entre deux séries : cibles de 44 px, champs à 16 px (sinon l'iPhone
+     zoome), textes lisibles sur fond noir, rien de caché par l'encoche ou la barre du bas. */
+  body { padding-bottom:calc(40px + env(safe-area-inset-bottom)); overflow-x:hidden; }
+  body.chrono-on { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+  .header { position:static; padding-top:calc(20px + env(safe-area-inset-top)); padding-left:calc(16px + env(safe-area-inset-left)); padding-right:calc(16px + env(safe-area-inset-right)); }
+  .eyebrow { font-size:11px; }
+  .cycle-badge { font-size:11px; color:var(--muted); }
+  .cycle-badge strong { font-size:13px; }
+
+  /* Semaine et onglets collés en haut : on sait toujours où on est. Pendant la saisie,
+     la barre se décolle pour laisser la place au clavier. */
+  .nav-sticky { position:sticky; top:0; z-index:100; background:var(--black); padding-top:env(safe-area-inset-top); border-bottom:1px solid var(--border); }
+  body:has(.serie-input:focus, .note-input:focus) .nav-sticky { position:relative; }
+  .week-selector { position:static; top:auto; padding:6px 12px; gap:6px; }
+  .week-btn { min-width:48px; min-height:44px; padding:0; font-size:17px; color:var(--muted); position:relative; }
+  .week-btn.today:not(.active) { border-color:rgba(201,168,76,0.45); color:var(--gold); }
+  .week-btn.today::after { content:''; position:absolute; left:50%; bottom:4px; transform:translateX(-50%); width:14px; height:2px; background:var(--gold); border-radius:1px; }
+  .week-btn .wk-fill { width:6px; height:6px; }
+  .week-banner { font-size:13px; padding:6px 16px; }
+  .week-banner button { min-height:40px; font-size:12px; padding:6px 12px; }
+  .tabs { display:grid; grid-template-columns:auto 1fr 1fr; overflow:visible; padding:10px 12px 8px; gap:6px; border-bottom:none; }
+  .tab { min-height:48px; padding:6px 8px; font-size:13px; letter-spacing:0.08em; color:var(--muted); }
+  .tab .tab-sub { display:block; font-size:11px; letter-spacing:0.01em; text-transform:none; color:var(--muted); margin-top:2px; line-height:1.25; }
+  .tab[class*="active-"] .tab-sub { color:inherit; opacity:0.85; }
+  .tab .t-next { font-size:10px; top:-11px; padding:1px 6px; line-height:1.3; }
+
+  .session { padding:0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left)); }
+  .session-tag { font-size:11px; }
+  .session-title { font-size:26px; }
+  .session-week-pill { font-size:12px; padding:3px 8px; }
+  .session-sub { font-size:13px; }
+  .prog-rule, .maj-bloc, .repos-an { font-size:13px; }
+  .diete-intro, .cible, .bilan-intro { font-size:14px; line-height:1.6; }
+  .diete-sec { font-size:11px; }
+  .next-card .nc-k { font-size:11px; }
+  .next-card .nc-s, .next-card .nc-ok { font-size:14px; }
+  .next-card button { min-height:52px; font-size:20px; }
+
+  /* La carte d'un exercice : nom, prescription, puis les boutons Repos et Courbe sur leur ligne. */
+  .exo-top { display:grid; grid-template-columns:22px minmax(0,1fr) auto; column-gap:8px; row-gap:0; align-items:start; padding:12px 14px 8px; }
+  .exo-num { grid-column:1; grid-row:1; font-size:12px; color:var(--muted); margin-top:3px; }
+  .exo-info, .exo-actions { display:contents; }
+  .exo-name { grid-column:2; grid-row:1; min-width:0; font-size:16px; }
+  .exo-prescription { grid-column:3; grid-row:1; justify-self:end; font-size:19px; text-align:right; }
+  .exo-target { grid-column:2 / 4; grid-row:2; min-width:0; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.45; }
+  .pr-badge { grid-column:2 / 4; grid-row:3; }
+  .exo-target .ct-meta { display:block; color:var(--white); opacity:0.8; font-weight:400; letter-spacing:0.02em; }
+  .exo-target .ct-tech { display:block; margin-top:3px; }
+  .pr-badge { font-size:12px; min-height:17px; margin-top:4px; }
+  .exo-top .rest-chip { grid-column:2 / 4; grid-row:4; justify-self:end; margin:6px 0 0; white-space:nowrap; min-height:44px; padding:0 14px; font-size:13px; letter-spacing:0.06em; border-radius:3px; }
+  .rest-chip::before { font-size:15px; }
+  .exo-card .exo-top .plus-chip { grid-column:2 / 4; grid-row:4; justify-self:start; margin:6px 0 0; white-space:nowrap; min-height:44px; padding:0 14px; font-size:13px; letter-spacing:0.06em; color:var(--white); }
+  .last-week-ref { font-size:12px; font-style:normal; color:var(--muted); padding:0 14px 8px; }
+  .last-week-ref b { color:var(--white); }
+  .exo-card .plus-guide { font-size:14px; line-height:1.45; padding:8px 11px; }
+  .exo-card .plus-guide .pg-k { font-size:11px; color:var(--muted); }
+
+  .col-header, .serie-row { grid-template-columns:34px 1fr 1fr 1fr 46px; }
+  .col-h { font-size:11px; color:var(--muted); }
+  .serie-num { font-size:12px; color:var(--muted); padding:0; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .serie-num .facult { font-size:9px; }
+  .serie-row.notee .serie-num { color:var(--green); box-shadow:inset 2px 0 0 var(--green); }
+  .serie-input { font-size:17px; min-height:48px; padding:10px 4px; font-variant-numeric:tabular-nums; }
+  .serie-input.rir { font-size:16px; color:#b8b8b8; }
+  .serie-input::placeholder { font-size:16px; color:#4a4a4a; }
+  .serie-input:focus { background:rgba(201,168,76,0.09); box-shadow:inset 0 -2px 0 var(--gold); }
+  .kbd-toggle { min-width:30px; min-height:44px; padding:0 6px; font-size:15px; color:var(--muted); }
+  .serie-check { padding:0; }
+  .check-btn { position:relative; z-index:0; width:44px; height:44px; border:none; border-radius:0; background:none; font-size:14px; font-weight:500; }
+  .check-btn::before { content:''; position:absolute; z-index:-1; left:50%; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; border:1.5px solid var(--muted2); box-sizing:border-box; }
+  .check-btn.checked { background:none; }
+  .check-btn.checked::before { background:var(--green); border-color:var(--green); }
+
+  .note-label { font-size:11px; }
+  .note-input, .bilan-txt { font-size:16px; }
+  .bilan-label { font-size:11px; }
+  .bilan-scale-hint { font-size:11px; }
+  .mens-label { font-size:13px; }
+  .save-btn { min-height:52px; font-size:18px; }
+  .finish-btn { min-height:52px; font-size:19px; }
+  .finish-msg { font-size:14px; }
+  .reset-btn { min-height:44px; font-size:13px; color:var(--muted); margin-top:14px; }
+  .reset-btn.arme { background:var(--red-dim); border-color:var(--red); color:var(--red); font-weight:500; }
+
+  /* Chrono de repos compact : il ne cache plus les séries qu'on est en train de noter. */
+  #rest-chrono { width:min(420px, calc(100vw - 20px)); padding:10px 10px 10px 14px; display:flex; align-items:center; gap:10px; }
+  .rc-top { display:block; margin:0; flex:1; min-width:0; }
+  .rc-label { display:block; font-size:11px; }
+  .rc-time { font-size:40px; margin:0; text-align:left; }
+  .rc-time.fini { color:var(--green); }
+  .rc-cible { font-family:'DM Sans',sans-serif; font-size:13px; color:var(--muted); margin-left:6px; letter-spacing:0; }
+  .rc-time.fini + .rc-label, .rc-label.fini { color:var(--green); }
+  .rc-controls { display:flex; gap:6px; flex:0 0 auto; }
+  .rc-btn { min-width:64px; min-height:48px; padding:0 10px; font-size:17px; color:var(--white); }
+  .rc-close { min-width:40px; min-height:48px; font-size:24px; color:var(--muted); }
+  body.chrono-on #sync-status { bottom:calc(96px + env(safe-area-inset-bottom)) !important; }
+
+  :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .serie-input:focus-visible, .note-input:focus-visible, .bilan-num:focus-visible, .bilan-txt:focus-visible { outline:none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  }
+  @media (max-width:360px) {
+    .tab { font-size:12px; letter-spacing:0.04em; padding:6px 5px; }
+    .tab .tab-sub { font-size:10.5px; }
+    .rc-btn { min-width:56px; }
+    .exo-top .rest-chip, .exo-card .exo-top .plus-chip { padding:0 10px; letter-spacing:0.03em; }
+  }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -288,14 +398,16 @@
   <div class="cycle-badge">Coaching en salle<strong id="cycle-label">Full body A · B</strong></div>
 </div>
 
-<div class="week-selector" id="week-selector"></div>
+<nav class="nav-sticky" aria-label="Semaine et séance">
+<div class="week-selector" id="week-selector" role="group" aria-label="Semaine"></div>
 <div class="week-banner" id="week-banner" hidden></div>
 
 <div class="tabs" id="tabs">
-  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span style="font-size:8px;color:var(--muted)">À lire</span></button>
-  <button class="tab" id="tab-fullA" onclick="switchTab('fullA')">Séance A<br><span style="font-size:8px;color:var(--muted)">Fessiers · Dos · Épaules</span></button>
-  <button class="tab" id="tab-fullB" onclick="switchTab('fullB')">Séance B<br><span style="font-size:8px;color:var(--muted)">Fessiers · Bras · Abdos</span></button>
+  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span class="tab-sub">À lire</span></button>
+  <button class="tab" id="tab-fullA" onclick="switchTab('fullA')">Séance A<br><span class="tab-sub">Fessiers · Dos · Épaules</span></button>
+  <button class="tab" id="tab-fullB" onclick="switchTab('fullB')">Séance B<br><span class="tab-sub">Fessiers · Bras · Abdos</span></button>
 </div>
+</nav>
 
 <!-- CONSIGNES -->
 <div class="session visible" id="session-consignes">
@@ -696,7 +808,7 @@
   </div>
 
   <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveSession('corp')">ENREGISTRER</button>
-  <button class="reset-btn" onclick="resetCorp()">Effacer les mensurations</button>
+  <button type="button" class="reset-btn" onclick="resetCorp(this)">Effacer les mensurations</button>
   <div class="spacer"></div>
 </div>
 
@@ -782,7 +894,8 @@ function showSyncStatus(ok){
   if(!el){
     el=document.createElement('div');
     el.id='sync-status';
-    el.style.cssText='position:fixed;bottom:12px;right:12px;z-index:200;font-size:10px;letter-spacing:0.05em;padding:6px 12px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    el.style.cssText='position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;z-index:350;font-size:12px;letter-spacing:0.03em;padding:7px 13px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    el.setAttribute('role','status');
     document.body.appendChild(el);
   }
   if(ok){ el.textContent='✓ Synchronisé'; el.style.background='rgba(62,184,122,0.15)'; el.style.color='#3eb87a'; }
@@ -813,6 +926,32 @@ function toggleKbd(btn){
   input.focus();
 }
 
+/* ===== AFFICHAGE DE LA CARTE D'UN EXERCICE (rien n'est écrit, tout est relu du programme) ===== */
+// La cible « Muscle · RIR · repos · technique » : le repère sur une ligne, la technique en dessous.
+function cibleHtml(t){
+  const p=String(t||'').split(' · ');
+  let i=1; while(i<p.length && /^(RIR|\d|repos)/i.test(p[i].trim())) i++;
+  if(p.length<2 || i>=p.length) return t||'';
+  return `<span class="ct-meta">${p.slice(0,i).join(' · ')}</span><span class="ct-tech">${p.slice(i).join(' · ')}</span>`;
+}
+function reposDe(sid,ei){ const v=exoVu(sid,ei,currentWeek); return reposPrescrit(v.repos||'')||reposPrescrit(v.target||'')||0; }
+function reposTxt(sid,ei){ const r=reposDe(sid,ei); return r ? `Repos ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}` : 'Repos'; }
+// Une série avec une charge ou des reps est marquée « notée » (liseré vert) : on voit d'un coup d'œil où on en est.
+function majLigne(sid,ei,s){
+  const row=document.getElementById(`row-${sid}-e${ei}-s${s}`); if(!row) return;
+  const v=f=>(localStorage.getItem(getKey(sid,ei,s,f,currentWeek))||'').trim();
+  row.classList.toggle('notee', v('kg')!=='' || v('reps')!=='');
+}
+// Entrée (ou « suivant » sur le clavier) passe au champ d'après : kg, reps, RIR, puis la série suivante.
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.key!=='Enter' || !t.classList || !t.classList.contains('serie-input') || t.tagName!=='INPUT') return;
+  const sec=t.closest('.session'); if(!sec) return;
+  const champs=[...sec.querySelectorAll('input.serie-input')].filter(x=>x.offsetParent!==null);
+  const i=champs.indexOf(t); e.preventDefault();
+  if(i>=0 && i<champs.length-1){ champs[i+1].focus(); } else t.blur();
+});
+
 /* ===== SEMAINES ===== */
 function semaineDuJour(){
   if(!DEBUT) return null;
@@ -824,7 +963,7 @@ function buildWeekSelector(){
   const sel=document.getElementById('week-selector');
   let html='';
   for(let w=1;w<=NB_SEMAINES;w++){
-    html+=`<button class="week-btn${w===1?' active':''}" data-week="${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
+    html+=`<button type="button" class="week-btn${w===1?' active':''}${w===semaineDuJour()?' today':''}" data-week="${w}" aria-label="Semaine ${w}${w===semaineDuJour()?', semaine en cours':''}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
   }
   sel.innerHTML=html;
 }
@@ -857,26 +996,26 @@ function buildSessions(){
           <div class="exo-num" id="num-${sid}-e${ei}">${String(pos+1).padStart(2,'0')}</div>
           <div class="exo-info">
             <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
-            <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
+            <div class="exo-target" id="cib-${sid}-e${ei}">${cibleHtml(exo.target)}</div>
             <div class="pr-badge" id="pr-${sid}-e${ei}"></div>
           </div>
-          <div style="text-align:right"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button class="rest-chip" onclick="restChrono.startFor()">Repos</button></div>
+          <div class="exo-actions"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button type="button" class="rest-chip" id="repos-${sid}-e${ei}" onclick="restChrono.startFor(reposDe('${sid}',${ei}))">${reposTxt(sid,ei)}</button></div>
         </div>
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
-        <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">✓</div></div>
+        <div class="col-header" aria-hidden="true"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">Fait</div></div>
         <div class="series-rows">`;
       for(let s2=1;s2<=exo.series;s2++){
         const en = exo.nom.replace(/'/g,"\\'");
         const facult = exo.decide && s2>exo.decide;
-        html+=`<div class="serie-row${facult?' serie-facult':''}">
+        html+=`<div class="serie-row${facult?' serie-facult':''}" id="row-${sid}-e${ei}-s${s2}">
           <div class="serie-num"${facult?' title="Facultative"':''}>S${s2}${facult?'<span class="facult">bonus</span>':''}</div>
           <div class="kg-wrap">
-            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
-            <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+            <input type="text" inputmode="decimal" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2} : charge en kg" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
+            <button type="button" class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte" aria-label="Série ${s2} : clavier texte ou chiffres">✎</button>
           </div>
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
-          <div class="serie-check"><button class="check-btn" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2} : répétitions" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" aria-label="Série ${s2} : RIR, reps en réserve" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
+          <div class="serie-check"><button type="button" class="check-btn" id="chk-${sid}-e${ei}-s${s2}" aria-label="Série ${s2} faite" aria-pressed="false" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
         </div>`;
       }
       html+=`</div></div>`;
@@ -885,7 +1024,7 @@ function buildSessions(){
       <button class="save-btn" onclick="saveSession('${sid}')">ENREGISTRER LA SÉANCE</button>
       <button class="finish-btn" onclick="finir('${sid}')">J'AI FINI MA SÉANCE</button>
       <div class="finish-msg" id="finish-${sid}"></div>
-      <button class="reset-btn" onclick="resetSession('${sid}')">Effacer cette séance (semaine en cours)</button>
+      <button type="button" class="reset-btn" onclick="resetSession('${sid}',this)">Effacer cette séance (semaine en cours)</button>
       <div class="spacer"></div></div>`;
   });
   container.innerHTML=html;
@@ -896,6 +1035,7 @@ function save(session,exoIdx,exoName,serie,field,value){
   if(String(value).trim()!==''){ try{ localStorage.setItem(cleTs(session,exoIdx,serie,currentWeek), String(Date.now())); }catch(e){} marquerEnCours(session); }
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
   if(field==='kg'||field==='reps') updatePR(session,exoIdx);
+  majLigne(session,exoIdx,serie);
   updateWeekFills();
 }
 
@@ -909,7 +1049,8 @@ function loadAll(){
         });
         const chk=localStorage.getItem(getKey(sid,ei,s,'chk',currentWeek))==='1';
         const chkEl=document.getElementById(`chk-${sid}-e${ei}-s${s}`);
-        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';}
+        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';chkEl.setAttribute('aria-pressed',chk?'true':'false');}
+        majLigne(sid,ei,s);
       }
       updateRef(sid,ei);
       updatePR(sid,ei);
@@ -1003,6 +1144,7 @@ function toggleCheck(session,exoIdx,serie){
   localStorage.setItem(key,cur?'0':'1');
   const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
   if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
+  btn.setAttribute('aria-pressed',cur?'false':'true');
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,'chk',cur?'0':'1',currentWeek);
   updateWeekFills();
 }
@@ -1019,8 +1161,23 @@ function saveSession(session){
   setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
 }
 
-function resetSession(session){
-  if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
+/* Effacer se fait en deux appuis : le 1er arme le bouton (rouge, 5 s), le 2e efface.
+   Un double appui trop rapide (moins de 0,6 s) ne compte pas, et si la semaine a changé
+   entre les deux appuis, le bouton se réarme sur la nouvelle semaine au lieu d'effacer. */
+function confirmeDansLaPage(btn,texte){
+  if(!btn) return true;
+  if(btn.dataset.arme==='1' && btn.textContent===texte){
+    if(Date.now()-(btn._armeA||0)<600) return false;
+    clearTimeout(btn._desarme); btn.dataset.arme=''; btn.classList.remove('arme'); btn.textContent=btn.dataset.orig; return true;
+  }
+  clearTimeout(btn._desarme);
+  if(btn.dataset.arme!=='1') btn.dataset.orig=btn.textContent;
+  btn.dataset.arme='1'; btn.classList.add('arme'); btn.textContent=texte; btn._armeA=Date.now();
+  btn._desarme=setTimeout(()=>{ btn.dataset.arme=''; btn.classList.remove('arme'); btn.textContent=btn.dataset.orig; },5000);
+  return false;
+}
+function resetSession(session,btn){
+  if(btn ? !confirmeDansLaPage(btn,`Appuie encore pour tout effacer (semaine ${currentWeek})`) : !confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
   PROGRAMME[session].exos.forEach((exo,ei)=>{
     for(let s=1;s<=exo.series;s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
@@ -1070,7 +1227,8 @@ function majNomsSemaine(){
     if(!exo.depuis) return;
     const v=exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.innerHTML=t||''; };
-    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,cibleHtml(v.target)); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`repos-${sid}-e${ei}`,reposTxt(sid,ei));
   }));
 }
 
@@ -1128,7 +1286,7 @@ function allerA(id){ const t=semaineDuJour(); if(t!==null && currentWeek!==t) sw
 function switchWeek(week){
   currentWeek=week;
   try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
-  document.querySelectorAll('.week-btn').forEach(b=>b.classList.toggle('active', parseInt(b.dataset.week,10)===week));
+  document.querySelectorAll('.week-btn').forEach(b=>{ const on=parseInt(b.dataset.week,10)===week; b.classList.toggle('active', on); if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
   const btn=document.querySelector(`.week-btn[data-week="${week}"]`);
   if(btn && btn.scrollIntoView) try{ btn.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){}
   SESSIONS.forEach(sid=>{
@@ -1177,8 +1335,8 @@ function loadCorpMens(){
   const h=document.getElementById('mens-week-h');
   if(h) h.textContent=`Semaine ${currentWeek}`;
 }
-function resetCorp(){
-  if(!confirm('Effacer toutes tes mensurations ?')) return;
+function resetCorp(btn){
+  if(btn ? !confirmeDansLaPage(btn,'Appuie encore pour effacer toutes les mensurations') : !confirm('Effacer toutes tes mensurations ?')) return;
   MENSURATIONS.forEach((z,i)=>{for(let w=1;w<=NB_SEMAINES;w++) localStorage.removeItem(K(`corp-mens-${i}-${semKey(w)}`));});
   loadCorpMens();
 }
@@ -1445,15 +1603,15 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
 
 
 <!-- Chronomètre de repos -->
-<div id="rest-chrono">
+<div id="rest-chrono" role="region" aria-label="Chrono de repos">
   <div class="rc-top">
-    <span class="rc-label">Chrono repos</span>
-    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
+    <span class="rc-label" id="rc-label">Chrono repos</span>
+    <div class="rc-time" id="rc-time" role="timer" aria-live="off">0:00</div>
   </div>
-  <div class="rc-time" id="rc-time">0:00</div>
   <div class="rc-controls">
     <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
-    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
+    <button class="rc-btn" onclick="restChrono.reset()" aria-label="Remettre le chrono à zéro">Reset</button>
+    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer le chrono">×</button>
   </div>
 </div>
 
@@ -1465,7 +1623,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
    chrono à zéro. On stocke l'heure de départ pour reprendre pile où on en était. */
 const restChrono = (function(){
   const LS_KEY = 'rest-chrono-state';
-  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0, cible=0;
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -1477,7 +1635,7 @@ const restChrono = (function(){
   function persist(){
     try {
       if(running || elapsed>0 || baseElapsed>0){
-        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible()}));
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible}));
       } else {
         localStorage.removeItem(LS_KEY);
       }
@@ -1487,7 +1645,12 @@ const restChrono = (function(){
   function render(){
     const t=timeEl(); if(!t) return;
     t.textContent = fmt(elapsed);
-    t.classList.toggle('running', running);
+    // Le repos prescrit est atteint : le chrono passe au vert, on peut repartir.
+    const fini = cible>0 && elapsed>=cible;
+    t.classList.toggle('running', running && !fini);
+    t.classList.toggle('fini', fini);
+    const l=document.getElementById('rc-label');
+    if(l){ l.textContent = !cible ? 'Chrono repos' : (fini ? 'C\'est reparti' : 'Objectif '+fmt(cible)); l.classList.toggle('fini', fini); }
   }
 
   function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
@@ -1495,9 +1658,10 @@ const restChrono = (function(){
   function startTick(){ clearInterval(tick); tick=setInterval(loop, 250); }
 
   return {
-    open(){ box().classList.add('visible'); persist(); },
-    // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
-    startFor(){
+    open(){ box().classList.add('visible'); document.body.classList.add('chrono-on'); persist(); },
+    // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre (sec : le repos prescrit)
+    startFor(sec){
+      cible = sec>0 ? sec : 0;
       this.open();
       elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
       toggleBtn().textContent='Stop';
@@ -1521,14 +1685,15 @@ const restChrono = (function(){
       toggleBtn().textContent='Départ';
       render(); persist();
     },
-    hide(){ box().classList.remove('visible'); persist(); },
+    hide(){ box().classList.remove('visible'); document.body.classList.remove('chrono-on'); persist(); },
     // rattrape l'affichage au retour d'arrière-plan (Safari gèle les timers)
     sync(){ if(running){ recompute(); render(); if(!tick) startTick(); } },
     // restaure l'état après un rechargement complet de l'onglet
     restore(){
       let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
       if(!s) return;
-      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now();
+      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now(); cible=s.cible||0;
+      if(s.visible) document.body.classList.add('chrono-on');
       if(running){
         recompute();
         toggleBtn().textContent='Stop';

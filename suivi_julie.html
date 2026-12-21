@@ -9,7 +9,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
 <title>Suivi — Julie</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -18,7 +19,7 @@
     --black:#0a0908; --dark:#100e0d; --card:#151211; --card-2:#1b1716;
     --border:#241e1d; --line-soft:#181312;
     /* Ink — warm whites & greys, legible on dark (l'ancien #555 était trop faible) */
-    --white:#f1eee8; --muted:#877c74; --muted2:#4b423e;
+    --white:#f1eee8; --muted:#a09489; --muted2:#7a6e67;
     /* Brand signals — hues inchangés, cohérents avec les autres clients */
     --red:#e63232; --red-dim:rgba(230,50,50,0.09); --red-line:rgba(230,50,50,0.42);
     --gold:#c9a84c; --gold-dim:rgba(201,168,76,0.09);
@@ -39,24 +40,27 @@
   }
   :focus-visible { outline:2px solid var(--red-line); outline-offset:1px; }
 
-  .header { padding:24px 16px 16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-end; justify-content:space-between; position:sticky; top:0; background:linear-gradient(var(--black),rgba(10,9,8,0.9)); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:100; }
-  .eyebrow { font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:var(--red); margin-bottom:4px; font-weight:500; }
+  .header { padding:calc(18px + env(safe-area-inset-top)) 16px 12px; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; background:var(--black); }
+  /* La barre qui reste collée en haut : semaine + séance, toujours visibles pendant qu'on note */
+  .barre { position:sticky; top:0; z-index:100; padding-top:env(safe-area-inset-top); background:rgba(10,9,8,0.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .eyebrow { font-size:11px; white-space:nowrap; letter-spacing:0.14em; text-transform:uppercase; color:var(--red); margin-bottom:4px; font-weight:500; }
   h1 { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:0.04em; line-height:1; }
   h1 span { color:var(--red); }
-  .cycle-badge { font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); text-align:right; line-height:1.5; }
-  .cycle-badge strong { color:var(--gold); font-weight:500; display:block; font-size:11px; letter-spacing:0.06em; }
+  .cycle-badge { min-width:0; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); text-align:right; line-height:1.5; }
+  .cycle-badge strong { color:var(--gold); font-weight:500; display:block; font-size:12px; letter-spacing:0.03em; }
 
-  .week-selector { display:flex; gap:6px; padding:12px; background:var(--dark); border-bottom:1px solid var(--border); position:sticky; top:69px; z-index:99; overflow-x:auto; scrollbar-width:none; }
+  .week-selector { display:flex; gap:6px; padding:8px 12px; overflow-x:auto; scrollbar-width:none; scroll-padding:0 40%; }
   .week-selector::-webkit-scrollbar { display:none; }
-  .week-btn { flex:0 0 auto; min-width:46px; padding:9px 0; border-radius:4px; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.06em; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--muted); transition:color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease); text-align:center; }
+  .week-btn { flex:0 0 auto; min-width:50px; min-height:44px; padding:0 4px; touch-action:manipulation; border-radius:4px; font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.06em; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--muted); transition:color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease); text-align:center; }
   .week-btn:hover { border-color:#352b2a; color:var(--white); }
-  .week-btn.active { background:var(--red-dim); border-color:var(--red-line); color:var(--red); }
+  .week-btn.active { background:var(--red); border-color:var(--red); color:#fff; }
+  .week-btn.active .wk-fill { background:#fff; }
   .week-btn .wk-fill { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-left:3px; vertical-align:middle; opacity:0; transition:opacity .2s; }
   .week-btn.has-data .wk-fill { opacity:1; }
 
-  .tabs { display:flex; overflow-x:auto; padding:12px 12px 0; gap:6px; scrollbar-width:none; border-bottom:1px solid var(--border); }
+  .tabs { display:flex; overflow-x:auto; padding:0 12px; gap:6px; scrollbar-width:none; }
   .tabs::-webkit-scrollbar { display:none; }
-  .tab { flex-shrink:0; padding:8px 13px; border-radius:4px 4px 0 0; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border:1px solid var(--border); border-bottom:none; background:transparent; color:var(--muted); font-family:inherit; text-align:center; line-height:1.35; transition:color .18s, background .18s, border-color .18s; }
+  .tab { flex-shrink:0; min-height:46px; padding:6px 12px; border-radius:4px 4px 0 0; font-size:12px; letter-spacing:0.08em; touch-action:manipulation; text-transform:uppercase; cursor:pointer; border:1px solid var(--border); border-bottom:none; background:transparent; color:var(--muted); font-family:inherit; text-align:center; line-height:1.35; transition:color .18s, background .18s, border-color .18s; }
   .tab:hover { color:var(--white); }
   .tab.active-upper-a { background:var(--red-dim); border-color:rgba(230,50,50,0.3); color:var(--red); box-shadow:inset 0 2px 0 var(--red); }
   /* Julie : chaque séance porte UNE couleur, cohérente entre onglet, en-tête et prescriptions */
@@ -67,106 +71,141 @@
   .tab.active-lower-c { background:var(--purple-dim); border-color:rgba(155,126,222,0.3); color:var(--purple); box-shadow:inset 0 2px 0 var(--purple); }
   .tab.active-corp { background:var(--gold-dim); border-color:rgba(201,168,76,0.3); color:var(--gold); box-shadow:inset 0 2px 0 var(--gold); }
   .tab.active-bilan { background:var(--gold-dim); border-color:rgba(201,168,76,0.4); color:var(--gold); box-shadow:inset 0 2px 0 var(--gold); }
+  .tab .tab-sub { display:block; font-size:12px; letter-spacing:0.02em; text-transform:none; color:var(--muted); }
+  .tab[class*="active-"] .tab-sub { color:inherit; opacity:.8; }
   .done-dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green); margin-left:4px; vertical-align:middle; }
 
-  .session { display:none; padding:0 16px; }
+  .session { display:none; padding:0 16px; max-width:760px; margin:0 auto; }
   .session.visible { display:block; }
   .session-header { padding:16px 0 12px; border-bottom:1px solid var(--border); margin-bottom:4px; }
-  .session-tag { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:4px; font-weight:500; }
+  .session-tag { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:4px; font-weight:500; }
   .tag-upper-a { color:var(--red); } .tag-lower-a { color:var(--blue); } .tag-upper-b { color:var(--purple); } .tag-lower-b { color:var(--teal); } .tag-upper-c { color:var(--green); }
-  .session-title { font-family:'Bebas Neue',sans-serif; font-size:23px; letter-spacing:0.05em; line-height:1; }
-  .session-week-pill { display:inline-block; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); background:var(--gold-dim); padding:2px 8px; border-radius:3px; margin-left:8px; vertical-align:middle; }
-  .session-sub { font-size:11px; color:var(--muted); margin-top:4px; font-weight:300; }
+  .session-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.05em; line-height:1; }
+  .session-week-pill { display:inline-block; font-family:'DM Sans',sans-serif; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); background:var(--gold-dim); padding:3px 8px; border-radius:3px; margin-left:8px; vertical-align:middle; }
+  .session-sub { font-size:13px; line-height:1.45; color:var(--muted); margin-top:4px; font-weight:300; }
 
   .exo-card { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:5px; overflow:hidden; }
   .exo-card.adapted { border-left:2px solid var(--orange); }
-  .exo-top { padding:11px 14px 8px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
-  .exo-num { font-family:'Bebas Neue',sans-serif; font-size:13px; color:var(--muted); font-weight:400; flex-shrink:0; margin-top:1px; letter-spacing:0.04em; }
+  .exo-top { padding:12px 14px 10px; display:grid; grid-template-columns:22px minmax(0,1fr) auto; column-gap:8px; align-items:start; }
+  .exo-info, .exo-side { display:contents; }
+  .exo-top .exo-num { grid-column:1; grid-row:1; }
+  .exo-top .exo-name { grid-column:2; grid-row:1; }
+  .exo-top .exo-prescription { grid-column:3; grid-row:1; text-align:right; }
+  .exo-top .exo-target { grid-column:2 / 4; grid-row:2; }
+  .exo-top .lire-plus { grid-column:2 / 4; grid-row:3; }
+  .exo-top .pr-badge { grid-column:2 / 4; grid-row:4; }
+  .exo-top .exo-repos { display:none; }
+  .exo-top .rest-chip { grid-column:2 / 4; grid-row:5; justify-self:start; }
+  .exo-top .plus-chip { grid-column:3; grid-row:5; justify-self:end; }
+  .exo-num { font-family:'Bebas Neue',sans-serif; font-size:15px; color:var(--muted); font-weight:400; flex-shrink:0; margin-top:1px; letter-spacing:0.04em; }
   .exo-info { flex:1; }
-  .exo-name { font-size:14px; font-weight:500; line-height:1.3; letter-spacing:0.004em; }
-  .exo-target { font-size:10px; color:var(--muted); font-weight:300; margin-top:3px; }
-  .pr-badge { font-size:9px; color:var(--gold); font-weight:500; margin-top:3px; letter-spacing:0.05em; }
+  .exo-name { font-size:16px; font-weight:500; line-height:1.3; letter-spacing:0.004em; }
+  .exo-target { font-size:13px; color:var(--muted); font-weight:400; margin-top:4px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .exo-card.consigne-ouverte .exo-target { display:block; overflow:visible; }
+  .lire-plus { justify-self:start; background:none; border:none; color:var(--white); font-family:inherit; font-size:13px; font-weight:500; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--muted2); padding:10px 0; margin:-4px 0 -6px; min-height:44px; cursor:pointer; }
+  .pr-badge { font-size:12px; color:var(--gold); font-weight:500; margin-top:6px; letter-spacing:0.02em; min-height:17px; }
   .exo-repos { font-size:9px; color:var(--muted2); margin-top:2px; letter-spacing:0.04em; text-transform:uppercase; text-align:right; white-space:nowrap; }
   .pr-badge b { color:var(--gold); }
-  .exo-prescription { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.05em; white-space:nowrap; flex-shrink:0; }
+  .exo-prescription { font-family:'Bebas Neue',sans-serif; font-size:20px; line-height:1.1; letter-spacing:0.05em; white-space:nowrap; flex-shrink:0; }
   .pres-upper-a { color:var(--red); } .pres-lower-a { color:var(--blue); } .pres-upper-b { color:var(--purple); } .pres-lower-b { color:var(--teal); } .pres-upper-c { color:var(--green); }
 
-  .last-week-ref { font-size:9px; color:var(--muted); padding:0 14px 6px; font-style:italic; letter-spacing:0.03em; }
+  .last-week-ref { font-size:12px; color:var(--muted); padding:0 14px 8px; letter-spacing:0.01em; }
+  .last-week-ref:empty { display:none; }
   .last-week-ref b { color:var(--white); font-style:normal; font-weight:400; }
 
-  .col-header { display:grid; grid-template-columns:30px 1fr 1fr 1fr 38px; padding:6px 0 4px; border-top:1px solid var(--border); }
-  .col-h { font-size:8px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted2); text-align:center; }
+  .col-header { display:grid; grid-template-columns:32px 1fr 1fr 1fr 48px; padding:7px 0 5px; border-top:1px solid var(--border); }
+  .col-h { font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted2); text-align:center; }
   .series-rows { display:flex; flex-direction:column; }
-  .serie-row { display:grid; grid-template-columns:30px 1fr 1fr 1fr 38px; align-items:center; border-bottom:1px solid var(--line-soft); transition:background .2s var(--ease), box-shadow .2s var(--ease); }
+  .serie-row { display:grid; grid-template-columns:32px 1fr 1fr 1fr 48px; align-items:center; border-bottom:1px solid var(--line-soft); transition:background .2s var(--ease), box-shadow .2s var(--ease); }
   .serie-row:last-child { border-bottom:none; }
   /* Une série cochée se lit d'un coup d'œil : rail vert + léger wash (pur CSS) */
   .serie-row:has(.check-btn.checked) { background:linear-gradient(90deg,var(--green-dim),transparent 55%); box-shadow:inset 2px 0 0 var(--green); }
-  .serie-num { font-size:10px; color:var(--muted2); text-align:center; padding:12px 0; border-right:1px solid var(--line-soft); font-weight:500; }
-  .serie-input { background:none; border:none; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:15px; padding:12px 4px; width:100%; text-align:center; outline:none; border-right:1px solid var(--line-soft); -webkit-appearance:none; font-variant-numeric:tabular-nums; transition:color .15s, background .15s; }
+  .serie-num { font-size:12px; color:var(--muted); text-align:center; padding:12px 0; border-right:1px solid var(--line-soft); font-weight:500; }
+  .serie-input { background:none; border:none; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:17px; padding:0 4px; min-height:48px; width:100%; min-width:0; text-align:center; outline:none; border-radius:0; border-right:1px solid var(--line-soft); -webkit-appearance:none; font-variant-numeric:tabular-nums; transition:color .15s, background .15s; }
   /* Une case remplie ressort plus qu'une case vide */
   input.serie-input:not(:placeholder-shown) { color:var(--white); font-weight:500; }
-  .serie-input.rir { color:var(--muted); font-size:13px; }
+  .serie-input.rir { color:var(--muted); font-size:16px; }
   .serie-input.rir:not(:placeholder-shown) { color:var(--muted); font-weight:400; }
-  .serie-input::placeholder { color:var(--muted2); font-size:13px; }
-  .serie-input:focus { background:rgba(255,255,255,0.04); color:var(--white); }
-  .serie-check { display:flex; align-items:center; justify-content:center; padding:12px 4px; }
-  .check-btn { width:23px; height:23px; border-radius:50%; border:1px solid var(--muted2); background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:11px; color:transparent; transition:transform .16s var(--ease), background .16s, border-color .16s, box-shadow .16s; }
+  .serie-input::placeholder { color:var(--muted2); font-size:15px; }
+  /* La colonne Δ du poids est un div : chiffre centré dans la hauteur de la ligne */
+  div.serie-input { display:flex; align-items:center; justify-content:center; }
+  .serie-input:focus { background:rgba(255,255,255,0.07); color:var(--white); box-shadow:inset 0 -2px 0 var(--red); }
+  .serie-check { display:flex; align-items:center; justify-content:center; padding:2px; }
+  /* Zone de toucher de 44 px, rond dessiné à l'intérieur */
+  .check-btn { position:relative; z-index:0; width:44px; height:44px; border:none; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:transparent; touch-action:manipulation; transition:transform .16s var(--ease); }
+  .check-btn::before { content:''; position:absolute; inset:8px; z-index:-1; border-radius:50%; border:1.5px solid var(--muted2); transition:background .16s, border-color .16s, box-shadow .16s; }
   .check-btn:active { transform:scale(0.86); }
-  .check-btn.checked { background:var(--green); border-color:var(--green); color:#04140c; box-shadow:0 0 0 3px var(--green-dim); }
+  .check-btn.checked { color:#04140c; }
+  .check-btn.checked::before { background:var(--green); border-color:var(--green); box-shadow:0 0 0 3px var(--green-dim); }
 
   .note-area { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:5px; overflow:hidden; }
-  .note-label { font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); padding:8px 14px 6px; border-bottom:1px solid var(--border); }
-  .note-input { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:300; padding:10px 14px; resize:none; outline:none; line-height:1.6; min-height:56px; font-style:italic; }
+  .note-label { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); padding:8px 14px 6px; border-bottom:1px solid var(--border); }
+  .note-input { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:16px; font-weight:300; padding:10px 14px; resize:vertical; outline:none; line-height:1.5; min-height:104px; }
   .note-input::placeholder { color:var(--muted2); }
 
-  .save-btn { margin-top:16px; width:100%; padding:14px; background:var(--red); color:#fff; border:none; border-radius:4px; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.15em; cursor:pointer; box-shadow:0 6px 22px rgba(230,50,50,0.18); transition:transform .12s var(--ease), background .2s, box-shadow .2s; }
+  .save-btn { margin-top:16px; width:100%; min-height:50px; padding:14px; background:var(--red); color:#fff; border:none; border-radius:4px; font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:0.12em; cursor:pointer; box-shadow:0 6px 22px rgba(230,50,50,0.18); transition:transform .12s var(--ease), background .2s, box-shadow .2s; }
   .save-btn:active { transform:translateY(1px); }
   .save-btn.saved { background:var(--green); box-shadow:0 6px 22px rgba(62,184,122,0.22); }
-  .reset-btn { margin-top:8px; width:100%; padding:10px; background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:4px; font-family:'DM Sans',sans-serif; font-size:11px; cursor:pointer; transition:color .18s, border-color .18s; }
+  .reset-btn { margin-top:28px; width:100%; min-height:44px; padding:10px; background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:4px; font-family:'DM Sans',sans-serif; font-size:14px; cursor:pointer; transition:color .18s, border-color .18s, background .18s; }
+  /* 2e toucher pour confirmer : la page le dit, rien ne s'efface au premier */
+  .reset-btn.confirmer { color:#fff; background:var(--red); border-color:var(--red); font-weight:500; }
   .reset-btn:hover { color:var(--white); border-color:#352b2a; }
   .spacer { height:16px; }
 
-  .corp-section-title { font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:18px 0 4px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .corp-section-title { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:18px 0 4px; padding-bottom:6px; border-bottom:1px solid var(--border); }
   .poids-row { display:grid; grid-template-columns:54px 1fr 1fr 1.4fr; align-items:center; border-bottom:1px solid var(--line-soft); }
   .poids-row:last-child { border-bottom:none; }
   .mens-row { display:grid; align-items:center; border-bottom:1px solid var(--line-soft); }
   .mens-row:last-child { border-bottom:none; }
-  .mens-label { font-size:11px; color:var(--white); padding:11px 8px; border-right:1px solid var(--line-soft); }
+  .mens-label { font-size:14px; color:var(--white); padding:11px 8px; border-right:1px solid var(--line-soft); }
 
   /* Bilan hebdo */
-  .bilan-intro { margin-top:14px; padding:14px 16px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.3); border-radius:5px; font-size:12px; color:#cbb87a; font-weight:300; line-height:1.6; }
+  .bilan-intro { margin-top:14px; padding:14px 16px; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.3); border-radius:5px; font-size:14px; color:#cbb87a; font-weight:400; line-height:1.55; }
   .bilan-intro b { color:var(--gold); font-weight:500; }
   .bilan-field { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:5px; overflow:hidden; transition:border-color .18s; }
   .bilan-field:focus-within { border-color:#352b2a; }
-  .bilan-label { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); padding:9px 14px 7px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
-  .bilan-scale-hint { font-size:9px; color:var(--muted2); text-transform:none; letter-spacing:0; }
+  .bilan-label { font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); padding:9px 14px 7px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .bilan-scale-hint { font-size:12px; color:var(--muted2); text-transform:none; letter-spacing:0; }
   .bilan-num { width:100%; background:none; border:none; color:var(--white); font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.05em; padding:10px 14px; text-align:center; outline:none; font-variant-numeric:tabular-nums; }
   .bilan-num::placeholder { color:var(--muted2); font-size:16px; font-family:'DM Sans',sans-serif; }
-  .bilan-txt { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:300; padding:10px 14px; resize:none; outline:none; line-height:1.6; min-height:64px; }
+  .bilan-txt { width:100%; background:none; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:16px; font-weight:300; padding:10px 14px; resize:vertical; outline:none; line-height:1.5; min-height:80px; }
   .bilan-txt::placeholder { color:var(--muted2); font-style:italic; }
   .bilan-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
   .bilan-grid .bilan-field { margin-top:0; }
 
 
   /* ---------- Chronomètre de repos ---------- */
-  .rest-chip { margin-top:6px; font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:4px 9px; border-radius:3px; background:var(--red-dim); color:var(--red); border:1px solid rgba(230,50,50,0.25); line-height:1.4; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:background 0.15s, transform 0.1s; }
+  .rest-chip { margin-top:8px; min-height:44px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; letter-spacing:0.04em; padding:0 14px; border-radius:4px; background:var(--red-dim); color:#ff6b6b; border:1px solid rgba(230,50,50,0.35); line-height:1.2; cursor:pointer; display:inline-flex; align-items:center; gap:6px; touch-action:manipulation; transition:background 0.15s, transform 0.1s; }
   .rest-chip:hover { background:rgba(230,50,50,0.16); }
-  .rest-chip:active { transform:scale(0.94); }
-  .rest-chip::before { content:'\23F1'; font-size:10px; }
-  #rest-chrono { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(160%); z-index:300; width:min(320px, calc(100vw - 28px)); background:var(--card-2); border:1px solid var(--border); border-radius:6px; box-shadow:var(--shadow); padding:14px 16px; opacity:0; transition:transform 0.32s var(--ease), opacity 0.28s; }
-  #rest-chrono.visible { transform:translateX(-50%) translateY(0); opacity:1; }
-  .rc-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
-  .rc-label { font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
-  .rc-close { background:none; border:none; color:var(--muted); font-size:18px; line-height:1; cursor:pointer; padding:0 2px; font-family:inherit; }
-  .rc-time { font-family:'Bebas Neue',sans-serif; font-size:46px; letter-spacing:0.04em; text-align:center; font-variant-numeric:tabular-nums; color:var(--white); line-height:1; margin-bottom:12px; }
+  .rest-chip:active { transform:scale(0.96); }
+  .rest-chip::before { content:'\23F1'; font-size:15px; }
+  /* Le bouton Courbe (module commun) : même taille de toucher */
+  .exo-top .plus-chip { margin:8px 0 0; min-height:44px; padding:0 14px; font-size:12px; border-radius:4px; color:var(--white); display:inline-flex; align-items:center; }
+  /* « Aujourd'hui » (module commun) : lisible d'un coup d'œil */
+  .exo-card .plus-guide { font-size:14px; line-height:1.45; padding:8px 11px; }
+  .exo-card .plus-guide .pg-k { font-size:12px; letter-spacing:0.07em; margin-bottom:2px; }
+  /* Chrono : une barre compacte en bas, qui laisse voir la série suivante */
+  #rest-chrono { position:fixed; left:50%; bottom:calc(10px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(160%); z-index:300; width:min(420px, calc(100vw - 20px)); background:var(--card-2); border:1px solid #352b2a; border-radius:8px; box-shadow:var(--shadow); padding:8px 8px 8px 14px; opacity:0; visibility:hidden; transition:transform 0.32s var(--ease), opacity 0.28s, visibility 0s linear .32s; overflow:hidden; }
+  #rest-chrono.visible { transform:translateX(-50%) translateY(0); opacity:1; visibility:visible; transition:transform 0.32s var(--ease), opacity 0.28s; }
+  .rc-row { display:flex; align-items:center; gap:6px; }
+  .rc-left { flex:1; min-width:0; }
+  .rc-label { display:block; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.04em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rc-time { font-family:'Bebas Neue',sans-serif; font-size:40px; letter-spacing:0.04em; font-variant-numeric:tabular-nums; color:var(--white); line-height:1; }
   .rc-time.running { color:var(--red); }
-  .rc-controls { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-  .rc-btn { padding:11px 0; border-radius:4px; border:1px solid var(--border); font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.08em; cursor:pointer; background:transparent; color:var(--muted); transition:background 0.15s, color 0.15s, transform 0.1s; }
+  #rest-chrono.fini .rc-time { color:var(--green); }
+  #rest-chrono.fini .rc-label { color:var(--green); }
+  .rc-bar { position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--red); transition:width .25s linear; }
+  #rest-chrono.fini .rc-bar { background:var(--green); }
+  .rc-btn { min-width:64px; min-height:48px; padding:0 10px; border-radius:6px; border:1px solid var(--border); font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.06em; cursor:pointer; background:transparent; color:var(--white); touch-action:manipulation; transition:background 0.15s, color 0.15s, transform 0.1s; }
   .rc-btn:active { transform:scale(0.96); }
-  .rc-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .rc-btn.primary { background:var(--red); border-color:var(--red); color:#fff; min-width:84px; }
+  .rc-close { width:44px; height:48px; background:none; border:none; color:var(--muted); font-size:24px; line-height:1; cursor:pointer; font-family:inherit; touch-action:manipulation; }
+  body.chrono-ouvert { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
+  /* Petit retour « Synchronisé » : en haut, pour rester visible quand le clavier est ouvert */
+  #sync-status { position:fixed; left:50%; transform:translateX(-50%); top:calc(6px + env(safe-area-inset-top)); z-index:310; white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,0.5); font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.02em; padding:7px 12px; border-radius:20px; pointer-events:none; transition:opacity 0.3s; }
   .kg-wrap { display:flex; align-items:center; border-right:1px solid var(--line-soft); }
   .kg-wrap .serie-input { border-right:none; flex:1; }
-  .kbd-toggle { background:none; border:none; color:var(--muted2); font-size:13px; padding:0 6px 0 2px; cursor:pointer; flex-shrink:0; line-height:1; }
+  .kbd-toggle { background:none; border:none; color:var(--muted2); font-size:14px; width:34px; min-height:48px; padding:0; cursor:pointer; flex-shrink:0; line-height:1; touch-action:manipulation; }
   .kbd-toggle.text-mode { color:var(--gold); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -186,14 +225,16 @@
   <div class="cycle-badge">Cycle 2 · S15 à S24<strong id="cycle-label">Lower · Focus fessiers</strong></div>
 </div>
 
-<div class="week-selector" id="week-selector"></div>
+<div class="barre">
+<nav class="week-selector" id="week-selector" aria-label="Semaine"></nav>
 
-<div class="tabs">
-  <button class="tab active-lower-a" id="tab-lower-a" onclick="switchTab('lower-a')">Séance 1<br><span style="font-size:8px;color:var(--muted)">Position longue</span></button>
-  <button class="tab" id="tab-lower-b" onclick="switchTab('lower-b')">Séance 2<br><span style="font-size:8px;color:var(--muted)">Largeur</span></button>
-  <button class="tab" id="tab-lower-c" onclick="switchTab('lower-c')">Séance 3<br><span style="font-size:8px;color:var(--muted)">Contraction</span></button>
-  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span style="font-size:8px;color:var(--muted)">Hebdo</span></button>
-  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<br><span style="font-size:8px;color:var(--muted)">Poids · Mensur.</span></button>
+<div class="tabs" aria-label="Séance">
+  <button class="tab active-lower-a" id="tab-lower-a" onclick="switchTab('lower-a')">Séance 1<span class="tab-sub">Position longue</span></button>
+  <button class="tab" id="tab-lower-b" onclick="switchTab('lower-b')">Séance 2<span class="tab-sub">Largeur</span></button>
+  <button class="tab" id="tab-lower-c" onclick="switchTab('lower-c')">Séance 3<span class="tab-sub">Contraction</span></button>
+  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<span class="tab-sub">Hebdo</span></button>
+  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<span class="tab-sub">Poids · Mensur.</span></button>
+</div>
 </div>
 
 <div id="sessions-container"></div>
@@ -212,30 +253,30 @@
 
   <div class="bilan-field">
     <div class="bilan-label">Poids de la semaine (kg) <span class="bilan-scale-hint">matin à jeun</span></div>
-    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
+    <input type="text" inputmode="decimal" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
   </div>
 
   <div class="bilan-field">
     <div class="bilan-label">Calories moyennes <span class="bilan-scale-hint">kcal / jour, moyenne de la semaine</span></div>
-    <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
+    <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
   </div>
 
   <div class="bilan-grid">
     <div class="bilan-field">
       <div class="bilan-label">Nutrition tenue <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Sommeil <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Énergie / forme <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Fatigue / courbatures <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
     </div>
   </div>
 
@@ -288,7 +329,7 @@
   </div>
 
   <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveSession('corp')">ENREGISTRER</button>
-  <button class="reset-btn" onclick="resetCorp()">Effacer le suivi corporel</button>
+  <button type="button" class="reset-btn" onclick="resetCorp(this)">Effacer le suivi corporel</button>
   <div class="spacer"></div>
 </div>
 
@@ -415,11 +456,13 @@ function showSyncStatus(ok){
   if(!el){
     el=document.createElement('div');
     el.id='sync-status';
-    el.style.cssText='position:fixed;bottom:12px;right:12px;z-index:200;font-size:10px;letter-spacing:0.05em;padding:6px 12px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    el.setAttribute('role','status');
     document.body.appendChild(el);
   }
-  if(ok){ el.textContent='✓ Synchronisé'; el.style.background='rgba(62,184,122,0.15)'; el.style.color='#3eb87a'; }
-  else { el.textContent='⟳ Hors-ligne (sauvé local)'; el.style.background='rgba(201,168,76,0.15)'; el.style.color='#c9a84c'; }
+  if(ok){ el.textContent='✓ Synchronisé'; el.style.background='#0f2a1c'; el.style.color='#3eb87a'; }
+  else { el.textContent='⟳ Hors-ligne (sauvé local)'; el.style.background='#2a2412'; el.style.color='#c9a84c'; }
+  /* juste sous la barre des semaines, pour ne pas cacher la semaine en cours */
+  try{ const b=document.querySelector('.barre'); el.style.top = Math.max(6, (b ? b.getBoundingClientRect().bottom : 0) + 6) + 'px'; }catch(e){}
   el.style.opacity='1';
   clearTimeout(syncStatusTimer);
   syncStatusTimer=setTimeout(()=>{ el.style.opacity='0'; },1800);
@@ -450,7 +493,7 @@ function buildWeekSelector(){
   const sel=document.getElementById('week-selector');
   let html='';
   for(let w=PREMIERE_SEMAINE;w<=NB_SEMAINES;w++){
-    html+=`<button class="week-btn${w===PREMIERE_SEMAINE?' active':''}" data-week="${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
+    html+=`<button type="button" class="week-btn${w===PREMIERE_SEMAINE?' active':''}" data-week="${w}" aria-label="Semaine ${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
   }
   sel.innerHTML=html;
 }
@@ -473,30 +516,31 @@ function buildSessions(){
           <div class="exo-info">
             <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
             <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
+            <button type="button" class="lire-plus" aria-expanded="false" onclick="ouvrirConsigne(this)">Lire toute la consigne</button>
             <div class="pr-badge" id="pr-${sid}-e${ei}"></div>
           </div>
-          <div style="text-align:right"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><div class="exo-repos" id="rep-${sid}-e${ei}">${exo.repos||''}</div><button class="rest-chip" onclick="restChrono.startFor()">Repos</button></div>
+          <div class="exo-side"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><div class="exo-repos" id="rep-${sid}-e${ei}">${exo.repos||''}</div><button type="button" class="rest-chip" id="chip-${sid}-e${ei}" onclick="restChrono.startFor(reposSec('${sid}',${ei}))">${exo.repos||'Repos'}</button></div>
         </div>
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
-        <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RPE</div><div class="col-h">✓</div></div>
+        <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RPE</div><div class="col-h">Fait</div></div>
         <div class="series-rows">`;
       for(let s2=1;s2<=maxSeries(exo);s2++){
         html+=`<div class="serie-row" id="row-${sid}-e${ei}-s${s2}">
           <div class="serie-num">S${s2}</div>
           <div class="kg-wrap">
-            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
-            <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+            <input type="text" inputmode="decimal" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, kilos" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
+            <button type="button" class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte" aria-label="Clavier texte pour les kilos">✎</button>
           </div>
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
-          <div class="serie-check"><button class="check-btn" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, répétitions" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" aria-label="Série ${s2}, RPE" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
+          <div class="serie-check"><button type="button" class="check-btn" aria-label="Série ${s2} faite" aria-pressed="false" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
         </div>`;
       }
       html+=`</div></div>`;
     });
     html+=`<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${sid}">Semaine 1</span></div><textarea class="note-input" id="note-${sid}" placeholder="Si tu changes un exercice, note-le ici. Douleur genou ou épaule sur un exo, note-le aussi. Ressenti, ajustements..."></textarea></div>
       <button class="save-btn" onclick="saveSession('${sid}')">ENREGISTRER LA SÉANCE</button>
-      <button class="reset-btn" onclick="resetSession('${sid}')">Effacer cette séance (semaine en cours)</button>
+      <button type="button" class="reset-btn" onclick="resetSession('${sid}',this)">Effacer cette séance (semaine en cours)</button>
       <div class="spacer"></div></div>`;
   });
   container.innerHTML=html;
@@ -519,7 +563,7 @@ function loadAll(){
         });
         const chk=localStorage.getItem(getKey(sid,ei,s,'chk',currentWeek))==='1';
         const chkEl=document.getElementById(`chk-${sid}-e${ei}-s${s}`);
-        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';}
+        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';chkEl.setAttribute('aria-pressed',chk?'true':'false');}
       }
       updateRef(sid,ei);
       updatePR(sid,ei);
@@ -581,6 +625,7 @@ function toggleCheck(session,exoIdx,serie){
   localStorage.setItem(key,cur?'0':'1');
   const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
   if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
+  btn.setAttribute('aria-pressed',cur?'false':'true');
   const exoName=exoVu(session,exoIdx,currentWeek).nom;
   syncField(session,exoIdx,exoName,serie,'chk',cur?'0':'1',currentWeek);
   updateWeekFills();
@@ -598,8 +643,16 @@ function saveSession(session){
   setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
 }
 
-function resetSession(session){
-  if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
+/* Effacer demande un 2e toucher sur le même bouton, dans les 4 secondes : la page le dit. */
+function confirmerDansLaPage(btn,texte){
+  if(!btn) return true;
+  if(btn.classList.contains('confirmer')){ clearTimeout(btn._t); btn.classList.remove('confirmer'); btn.textContent=btn.dataset.orig; return true; }
+  btn.dataset.orig=btn.textContent; btn.classList.add('confirmer'); btn.textContent=texte;
+  btn._t=setTimeout(()=>{ btn.classList.remove('confirmer'); btn.textContent=btn.dataset.orig; },4000);
+  return false;
+}
+function resetSession(session,btn){
+  if(!confirmerDansLaPage(btn,`Touche encore pour effacer la semaine ${currentWeek}`)) return;
   PROGRAMME[session].exos.forEach((exo,ei)=>{
     for(let s=1;s<=maxSeries(exo);s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
@@ -675,33 +728,81 @@ function majNomsSemaine(){
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.textContent=t||''; };
     const carte=document.getElementById(`card-${sid}-e${ei}`); if(carte) carte.style.display = (currentWeek<exo.depuis && !exo.avant) ? 'none' : '';
     set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target);
-    set(`pres-${sid}-e${ei}`,v.pres); set(`rep-${sid}-e${ei}`,v.repos);
+    set(`pres-${sid}-e${ei}`,v.pres); set(`rep-${sid}-e${ei}`,v.repos); set(`chip-${sid}-e${ei}`,v.repos||'Repos');
     for(let s=1;s<=maxSeries(exo);s++){ const r=document.getElementById(`row-${sid}-e${ei}-s${s}`); if(r) r.style.display = s<=seriesVu(sid,ei,currentWeek) ? '' : 'none'; }
   }));
 }
 
+/* Un « Touche encore pour effacer » en attente est annulé dès qu'on change de semaine ou de séance :
+   le 2e toucher ne doit jamais effacer une autre semaine que celle annoncée. */
+function annulerEffacer(){
+  document.querySelectorAll('.reset-btn.confirmer').forEach(b=>{ clearTimeout(b._t); b.classList.remove('confirmer'); if(b.dataset.orig) b.textContent=b.dataset.orig; });
+}
 function switchWeek(week){
+  annulerEffacer();
   currentWeek=week;
   try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
-  document.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
-  const wb=document.querySelector(`.week-btn[data-week="${week}"]`); wb.classList.add('active');
-  try{ wb.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
+  document.querySelectorAll('.week-btn').forEach(b=>{ b.classList.remove('active'); b.removeAttribute('aria-current'); });
+  const wb=document.querySelector(`.week-btn[data-week="${week}"]`); wb.classList.add('active'); wb.setAttribute('aria-current','true');
+  centrer(wb);
   SESSIONS.forEach(sid=>{
     const pill=document.getElementById(`pill-${sid}`); if(pill) pill.textContent=`Semaine ${week}`;
     const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
   });
-  loadAll(); loadCorpMens(); majNomsSemaine();
+  loadAll(); loadCorpMens(); majNomsSemaine(); majConsignes();
+}
+/* Fait défiler la barre (semaines ou séances) pour montrer le bouton choisi, sans bouger la page. */
+function centrer(btn){
+  const bar=btn && btn.parentElement; if(!bar) return;
+  try{ bar.scrollLeft = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth)/2; }catch(e){}
 }
 
 function switchTab(id){
+  annulerEffacer();
   try{ localStorage.setItem(CLIENT_ID+'-onglet', id); }catch(e){}
   document.querySelectorAll('.session').forEach(s=>s.classList.remove('visible'));
   document.querySelectorAll('.tab').forEach(t=>t.className='tab');
   document.getElementById(`session-${id}`).classList.add('visible');
-  document.getElementById(`tab-${id}`).className=`tab active-${id}`;
+  document.querySelectorAll('.tab').forEach(t=>t.removeAttribute('aria-current'));
+  const tb=document.getElementById(`tab-${id}`); tb.className=`tab active-${id}`; tb.setAttribute('aria-current','page');
+  centrer(tb);
   document.getElementById('week-selector').style.display='flex';
   window.scrollTo(0,0);
+  majConsignes();
 }
+
+/* Consignes : 3 lignes, puis « Lire toute la consigne » si le texte est plus long. Le texte ne change pas. */
+function ouvrirConsigne(btn){
+  const carte=btn.closest('.exo-card'); const ouvert=carte.classList.toggle('consigne-ouverte');
+  btn.textContent = ouvert ? 'Réduire la consigne' : 'Lire toute la consigne';
+  btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+}
+function majConsignes(){
+  document.querySelectorAll('.session.visible .exo-card').forEach(carte=>{
+    const t=carte.querySelector('.exo-target'), b=carte.querySelector('.lire-plus'); if(!t||!b) return;
+    if(carte.classList.contains('consigne-ouverte')) { b.hidden=false; return; }
+    b.hidden = t.scrollHeight <= t.clientHeight + 2;
+  });
+}
+window.addEventListener('resize', ()=>majConsignes());
+
+/* Le repos de l'exo affiché cette semaine, en secondes (« Repos 90 s », « Repos 2 min »). */
+function reposSec(sid,ei){
+  const t=String((exoVu(sid,ei,currentWeek)||{}).repos||'');
+  const m=t.match(/(\d+(?:[.,]\d+)?)\s*min/i); if(m) return Math.round(parseFloat(m[1].replace(',','.'))*60);
+  const s=t.match(/(\d+)\s*s/i); return s ? parseInt(s[1],10) : 0;
+}
+
+/* Entrée (« suivant » sur le clavier) passe à la case suivante de la séance. */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' || e.isComposing) return;
+  const el=e.target; if(!el.matches || !el.matches('.serie-input, .bilan-num')) return;
+  e.preventDefault();
+  const zone=el.closest('.session'); if(!zone) return;
+  const champs=[...zone.querySelectorAll('input.serie-input, input.bilan-num, textarea.bilan-txt')].filter(x=>x.offsetParent!==null);
+  const suiv=champs[champs.indexOf(el)+1];
+  if(suiv){ suiv.focus(); try{ suiv.select(); }catch(_){} } else el.blur();
+});
 
 /* ===== CORPOREL ===== */
 function buildPoids(){
@@ -711,7 +812,7 @@ function buildPoids(){
       <div class="serie-num">S${w}</div>
       <input type="text" inputmode="decimal" class="serie-input" placeholder="—" id="cpoids-w${w}" oninput="saveCorpField('poids',${w},this.value)">
       <div class="serie-input" id="cdelta-w${w}" style="border-right:1px solid #131313;color:var(--muted)">—</div>
-      <input type="text" inputmode="text" autocapitalize="off" class="serie-input" placeholder="—" id="crem-w${w}" style="border-right:none;font-size:11px" oninput="saveCorpField('rem',${w},this.value)">
+      <input type="text" inputmode="text" autocapitalize="off" class="serie-input" placeholder="—" id="crem-w${w}" style="border-right:none;font-size:16px" oninput="saveCorpField('rem',${w},this.value)">
     </div>`;
   }
   c.innerHTML=html;
@@ -759,8 +860,8 @@ function loadCorpMens(){
   const h=document.getElementById('mens-week-h');
   if(h) h.textContent=`Semaine ${currentWeek}`;
 }
-function resetCorp(){
-  if(!confirm('Effacer tout le suivi corporel ?')) return;
+function resetCorp(btn){
+  if(!confirmerDansLaPage(btn,'Touche encore pour tout effacer (poids et mensurations)')) return;
   for(let w=1;w<=NB_SEMAINES;w++){ localStorage.removeItem(`corp-poids-w${w}`); localStorage.removeItem(`corp-rem-w${w}`); }
   MENSURATIONS.forEach((z,i)=>{for(let w=1;w<=NB_SEMAINES;w++) localStorage.removeItem(`corp-mens-${i}-${semKey(w)}`);});
   loadCorpPoids(); loadCorpMens();
@@ -787,19 +888,21 @@ loadCorpMens();
   if(!w || w<PREMIERE_SEMAINE || w>NB_SEMAINES){ w=PREMIERE_SEMAINE; for(let i=NB_SEMAINES;i>=PREMIERE_SEMAINE;i--){ if(weekHasData(i)){ w=i; break; } } }
   switchWeek(w);
 })();
+try{ document.fonts && document.fonts.ready.then(()=>majConsignes()); }catch(e){}
 </script>
 
 <!-- Chronomètre de repos -->
-<div id="rest-chrono">
-  <div class="rc-top">
-    <span class="rc-label">Chrono repos</span>
-    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
+<div id="rest-chrono" role="timer" aria-label="Chrono de repos">
+  <div class="rc-row">
+    <div class="rc-left">
+      <span class="rc-label" id="rc-label">Chrono repos</span>
+      <div class="rc-time" id="rc-time">0:00</div>
+    </div>
+    <button type="button" class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
+    <button type="button" class="rc-btn" onclick="restChrono.reset()" aria-label="Remettre le chrono à zéro">Reset</button>
+    <button type="button" class="rc-close" onclick="restChrono.hide()" aria-label="Fermer le chrono">×</button>
   </div>
-  <div class="rc-time" id="rc-time">0:00</div>
-  <div class="rc-controls">
-    <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
-    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
-  </div>
+  <div class="rc-bar" id="rc-bar"></div>
 </div>
 
 <script>
@@ -810,7 +913,7 @@ loadCorpMens();
    chrono à zéro. On stocke l'heure de départ pour reprendre pile où on en était. */
 const restChrono = (function(){
   const LS_KEY = 'rest-chrono-state';
-  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0, cible=0, vibre=false;
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -822,27 +925,38 @@ const restChrono = (function(){
   function persist(){
     try {
       if(running || elapsed>0 || baseElapsed>0){
-        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible()}));
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible}));
       } else {
         localStorage.removeItem(LS_KEY);
       }
     } catch(e){}
   }
 
+  /* Le repos prévu pour l'exo s'affiche à côté : vert et une vibration quand il est atteint. */
   function render(){
     const t=timeEl(); if(!t) return;
     t.textContent = fmt(elapsed);
     t.classList.toggle('running', running);
+    const fini = cible>0 && elapsed>=cible;
+    const b=box(); if(b) b.classList.toggle('fini', fini);
+    const lab=document.getElementById('rc-label');
+    if(lab) lab.textContent = cible>0 ? (fini ? 'Repos fait, à toi' : 'Objectif '+fmt(cible)) : 'Chrono repos';
+    const bar=document.getElementById('rc-bar');
+    if(bar) bar.style.width = cible>0 ? Math.min(100, elapsed/cible*100)+'%' : '0';
+    if(fini && running && !vibre){ vibre=true; try{ navigator.vibrate && navigator.vibrate([180,90,180]); }catch(e){} }
+    if(!fini) vibre=false;
   }
+  function corps(){ document.body.classList.toggle('chrono-ouvert', isVisible()); }
 
   function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
   function loop(){ recompute(); render(); }
   function startTick(){ clearInterval(tick); tick=setInterval(loop, 250); }
 
   return {
-    open(){ box().classList.add('visible'); persist(); },
+    open(){ box().classList.add('visible'); corps(); persist(); },
     // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
-    startFor(){
+    startFor(sec){
+      cible = sec>0 ? sec : 0; vibre=false;
       this.open();
       elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
       toggleBtn().textContent='Stop';
@@ -866,23 +980,23 @@ const restChrono = (function(){
       toggleBtn().textContent='Départ';
       render(); persist();
     },
-    hide(){ box().classList.remove('visible'); persist(); },
+    hide(){ box().classList.remove('visible'); corps(); persist(); },
     // rattrape l'affichage au retour d'arrière-plan (Safari gèle les timers)
     sync(){ if(running){ recompute(); render(); if(!tick) startTick(); } },
     // restaure l'état après un rechargement complet de l'onglet
     restore(){
       let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
       if(!s) return;
-      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now();
+      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now(); cible=s.cible||0; vibre=true;
       if(running){
         recompute();
         toggleBtn().textContent='Stop';
-        if(s.visible) box().classList.add('visible');
+        if(s.visible){ box().classList.add('visible'); corps(); }
         render(); startTick();
       } else if(baseElapsed>0){
         elapsed=baseElapsed;
         toggleBtn().textContent='Reprendre';
-        if(s.visible) box().classList.add('visible');
+        if(s.visible){ box().classList.add('visible'); corps(); }
         render();
       }
     }

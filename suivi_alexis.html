@@ -9,7 +9,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Suivi · Alexis</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -20,19 +20,19 @@
     --blue: #4a9fe8; --blue-dim: rgba(74,159,232,0.08);
     --purple: #9b7ede; --purple-dim: rgba(155,126,222,0.08);
     --teal: #5db8a8; --teal-dim: rgba(93,184,168,0.08);
-    --green: #3eb87a; --white: #f0ede8; --muted: #555; --muted2: #333;
+    --green: #3eb87a; --white: #f0ede8; --muted: #8e8e8e; --muted2: #6b6b6b;
   }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; min-height:100vh; padding-bottom:40px; }
 
-  .header { padding:24px 16px 16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-end; justify-content:space-between; position:sticky; top:0; background:var(--black); z-index:100; }
+  .header { padding:24px 16px 16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-end; justify-content:space-between; background:var(--black); padding-top:calc(24px + env(safe-area-inset-top)); }
   .eyebrow { font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:var(--red); margin-bottom:4px; }
   h1 { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:0.04em; line-height:1; }
   h1 span { color:var(--red); }
   .cycle-badge { font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); text-align:right; line-height:1.4; }
   .cycle-badge strong { color:var(--gold); font-weight:500; display:block; font-size:11px; }
 
-  .week-selector { display:flex; gap:5px; padding:12px 12px; background:var(--dark); border-bottom:1px solid var(--border); position:sticky; top:69px; z-index:99; overflow-x:auto; scrollbar-width:none; }
+  .week-selector { display:flex; gap:5px; padding:12px 12px; background:var(--dark); border-bottom:1px solid var(--border); overflow-x:auto; scrollbar-width:none; }
   .week-selector::-webkit-scrollbar { display:none; }
   .week-btn { flex:0 0 auto; min-width:46px; padding:9px 0; border-radius:2px; font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.06em; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--muted); transition:all 0.15s; text-align:center; }
   .week-btn.active { background:var(--red-dim); border-color:rgba(230,50,50,0.4); color:var(--red); }
@@ -265,6 +265,139 @@
   .budget-barre { height:6px; background:var(--dark); border:1px solid var(--border); border-radius:3px; margin-top:10px; overflow:hidden; }
   .budget-barre > div { height:100%; background:var(--green); }
   .budget-barre.trop > div { background:var(--red); }
+
+  /* ================= ERGONOMIE AU TÉLÉPHONE (lisibilité, cibles, saisie) ================= */
+  body { padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  body.chrono-ouvert { padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+  .nav-colle { position:sticky; top:0; z-index:100; background:var(--black); padding-top:env(safe-area-inset-top); }
+  .eyebrow { font-size:10px; }
+  .cycle-badge { font-size:10px; }
+  .cycle-badge strong { font-size:12px; }
+  .week-selector { padding:8px 12px; scroll-padding:0 12px; }
+  .week-btn { min-height:44px; min-width:48px; font-size:17px; padding:0; }
+  .week-btn.active { border-width:2px; }
+  .tabs { padding:10px 12px 8px; background:var(--black); }
+  .tab { min-height:44px; padding:7px 12px; font-size:11px; }
+  .tab .t-sub { display:block; font-size:10px; letter-spacing:0.06em; color:var(--muted); margin-top:1px; }
+  .tab[class*="active-"] { border-width:1px; box-shadow:inset 0 -2px 0 currentColor; }
+  .tab .t-next { font-size:9px; top:-8px; }
+  .week-banner { font-size:13px; padding:8px 12px; }
+  .week-banner button { font-size:12px; min-height:44px; padding:6px 10px; }
+
+  .session-tag { font-size:11px; }
+  .session-title { font-size:26px; }
+  .session-week-pill { font-size:11px; }
+  .session-sub { font-size:13px; line-height:1.45; }
+  .prog-rule, .maj-bloc, .repos-an { font-size:13px; }
+  .diete-intro { font-size:13.5px; line-height:1.65; }
+  .diete-sec { font-size:11px; }
+  .cible, .bilan-intro { font-size:13px; }
+  .cs-top .p { font-size:12px; }
+  .cs-c .k, .macro .k { font-size:10px; }
+  .cs-msg { font-size:13px; }
+  .dj-repas .r { font-size:10px; }
+  .liste-encas .le { font-size:13px; }
+  .liste-encas .le .v { font-size:12px; }
+  details.jour-type summary { min-height:48px; align-items:center; }
+  .repos-an .ra-t, .maj-bloc .mb-date { font-size:10px; }
+  .next-card .nc-k { font-size:11px; }
+  .next-card .nc-s { font-size:13px; }
+  .next-card button { min-height:50px; }
+
+  /* La carte d'un exercice : nom, consigne pleine largeur, puis la ligne d'actions */
+  .exo-top { flex-wrap:wrap; padding:12px 14px 8px; }
+  .exo-num { font-size:12px; color:var(--muted); }
+  .exo-name { font-size:15.5px; }
+  .exo-target { font-size:12.5px; line-height:1.5; margin-top:4px; color:var(--muted); }
+  .exo-target .ec-m { color:var(--white); font-weight:500; }
+  .exo-target .ec-t { display:block; margin-top:4px; color:#c9c5bf; }
+  .pr-badge { font-size:11.5px; margin-top:5px; }
+  .exo-act { flex:1 1 100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px; }
+  .exo-act .exo-prescription { font-size:19px; margin-right:auto; }
+  .rest-chip { margin-top:0; min-height:44px; padding:0 14px; font-size:12px; letter-spacing:0.08em; border-radius:3px; gap:6px; }
+  .rest-chip::before { font-size:14px; }
+  .rest-chip b { font-weight:500; font-variant-numeric:tabular-nums; letter-spacing:0.04em; }
+  .exo-act .plus-chip { margin:0; min-height:44px; padding:0 14px; font-size:12px; border-radius:3px; border-color:#2c2c2c; }
+  .last-week-ref { font-size:12px; color:var(--muted); font-style:normal; padding:0 14px 8px; }
+  .last-week-ref b { color:var(--white); }
+  .exo-card .plus-guide { font-size:13px; line-height:1.5; padding:8px 11px; }
+  .exo-card .plus-guide .pg-k { font-size:10px; }
+  .plus-feuille .plus-fermer { width:44px; height:44px; }
+
+  /* La saisie : 16 px minimum (sinon l'iPhone zoome), cibles de 44 px */
+  .col-header, .serie-row { grid-template-columns:42px 1fr 1fr 1fr 48px; }
+  .col-h { font-size:10px; color:var(--muted); }
+  .serie-row { min-height:50px; transition:box-shadow 0.25s; }
+  .serie-row.notee { box-shadow:inset 3px 0 0 var(--green); }
+  .serie-input, .bilan-num, .bilan-txt, .note-input { scroll-margin-top:190px; scroll-margin-bottom:170px; }
+  .serie-num { font-size:12px; color:var(--muted); }
+  .serie-num .facult { font-size:9px; }
+  .serie-facult { opacity:1; }
+  .serie-facult .serie-input, .serie-facult .serie-num { background:rgba(201,168,76,0.03); }
+  .serie-input, .serie-input.rir { font-size:16px; padding:13px 4px; min-height:48px; }
+  .serie-input.rir { color:#c9c5bf; }
+  .serie-input::placeholder { font-size:16px; color:#4a4a4a; }
+  .serie-input:focus { background:rgba(230,50,50,0.07); box-shadow:inset 0 0 0 2px rgba(230,50,50,0.55); }
+  .kbd-toggle { min-width:30px; min-height:44px; padding:0 6px; font-size:14px; color:var(--muted2); }
+  .check-btn { width:34px; height:34px; font-size:15px; border-color:var(--muted2); }
+  .serie-check { padding:6px 4px; }
+  .note-label { font-size:10.5px; }
+  .note-input, .bilan-txt { font-size:16px; }
+  .save-btn { min-height:50px; font-size:17px; }
+  .save-hint { margin-top:8px; font-size:12px; color:var(--muted); text-align:center; line-height:1.45; }
+  .finish-msg { font-size:13px; }
+  .reset-btn { min-height:44px; font-size:12.5px; margin-top:14px; }
+  .reset-btn.arme { border-color:var(--red); color:#fff; background:var(--red-dim); font-weight:500; }
+  .mens-label { font-size:13px; }
+  .mens-row.auj .mens-label { color:var(--gold); font-weight:500; }
+  .mens-row.auj { background:rgba(201,168,76,0.05); }
+  .mens-row.auj .mens-label::after { content:"aujourd'hui"; display:block; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; font-weight:400; }
+
+  /* Bilan : l'indication passe sous le titre au lieu d'être écrasée à droite */
+  .bilan-label { font-size:11px; flex-wrap:wrap; gap:2px 10px; justify-content:flex-start; }
+  .bilan-scale-hint { font-size:11px; color:var(--muted); }
+  .bilan-num { min-height:52px; }
+  .bilan-num::placeholder { color:#4a4a4a; }
+  .bilan-num:focus, .bilan-txt:focus, .note-input:focus { background:rgba(255,255,255,0.03); box-shadow:inset 0 0 0 2px rgba(201,168,76,0.45); }
+
+  /* Chrono de repos : une barre en bas, qui ne cache plus les séries */
+  #rest-chrono { left:0; right:0; bottom:0; width:auto; transform:translateY(110%); border-radius:10px 10px 0 0; border-bottom:none; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,0.6); }
+  #rest-chrono.visible { transform:translateY(0); }
+  .rc-row { display:flex; align-items:center; gap:10px; }
+  .rc-left { flex:1; min-width:0; }
+  .rc-label { font-size:10.5px; color:var(--muted); display:block; }
+  .rc-time { font-size:44px; text-align:left; margin:0; }
+  .rc-time.fini { color:var(--green); }
+  .rc-barre { height:3px; background:var(--border); border-radius:2px; margin-top:6px; overflow:hidden; }
+  .rc-barre > div { height:100%; width:0; background:var(--red); }
+  .rc-time.fini + .rc-barre > div { background:var(--green); }
+  .rc-controls { display:flex; gap:6px; }
+  .rc-btn { min-height:48px; min-width:72px; padding:0 10px; font-size:15px; color:var(--white); }
+  .rc-close { width:44px; height:48px; font-size:24px; color:var(--muted); border:1px solid var(--border); border-radius:2px; }
+
+  /* En bas au centre (en haut, il cachait la semaine en cours à chaque saisie), au-dessus du chrono quand il est ouvert. */
+  #sync-status { top:auto !important; bottom:calc(14px + env(safe-area-inset-bottom)) !important; right:auto !important; left:50% !important; transform:translateX(-50%); font-size:12px !important; z-index:400 !important; background:#151515 !important; border:1px solid currentColor; box-shadow:0 4px 18px rgba(0,0,0,0.7); white-space:nowrap; }
+
+  /* Accessibilité */
+  button:focus-visible, summary:focus-visible, .tab:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  }
+  body.chrono-ouvert #sync-status { bottom:calc(104px + env(safe-area-inset-bottom)) !important; }
+  /* De 381 à 430 px : boutons un peu plus serrés pour que la fourchette, Repos et Courbe tiennent sur une ligne (sinon Courbe partait seul à la ligne). */
+  @media (max-width:430px) {
+    .exo-act { gap:6px; }
+    .exo-act .rest-chip, .exo-act .plus-chip { padding:0 10px; letter-spacing:0.05em; }
+  }
+  @media (max-width:380px) {
+    .exo-act .exo-prescription { flex-basis:100%; }
+    .exo-act .rest-chip, .exo-act .plus-chip { flex:1; justify-content:center; }
+  }
+  @media (max-width:370px) {
+    .tab { padding:7px 10px; }
+    .rc-btn { min-width:60px; }
+    .rc-time { font-size:38px; }
+  }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -288,20 +421,22 @@
   <div class="cycle-badge">3 mois · 13 semaines<strong id="cycle-label">Full body A · B · C</strong></div>
 </div>
 
-<div class="week-selector" id="week-selector"></div>
+<nav class="nav-colle" aria-label="Semaines et onglets">
+<div class="week-selector" id="week-selector" aria-label="Semaine"></div>
 <div class="week-banner" id="week-banner" hidden></div>
 
 <div class="tabs" id="tabs">
-  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span style="font-size:8px;color:var(--muted)">À lire</span></button>
-  <button class="tab" id="tab-programme" onclick="switchTab('programme')">Séances<br><span style="font-size:8px;color:var(--muted)">Bientôt</span></button>
-  <button class="tab" id="tab-fullA" onclick="switchTab('fullA')">Séance A<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Jambes</span></button>
-  <button class="tab" id="tab-fullB" onclick="switchTab('fullB')">Séance B<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Bras</span></button>
-  <button class="tab" id="tab-fullC" onclick="switchTab('fullC')">Séance C<br><span style="font-size:8px;color:var(--muted)">Dos · Pecs · Épaules</span></button>
-  <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<br><span style="font-size:8px;color:var(--muted)">Budget · Guides</span></button>
-  <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<br><span style="font-size:8px;color:var(--muted)">Poids · Kcal</span></button>
-  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span style="font-size:8px;color:var(--muted)">Dimanche</span></button>
-  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<br><span style="font-size:8px;color:var(--muted)">Mensurations</span></button>
+  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span class="t-sub">À lire</span></button>
+  <button class="tab" id="tab-programme" onclick="switchTab('programme')">Séances<br><span class="t-sub">Bientôt</span></button>
+  <button class="tab" id="tab-fullA" onclick="switchTab('fullA')">Séance A<br><span class="t-sub">Pecs · Dos · Jambes</span></button>
+  <button class="tab" id="tab-fullB" onclick="switchTab('fullB')">Séance B<br><span class="t-sub">Pecs · Dos · Bras</span></button>
+  <button class="tab" id="tab-fullC" onclick="switchTab('fullC')">Séance C<br><span class="t-sub">Dos · Pecs · Épaules</span></button>
+  <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<br><span class="t-sub">Budget · Guides</span></button>
+  <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<br><span class="t-sub">Poids · Kcal</span></button>
+  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span class="t-sub">Dimanche</span></button>
+  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<br><span class="t-sub">Mensurations</span></button>
 </div>
+</nav>
 
 <!-- CONSIGNES -->
 <div class="session visible" id="session-consignes">
@@ -651,54 +786,54 @@
 
   <div class="bilan-field">
     <div class="bilan-label">Poids de la semaine (kg) <span class="bilan-scale-hint">se remplit tout seul avec la moyenne de l'onglet Pesées</span></div>
-    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
+    <input type="text" inputmode="decimal" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
   </div>
 
   <div class="bilan-grid">
     <div class="bilan-field">
       <div class="bilan-label">Kcal / jour <span class="bilan-scale-hint">moyenne, auto</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Protéines / jour <span class="bilan-scale-hint">moyenne, auto</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-proteines" oninput="saveBilan('proteines',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-proteines" oninput="saveBilan('proteines',this.value)">
     </div>
   </div>
 
   <div class="bilan-field">
     <div class="bilan-label">Tour de taille (cm) <span class="bilan-scale-hint">au nombril, matin à jeun, sans serrer</span></div>
-    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-taille" oninput="saveBilan('taille',this.value)">
+    <input type="text" inputmode="decimal" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-taille" oninput="saveBilan('taille',this.value)">
   </div>
 
   <div class="bilan-field">
     <div class="bilan-label">Pas par jour <span class="bilan-scale-hint">moyenne de la semaine</span></div>
-    <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-pas" oninput="saveBilan('pas',this.value)">
+    <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-pas" oninput="saveBilan('pas',this.value)">
   </div>
 
   <div class="bilan-grid">
     <div class="bilan-field">
       <div class="bilan-label">Nutrition tenue <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Sommeil <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Énergie / forme <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Fatigue / courbatures <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Stress <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-stress" oninput="saveBilan('stress',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-stress" oninput="saveBilan('stress',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Faim <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-faim" oninput="saveBilan('faim',this.value)">
+      <input type="text" inputmode="numeric" class="bilan-num" enterkeyhint="next" placeholder="—" id="bilan-faim" oninput="saveBilan('faim',this.value)">
     </div>
   </div>
 
@@ -751,7 +886,7 @@
   </div>
 
   <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveSession('corp')">ENREGISTRER</button>
-  <button class="reset-btn" onclick="resetCorp()">Effacer les mensurations</button>
+  <button class="reset-btn" onclick="resetCorp(this)">Effacer les mensurations</button>
   <div class="spacer"></div>
 </div>
 
@@ -896,7 +1031,7 @@ function buildWeekSelector(){
   const sel=document.getElementById('week-selector');
   let html='';
   for(let w=1;w<=NB_SEMAINES;w++){
-    html+=`<button class="week-btn${w===1?' active':''}" data-week="${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
+    html+=`<button type="button" class="week-btn${w===1?' active':''}" data-week="${w}" aria-label="Semaine ${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
   }
   sel.innerHTML=html;
 }
@@ -908,6 +1043,50 @@ function majBanniere(){
     el.hidden=false;
   } else { el.hidden=true; el.innerHTML=''; }
 }
+
+/* ===== ERGONOMIE : mise en page de la consigne, repos, confirmation dans la page ===== */
+/* La consigne d'un exo garde son texte : le muscle ressort, la technique passe à la ligne. */
+function fmtCible(t){
+  const p=String(t||'').split(' · ');
+  if(p.length<3) return t||'';
+  return `<span class="ec-m">${p[0]}</span> · ${p.slice(1,-1).join(' · ')}<span class="ec-t">${p[p.length-1]}</span>`;
+}
+function reposSec(exo){ return reposPrescrit(exo.repos||'') || reposPrescrit(exo.target||'') || 0; }
+function mmss(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function texteRepos(exo){ const s=reposSec(exo); return s ? `Repos <b>${mmss(s)}</b>` : 'Repos'; }
+function lancerRepos(sid,ei){ restChrono.startFor(reposSec(exoVu(sid,ei,currentWeek))); }
+/* Un geste qui efface demande une 2e touche dans les 4 secondes. */
+function armer(btn,txt,fn,fait){
+  if(btn.classList.contains('arme')){
+    clearTimeout(btn._t); btn.classList.remove('arme'); fn();
+    btn.textContent=fait; btn._t=setTimeout(()=>{ btn.textContent=btn.dataset.txt; },2000); return;
+  }
+  if(!btn.dataset.txt) btn.dataset.txt=btn.textContent;
+  clearTimeout(btn._t); btn.textContent=txt; btn.classList.add('arme');
+  btn._t=setTimeout(()=>{ btn.classList.remove('arme'); btn.textContent=btn.dataset.txt; },4000);
+}
+/* Centre un bouton dans sa barre qui défile, sans bouger la page. */
+function centrer(bar,el){
+  if(!bar||!el) return;
+  const b=bar.getBoundingClientRect(), r=el.getBoundingClientRect();
+  bar.scrollLeft += (r.left-b.left) - (b.width-r.width)/2;
+}
+/* Une série avec charge et reps : la ligne se marque en vert. */
+function majLigne(sid,ei,s){
+  const kg=document.getElementById(`${sid}-e${ei}-s${s}-kg`), reps=document.getElementById(`${sid}-e${ei}-s${s}-reps`);
+  const row=kg && kg.closest('.serie-row'); if(!row) return;
+  row.classList.toggle('notee', kg.value.trim()!=='' && reps && reps.value.trim()!=='');
+}
+/* Entrée passe au champ suivant de la page (charge, reps, RIR, série suivante). */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' || e.isComposing) return;
+  const t=e.target; if(!t || t.tagName!=='INPUT') return;
+  const zone=t.closest('.session'); if(!zone) return;
+  const champs=[...zone.querySelectorAll('input.serie-input, input.bilan-num')].filter(x=>x.offsetParent!==null);
+  const i=champs.indexOf(t); if(i<0) return;
+  e.preventDefault();
+  if(i+1<champs.length) champs[i+1].focus(); else t.blur();
+});
 
 /* ===== SÉANCES ===== */
 function buildSessions(){
@@ -929,10 +1108,10 @@ function buildSessions(){
           <div class="exo-num" id="num-${sid}-e${ei}">${String(pos+1).padStart(2,'0')}</div>
           <div class="exo-info">
             <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
-            <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
+            <div class="exo-target" id="cib-${sid}-e${ei}">${fmtCible(exo.target)}</div>
             <div class="pr-badge" id="pr-${sid}-e${ei}"></div>
           </div>
-          <div style="text-align:right"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button class="rest-chip" onclick="restChrono.startFor()">Repos</button></div>
+          <div class="exo-act"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button type="button" class="rest-chip" id="repos-${sid}-e${ei}" onclick="lancerRepos('${sid}',${ei})">${texteRepos(exo)}</button></div>
         </div>
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
         <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">✓</div></div>
@@ -943,21 +1122,22 @@ function buildSessions(){
         html+=`<div class="serie-row${facult?' serie-facult':''}">
           <div class="serie-num"${facult?' title="Facultative"':''}>S${s2}${facult?'<span class="facult">bonus</span>':''}</div>
           <div class="kg-wrap">
-            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
-            <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+            <input type="text" inputmode="decimal" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, charge en kg" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
+            <button type="button" class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte" aria-label="Changer de clavier (chiffres ou lettres)">✎</button>
           </div>
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
-          <div class="serie-check"><button class="check-btn" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, répétitions" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
+          <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" aria-label="Série ${s2}, RIR" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
+          <div class="serie-check"><button type="button" class="check-btn" id="chk-${sid}-e${ei}-s${s2}" aria-label="Série ${s2} faite" aria-pressed="false" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
         </div>`;
       }
       html+=`</div></div>`;
     });
     html+=`<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${sid}">Semaine 1</span></div><textarea class="note-input" id="note-${sid}" placeholder="Réglage des machines, machine remplacée, ressenti, douleur..."></textarea></div>
       <button class="save-btn" onclick="saveSession('${sid}')">ENREGISTRER LA SÉANCE</button>
+      <div class="save-hint">Tes séries s'enregistrent toutes seules dès que tu les tapes. Ce bouton enregistre tes notes.</div>
       <button class="finish-btn" onclick="finir('${sid}')">J'AI FINI MA SÉANCE</button>
       <div class="finish-msg" id="finish-${sid}"></div>
-      <button class="reset-btn" onclick="resetSession('${sid}')">Effacer cette séance (semaine en cours)</button>
+      <button class="reset-btn" onclick="resetSession('${sid}',this)">Effacer cette séance (semaine en cours)</button>
       <div class="spacer"></div></div>`;
   });
   container.innerHTML=html;
@@ -967,7 +1147,7 @@ function save(session,exoIdx,exoName,serie,field,value){
   localStorage.setItem(getKey(session,exoIdx,serie,field,currentWeek),value);
   if(String(value).trim()!==''){ try{ localStorage.setItem(cleTs(session,exoIdx,serie,currentWeek), String(Date.now())); }catch(e){} marquerEnCours(session); }
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
-  if(field==='kg'||field==='reps') updatePR(session,exoIdx);
+  if(field==='kg'||field==='reps'){ updatePR(session,exoIdx); majLigne(session,exoIdx,serie); }
   updateWeekFills();
 }
 
@@ -981,7 +1161,8 @@ function loadAll(){
         });
         const chk=localStorage.getItem(getKey(sid,ei,s,'chk',currentWeek))==='1';
         const chkEl=document.getElementById(`chk-${sid}-e${ei}-s${s}`);
-        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';}
+        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';chkEl.setAttribute('aria-pressed',chk?'true':'false');}
+        majLigne(sid,ei,s);
       }
       updateRef(sid,ei);
       updatePR(sid,ei);
@@ -1075,6 +1256,7 @@ function toggleCheck(session,exoIdx,serie){
   localStorage.setItem(key,cur?'0':'1');
   const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
   if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
+  btn.setAttribute('aria-pressed',cur?'false':'true');
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,'chk',cur?'0':'1',currentWeek);
   updateWeekFills();
 }
@@ -1091,8 +1273,12 @@ function saveSession(session){
   setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
 }
 
-function resetSession(session){
+function resetSession(session,btn){
+  if(btn) return armer(btn, `Touche encore pour effacer la semaine ${currentWeek}`, ()=>effacerSeance(session), 'Séance effacée');
   if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
+  effacerSeance(session);
+}
+function effacerSeance(session){
   PROGRAMME[session].exos.forEach((exo,ei)=>{
     for(let s=1;s<=exo.series;s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
@@ -1142,7 +1328,8 @@ function majNomsSemaine(){
     if(!exo.depuis) return;
     const v=exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.innerHTML=t||''; };
-    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,fmtCible(v.target)); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`repos-${sid}-e${ei}`,texteRepos(v));
   }));
 }
 
@@ -1199,10 +1386,11 @@ function allerA(id){ const t=semaineDuJour(); if(t!==null && currentWeek!==t) sw
 
 function switchWeek(week){
   currentWeek=week;
+  document.querySelectorAll('.reset-btn.arme').forEach(b=>{ clearTimeout(b._t); b.classList.remove('arme'); if(b.dataset.txt) b.textContent=b.dataset.txt; });
   try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
-  document.querySelectorAll('.week-btn').forEach(b=>b.classList.toggle('active', parseInt(b.dataset.week,10)===week));
+  document.querySelectorAll('.week-btn').forEach(b=>{ const on=parseInt(b.dataset.week,10)===week; b.classList.toggle('active', on); if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
   const btn=document.querySelector(`.week-btn[data-week="${week}"]`);
-  if(btn && btn.scrollIntoView) try{ btn.scrollIntoView({block:'nearest', inline:'center'}); }catch(e){}
+  try{ centrer(document.getElementById('week-selector'), btn); }catch(e){}
   SESSIONS.forEach(sid=>{
     const pill=document.getElementById(`pill-${sid}`); if(pill) pill.textContent=`Semaine ${week}`;
     const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
@@ -1215,9 +1403,9 @@ function switchTab(id){
   if(!PROGRAMME_PRET && PROGRAMME[id]) id='programme';
   try{ localStorage.setItem(CLIENT_ID+'-onglet', id); }catch(e){}
   document.querySelectorAll('.session').forEach(s=>s.classList.remove('visible'));
-  document.querySelectorAll('.tab').forEach(t=>{ t.className='tab'; });
+  document.querySelectorAll('.tab').forEach(t=>{ t.className='tab'; t.removeAttribute('aria-current'); });
   document.getElementById(`session-${id}`).classList.add('visible');
-  const tab=document.getElementById(`tab-${id}`); if(tab) tab.className=`tab active-${id}`;
+  const tab=document.getElementById(`tab-${id}`); if(tab){ tab.className=`tab active-${id}`; tab.setAttribute('aria-current','page'); try{ centrer(document.getElementById('tabs'), tab); }catch(e){} }
   window.scrollTo(0,0);
 }
 function majOngletsProgramme(){
@@ -1231,7 +1419,7 @@ function buildMens(){
   const c=document.getElementById('mens-rows'); let html='';
   MENSURATIONS.forEach((z,i)=>{
     html+=`<div class="mens-row" style="grid-template-columns:1.3fr 1fr"><div class="mens-label">${z}</div>`
-       +  `<input type="text" inputmode="decimal" class="serie-input" placeholder="—" id="cmens-${i}" style="border-right:none" oninput="saveMensSemaine(${i},this.value)"></div>`;
+       +  `<input type="text" inputmode="decimal" class="serie-input" enterkeyhint="next" placeholder="—" aria-label="${z} en cm" id="cmens-${i}" style="border-right:none" oninput="saveMensSemaine(${i},this.value)"></div>`;
   });
   c.innerHTML=html;
 }
@@ -1249,8 +1437,12 @@ function loadCorpMens(){
   const h=document.getElementById('mens-week-h');
   if(h) h.textContent=`Semaine ${currentWeek}`;
 }
-function resetCorp(){
+function resetCorp(btn){
+  if(btn) return armer(btn, 'Touche encore pour tout effacer', effacerCorp, 'Mensurations effacées');
   if(!confirm('Effacer toutes tes mensurations ?')) return;
+  effacerCorp();
+}
+function effacerCorp(){
   MENSURATIONS.forEach((z,i)=>{for(let w=1;w<=NB_SEMAINES;w++) localStorage.removeItem(K(`corp-mens-${i}-${semKey(w)}`));});
   loadCorpMens();
 }
@@ -1384,10 +1576,10 @@ const moyenneKcal = w => { const m=moyenneDe(cleKcal,w,1); if(m.moy!==null) m.mo
 const moyenneProt = w => moyenneDe(cleProt,w,1);
 function buildPesees(){
   const c=document.getElementById('pesees-rows'); if(!c) return;
-  c.innerHTML=JOURS.map((d,i)=>`<div class="mens-row" style="grid-template-columns:1fr 1fr 1fr 0.9fr"><div class="mens-label">${d}</div>`
-    +`<input type="text" inputmode="decimal" class="serie-input" placeholder="—" id="pesee-j${i+1}" oninput="savePesee(${i+1},this.value)">`
-    +`<input type="text" inputmode="numeric" class="serie-input" placeholder="—" id="kcal-j${i+1}" oninput="saveKcal(${i+1},this.value)">`
-    +`<input type="text" inputmode="numeric" class="serie-input" placeholder="—" id="prot-j${i+1}" style="border-right:none" oninput="saveProt(${i+1},this.value)"></div>`).join('');
+  c.innerHTML=JOURS.map((d,i)=>`<div class="mens-row" id="prow-j${i+1}" style="grid-template-columns:1fr 1fr 1fr 0.9fr"><div class="mens-label">${d}</div>`
+    +`<input type="text" inputmode="decimal" class="serie-input" enterkeyhint="next" placeholder="—" aria-label="${d}, poids en kg" id="pesee-j${i+1}" oninput="savePesee(${i+1},this.value)">`
+    +`<input type="text" inputmode="numeric" class="serie-input" enterkeyhint="next" placeholder="—" aria-label="${d}, calories" id="kcal-j${i+1}" oninput="saveKcal(${i+1},this.value)">`
+    +`<input type="text" inputmode="numeric" class="serie-input" enterkeyhint="next" placeholder="—" aria-label="${d}, protéines en g" id="prot-j${i+1}" style="border-right:none" oninput="saveProt(${i+1},this.value)"></div>`).join('');
 }
 function reporter(champ,w,m,fmt){
   if(localStorage.getItem(K(`bilan-${champ}-manuel-w${w}`))==='1') return;
@@ -1419,6 +1611,8 @@ function majPesees(){
     set('pesee-j'+j,clePesee(w,j)); set('kcal-j'+j,cleKcal(w,j)); set('prot-j'+j,cleProt(w,j));
   }
   const pill=document.getElementById('pill-pesees'); if(pill) pill.textContent='Semaine '+w;
+  const tJ=semaineDuJour(), jAuj=(new Date().getDay()+6)%7+1;
+  for(let j=1;j<=7;j++){ const r=document.getElementById('prow-j'+j); if(r) r.classList.toggle('auj', tJ===w && j===jAuj); }
   const m=moyennePesees(w), prev=w>1?moyennePesees(w-1):{moy:null,n:0};
   const box=document.getElementById('pesees-moy');
   if(box){
@@ -1517,15 +1711,18 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
 
 
 <!-- Chronomètre de repos -->
-<div id="rest-chrono">
-  <div class="rc-top">
-    <span class="rc-label">Chrono repos</span>
-    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
-  </div>
-  <div class="rc-time" id="rc-time">0:00</div>
-  <div class="rc-controls">
-    <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
-    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
+<div id="rest-chrono" role="timer" aria-label="Chrono de repos">
+  <div class="rc-row">
+    <div class="rc-left">
+      <span class="rc-label" id="rc-label">Chrono repos</span>
+      <div class="rc-time" id="rc-time">0:00</div>
+      <div class="rc-barre"><div id="rc-barre"></div></div>
+    </div>
+    <div class="rc-controls">
+      <button type="button" class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
+      <button type="button" class="rc-btn" onclick="restChrono.reset()" aria-label="Remettre le chrono à zéro">À zéro</button>
+      <button type="button" class="rc-close" onclick="restChrono.hide()" aria-label="Fermer le chrono">×</button>
+    </div>
   </div>
 </div>
 
@@ -1537,7 +1734,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
    chrono à zéro. On stocke l'heure de départ pour reprendre pile où on en était. */
 const restChrono = (function(){
   const LS_KEY = 'rest-chrono-state';
-  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+  let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0, cible=0, vibre=false;
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -1549,7 +1746,7 @@ const restChrono = (function(){
   function persist(){
     try {
       if(running || elapsed>0 || baseElapsed>0){
-        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible()}));
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible}));
       } else {
         localStorage.removeItem(LS_KEY);
       }
@@ -1558,21 +1755,30 @@ const restChrono = (function(){
 
   function render(){
     const t=timeEl(); if(!t) return;
+    const fini = cible>0 && elapsed>=cible;
     t.textContent = fmt(elapsed);
-    t.classList.toggle('running', running);
+    t.classList.toggle('running', running && !fini);
+    t.classList.toggle('fini', fini);
+    const l=document.getElementById('rc-label');
+    if(l) l.textContent = fini ? "Repos fait, vas-y" : (cible>0 ? 'Repos conseillé '+fmt(cible) : 'Chrono repos');
+    const b=document.getElementById('rc-barre');
+    if(b) b.style.width = cible>0 ? Math.min(100, Math.round(elapsed/cible*100))+'%' : '0';
+    if(fini && running && !vibre){ vibre=true; try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){} }
   }
+  const marquer = () => { try{ document.body.classList.toggle('chrono-ouvert', isVisible()); }catch(e){} };
 
   function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
   function loop(){ recompute(); render(); }
   function startTick(){ clearInterval(tick); tick=setInterval(loop, 250); }
 
   return {
-    open(){ box().classList.add('visible'); persist(); },
+    open(){ box().classList.add('visible'); marquer(); persist(); },
     // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
-    startFor(){
+    startFor(sec){
       this.open();
       elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
-      toggleBtn().textContent='Stop';
+      cible = (typeof sec==='number' && sec>0) ? sec : 0; vibre=false;
+      toggleBtn().textContent='Pause';
       render(); startTick(); persist();
     },
     toggle(){
@@ -1583,17 +1789,17 @@ const restChrono = (function(){
         render(); persist();
       } else {
         running=true; startStamp=Date.now();
-        toggleBtn().textContent='Stop';
+        toggleBtn().textContent='Pause';
         startTick(); render(); persist();
       }
     },
     reset(){
       running=false; clearInterval(tick); tick=null;
-      elapsed=0; baseElapsed=0;
+      elapsed=0; baseElapsed=0; vibre=false;
       toggleBtn().textContent='Départ';
       render(); persist();
     },
-    hide(){ box().classList.remove('visible'); persist(); },
+    hide(){ box().classList.remove('visible'); marquer(); persist(); },
     // rattrape l'affichage au retour d'arrière-plan (Safari gèle les timers)
     sync(){ if(running){ recompute(); render(); if(!tick) startTick(); } },
     // restaure l'état après un rechargement complet de l'onglet
@@ -1601,9 +1807,10 @@ const restChrono = (function(){
       let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
       if(!s) return;
       running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now();
+      cible = (typeof s.cible==='number' && s.cible>0) ? s.cible : 0;
       if(running){
-        recompute();
-        toggleBtn().textContent='Stop';
+        recompute(); vibre = cible>0 && elapsed>=cible;
+        toggleBtn().textContent='Pause';
         if(s.visible) box().classList.add('visible');
         render(); startTick();
       } else if(baseElapsed>0){
@@ -1612,6 +1819,7 @@ const restChrono = (function(){
         if(s.visible) box().classList.add('visible');
         render();
       }
+      marquer();
     }
   };
 })();

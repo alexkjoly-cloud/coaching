@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Suivi — Alexandre · Full Body</title>
+<title>Suivi · Alexandre · Full Body</title>
 <style>
   :root {
     --bg: #f5f5f7; --card: #ffffff; --card2: #fbfbfd;
@@ -229,6 +229,96 @@
   .kg-wrap .serie-input { flex:1; }
   .kbd-toggle { background:none; border:none; color:var(--text3); font-size:13px; padding:0 8px 0 2px; cursor:pointer; flex-shrink:0; line-height:1; }
   .kbd-toggle.text-mode { color:var(--accent); }
+
+  /* ===== Ergonomie au téléphone (21/12) : à la salle, d'une main, entre deux séries.
+     Que de la mise en page : cibles de 44 px, texte lisible, barre des semaines collée
+     en haut. Rien ne change dans le stockage ni dans ce qui part vers la Sheet. ===== */
+  :root { --border:var(--sep); --text3:#76767b; --orange:#b25000; --green:#248a3d; }
+  @media (prefers-color-scheme: dark) { :root { --text3:#8e8e93; --orange:#ff9f0a; --green:#30d158; } }
+  html { -webkit-text-size-adjust:100%; }
+  body { overflow-x:hidden; }
+  /* L'en-tête défile, la barre des semaines reste collée en haut (sous l'encoche),
+     opaque : plus de texte qui passe à travers. */
+  .header { position:relative; z-index:101; backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg); padding-top:calc(16px + env(safe-area-inset-top)); }
+  .eyebrow, .cycle-badge { font-size:12px; }
+  .cycle-badge strong { font-size:13px; }
+  .week-selector { top:calc(8px + env(safe-area-inset-top)); background:linear-gradient(var(--seg-bg),var(--seg-bg)), var(--bg); box-shadow:0 -12px 0 20px var(--bg), 0 -60px 0 20px var(--bg); }
+  .week-btn { min-height:40px; font-size:14px; padding:0; }
+  .week-btn .wk-fill { bottom:4px; }
+  @media (max-width:380px) { .week-selector { margin-left:12px; margin-right:12px; } .week-btn { font-size:13px; letter-spacing:-0.03em; } }
+  /* Les séances : une colonne par séance, quel que soit leur nombre. */
+  .summary-bar { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+  .summary-cell { padding:10px 4px; min-height:56px; }
+  .s-label { font-size:12px; line-height:1.25; text-wrap:balance; }
+  .s-club { font-size:12px; line-height:1.2; }
+  .summary-cell:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .bandeau { margin:12px 20px 0; font-size:13px; border:none; border-left:3px solid var(--accent); }
+  .bandeau-note { font-size:12.5px; }
+  body:has(#session-bilan.visible) #bandeau-bloc, body:has(#session-corp.visible) #bandeau-bloc { display:none; }
+  .principles summary { min-height:48px; }
+  .p-item { flex-wrap:wrap; row-gap:0; font-size:14px; }
+  .p-item > div:nth-child(2) { flex:1; min-width:0; }
+  .p-item > .lire-plus { flex-basis:100%; padding-left:26px; padding-top:2px; }
+  .lire-plus { font-size:13px; min-height:32px; padding:6px 0; text-align:left; }
+  /* Onglets des clubs, puis Bilan et Corps, séparés d'un trait. */
+  .tab { min-height:44px; font-size:14px; padding:10px 16px; }
+  .club-btn + #tab-bilan { margin-left:13px; position:relative; overflow:visible; }
+  .club-btn + #tab-bilan::before { content:''; position:absolute; left:-11px; top:9px; bottom:9px; width:1px; background:var(--sep); }
+  .session-week-pill, .sess-progress-label, .session-tag { font-size:12px; }
+  .session-sub { font-size:13px; }
+  .entre-card { font-size:13.5px; }
+  .entre-card .entre-quand { font-size:12px; }
+  .exo-num { font-size:12px; }
+  .exo-target { font-size:13px; }
+  .chip { font-size:12px; padding:5px 10px; }
+  .pr-badge { font-size:12.5px; }
+  .exo-special, .rp-badge, .up-badge { font-size:13px; }
+  /* « La dernière fois » : la charge à viser, lisible d'un coup d'œil. */
+  .last-week-ref { font-size:13px; color:var(--text2); }
+  .last-week-ref b { color:var(--text); }
+  /* Repos et Courbe : de vrais boutons, faciles à toucher. */
+  .rest-chip, .courbe-chip { font-size:14px; min-height:44px; padding:6px 16px; }
+  .rest-chip::before { font-size:14px; }
+  /* Les séries : colonne Kg plus large (42,5 entre en entier), cases de 52 px, 16 px partout. */
+  .col-header, .serie-row { grid-template-columns:32px 1.45fr 1fr 0.85fr 52px; }
+  .col-h { font-size:12px; letter-spacing:0.03em; }
+  .serie-row { min-height:52px; }
+  .serie-num { font-size:13px; padding:0; }
+  .serie-input { padding:0 4px; min-height:52px; }
+  .serie-input.rir { font-size:16px; }
+  .serie-input::placeholder { font-size:16px; }
+  .kbd-toggle { align-self:stretch; width:26px; padding:0; font-size:14px; }
+  .serie-check { padding:0; position:relative; }
+  .check-btn { width:34px; height:34px; border:2px solid var(--text3); font-size:16px; position:relative; }
+  .check-btn::after { content:''; position:absolute; inset:-8px; }
+  .serie-input, .bilan-num, .mens-in { scroll-margin-top:80px; }
+  .note-input, .bilan-txt { font-size:16px; }
+  .note-label, .bilan-label { font-size:13px; }
+  .bilan-label { gap:4px 12px; flex-wrap:wrap; }
+  .bilan-scale-hint { font-size:12px; text-align:right; margin-left:auto; }
+  .mens-in { font-size:16px; min-height:44px; }
+  .mens-h, .mens-zone { font-size:12.5px; }
+  .save-btn { min-height:52px; }
+  /* Effacer : loin du bouton Enregistrer, et un 2e appui pour confirmer. */
+  .reset-btn { margin-top:28px; min-height:44px; font-size:14px; }
+  .reset-btn.arme { background:var(--red); color:#fff; font-weight:600; }
+  #sync-status { bottom:calc(12px + env(safe-area-inset-bottom)) !important; font-size:12px !important; }
+  .copyright-note { font-size:12px !important; padding-bottom:calc(30px + env(safe-area-inset-bottom)) !important; }
+  /* Courbe */
+  .cb-fermer { width:44px; height:44px; font-size:22px; }
+  .cb-sur, .cb-t, .cb-pied { font-size:12px; }
+  .cb-ligne { font-size:14px; }
+  /* Chrono : boutons plus grands, croix de 44 px, repos visé affiché, et la fin de
+     la page reste accessible quand il est ouvert. */
+  #rest-chrono { bottom:calc(12px + env(safe-area-inset-bottom)); }
+  .rc-label { font-size:13px; }
+  .rc-close { width:44px; height:44px; margin:-10px -10px -10px 0; font-size:24px; color:var(--text2); }
+  .rc-btn { min-height:50px; font-size:16px; }
+  .rc-time.fini { color:var(--green); }
+  body:has(#rest-chrono.visible) { padding-bottom:calc(210px + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -273,7 +363,7 @@
   <div class="session-header">
     <div class="session-tag" style="color:var(--orange)">Bilan hebdomadaire</div>
     <div class="session-title">Bilan<span class="session-week-pill" id="pill-bilan">Semaine 1</span></div>
-    <div class="session-sub">Ton propre suivi, comme pour tes clients — poids, sensations, ce qui coince.</div>
+    <div class="session-sub">Ton propre suivi, comme pour tes clients : poids, sensations, ce qui coince.</div>
   </div>
 
   <div class="bilan-intro">
@@ -282,35 +372,35 @@
 
   <div class="bilan-field">
     <div class="bilan-label">Poids de la semaine (kg) <span class="bilan-scale-hint">matin à jeun</span></div>
-    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
+    <input type="text" inputmode="decimal" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-poids" oninput="saveBilan('poids',this.value)">
   </div>
 
   <div class="bilan-field">
     <div class="bilan-label">Tour de taille (cm) <span class="bilan-scale-hint">au nombril, sans rentrer le ventre</span></div>
-    <input type="text" inputmode="decimal" class="bilan-num" placeholder="—" id="bilan-taille" oninput="saveTaille(this.value)">
+    <input type="text" inputmode="decimal" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-taille" oninput="saveTaille(this.value)">
   </div>
 
   <div class="bilan-field">
     <div class="bilan-label">Calories moyennes <span class="bilan-scale-hint">kcal / jour, moyenne de la semaine</span></div>
-    <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
+    <input type="text" inputmode="numeric" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-calories" oninput="saveBilan('calories',this.value)">
   </div>
 
   <div class="bilan-grid">
     <div class="bilan-field">
       <div class="bilan-label">Nutrition tenue <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
+      <input type="text" inputmode="numeric" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-nutrition" oninput="saveBilan('nutrition',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Sommeil <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
+      <input type="text" inputmode="numeric" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-sommeil" oninput="saveBilan('sommeil',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Énergie / forme <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
+      <input type="text" inputmode="numeric" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-energie" oninput="saveBilan('energie',this.value)">
     </div>
     <div class="bilan-field">
       <div class="bilan-label">Fatigue / courbatures <span class="bilan-scale-hint">1 à 10</span></div>
-      <input type="text" inputmode="numeric" class="bilan-num" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
+      <input type="text" inputmode="numeric" enterkeyhint="next" class="bilan-num" placeholder="—" id="bilan-fatigue" oninput="saveBilan('fatigue',this.value)">
     </div>
   </div>
 
@@ -353,14 +443,14 @@
 
   <div class="mens-card">
     <div class="mens-row mens-head"><div class="mens-zone">Zone (cm)</div><div class="mens-h" id="mens-week-h">Semaine 1</div></div>
-    <div class="mens-row"><div class="mens-zone">Poitrine</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-0" oninput="saveMens(0,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Taille</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-1" oninput="saveMens(1,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Hanches</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-2" oninput="saveMens(2,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Bras G</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-3" oninput="saveMens(3,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Bras D</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-4" oninput="saveMens(4,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Cuisse G</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-5" oninput="saveMens(5,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Cuisse D</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-6" oninput="saveMens(6,this.value)"></div>
-    <div class="mens-row"><div class="mens-zone">Mollet G</div><input type="text" inputmode="decimal" class="mens-in" placeholder="—" id="mens-7" oninput="saveMens(7,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Poitrine</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-0" oninput="saveMens(0,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Taille</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-1" oninput="saveMens(1,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Hanches</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-2" oninput="saveMens(2,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Bras G</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-3" oninput="saveMens(3,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Bras D</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-4" oninput="saveMens(4,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Cuisse G</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-5" oninput="saveMens(5,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Cuisse D</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-6" oninput="saveMens(6,this.value)"></div>
+    <div class="mens-row"><div class="mens-zone">Mollet G</div><input type="text" inputmode="decimal" enterkeyhint="next" class="mens-in" placeholder="—" id="mens-7" oninput="saveMens(7,this.value)"></div>
   </div>
   <div class="spacer"></div>
 </div>
@@ -1109,23 +1199,23 @@ function buildSession(session){
     const num = String(idx+1).padStart(2,'0');
     html += `<div class="exo-card${e.adapte?' adapted':''}">`;
     html += `<div class="exo-top"><div class="exo-num">${num}</div><div class="exo-info"><div class="exo-name">${e.nom}${e.reglage?`<span class="exo-reglage"> · ${e.reglage}</span>`:''}</div><div class="exo-target">${e.cible}</div><div class="pr-badge" id="pr-${session}-${e.exo}"></div></div><div class="exo-prescription ${e.presclass}">${e.pres}</div></div>`;
-    html += `<div class="exo-meta"><span class="chip">${e.rpe}</span>${e.adapte?'<span class="chip chip-adapt">Adapté blessure</span>':''}<button class="rest-chip" onclick="restChrono.startFor()">Repos ${e.repos||''}</button><button class="courbe-chip" type="button" onclick="ouvrirCourbe('${session}','${e.exo}')">Courbe</button></div>`;
+    html += `<div class="exo-meta"><span class="chip">${e.rpe}</span>${e.adapte?'<span class="chip chip-adapt">Adapté blessure</span>':''}<button class="rest-chip" type="button" aria-label="Lancer le chrono de repos, ${e.repos||''}" onclick="restChrono.startFor('${e.repos||''}')">Repos ${e.repos||''}</button><button class="courbe-chip" type="button" aria-label="Courbe de cet exercice" onclick="ouvrirCourbe('${session}','${e.exo}')">Courbe</button></div>`;
     if(e.special) html += `<div class="exo-special">${e.special}</div>`;
     html += `<div class="rp-badge" id="rp-${session}-${e.exo}"></div>`;
     html += `<div class="up-badge" id="up-${session}-${e.exo}"></div>`;
     html += `<div class="last-week-ref" id="ref-${session}-${e.exo}"></div>`;
-    html += `<div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RPE</div><div class="col-h">✓</div></div>`;
+    html += `<div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h" aria-label="Faite">✓</div></div>`;
     html += `<div class="series-rows" id="${session}-${e.exo}">`;
     for(let n=1;n<=e.series;n++){
       html += `<div class="serie-row">
         <div class="serie-num">S${n}</div>
         <div class="kg-wrap">
-          <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${session}-${e.exo}-s${n}-kg" oninput="save('${session}','${e.exo}',${n},'kg',this.value)">
-          <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+          <input type="text" inputmode="decimal" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${n}, kg" id="${session}-${e.exo}-s${n}-kg" oninput="save('${session}','${e.exo}',${n},'kg',this.value)">
+          <button class="kbd-toggle" type="button" onclick="toggleKbd(this)" title="Basculer clavier texte" aria-label="Clavier texte pour les kg">✎</button>
         </div>
-        <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${session}-${e.exo}-s${n}-reps" oninput="save('${session}','${e.exo}',${n},'reps',this.value)">
-        <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${session}-${e.exo}-s${n}-rir" oninput="save('${session}','${e.exo}',${n},'rir',this.value)">
-        <div class="serie-check"><button class="check-btn" id="chk-${session}-${e.exo}-s${n}" onclick="toggleCheck('${session}','${e.exo}',${n})"></button></div>
+        <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${n}, reps" id="${session}-${e.exo}-s${n}-reps" oninput="save('${session}','${e.exo}',${n},'reps',this.value)">
+        <input type="text" inputmode="numeric" enterkeyhint="next" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" aria-label="Série ${n}, RIR" id="${session}-${e.exo}-s${n}-rir" oninput="save('${session}','${e.exo}',${n},'rir',this.value)">
+        <div class="serie-check"><button class="check-btn" type="button" aria-label="Série ${n} faite" id="chk-${session}-${e.exo}-s${n}" onclick="toggleCheck('${session}','${e.exo}',${n})"></button></div>
       </div>`;
     }
     html += `</div></div>`;
@@ -1134,7 +1224,7 @@ function buildSession(session){
   if(def.finale) html += aFaire('Fin de séance', def.finale);
   html += `<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${session}">Semaine ${nomSemaine(currentWeek)}</span></div><textarea class="note-input" id="note-${session}" placeholder="Ressenti, douleurs, substitutions..."></textarea></div>
     <button class="save-btn" onclick="saveSession('${session}')">Enregistrer la séance</button>
-    <button class="reset-btn" onclick="resetSession('${session}')">Effacer cette séance (semaine en cours)</button>
+    <button class="reset-btn" type="button" onclick="resetSession('${session}', this)">Effacer cette séance (semaine en cours)</button>
     <div class="spacer"></div>`;
   const el=document.createElement('div');
   el.className='session'; el.id='session-'+session; el.innerHTML=html;
@@ -1146,7 +1236,7 @@ function buildChrome(){
   const bar=document.getElementById('summary-bar');
   bar.innerHTML = SESSIONS.map(s=>{
     const t=BLOC.sessions[s].titre;
-    return `<div class="summary-cell" id="cell-${s}" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div><div class="s-club" id="sclub-${s}"></div></div>`;
+    return `<div class="summary-cell" id="cell-${s}" role="button" tabindex="0" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div><div class="s-club" id="sclub-${s}"></div></div>`;
   }).join('');
   const tabs=document.getElementById('tabs');
   [...tabs.querySelectorAll('.tab')].forEach(t=>{ if(t.id!=='tab-bilan' && t.id!=='tab-corp') t.remove(); });
@@ -1560,8 +1650,24 @@ function saveSession(session){
   updateDots();
 }
 
-function resetSession(session){
-  if(!confirm(`Effacer les données de cette séance pour la semaine ${nomSemaine(currentWeek)} ?`)) return;
+function resetSession(session, btn){
+  /* Confirmation dans la page (21/12) : 1er appui, le bouton passe au rouge et
+     demande un 2e appui dans les 4 secondes. Sans bouton, l'ancienne question. */
+  if(btn){
+    /* Un double appui involontaire (les deux dans la demi-seconde) n'efface rien. */
+    if(btn.classList.contains('arme') && Date.now()-(btn._arme||0)<600) return;
+    /* Semaine changée entre les deux appuis : on redemande pour la nouvelle semaine. */
+    if(btn.classList.contains('arme') && btn.dataset.wk!==String(currentWeek)) btn.classList.remove('arme');
+    if(!btn.classList.contains('arme')){
+      if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
+      btn._arme=Date.now(); btn.dataset.wk=String(currentWeek);
+      btn.classList.add('arme'); btn.textContent=`Touche encore pour effacer la semaine ${nomSemaine(currentWeek)}`;
+      clearTimeout(btn._desarme);
+      btn._desarme=setTimeout(()=>{ btn.classList.remove('arme'); btn.textContent=btn.dataset.orig; },4000);
+      return;
+    }
+    clearTimeout(btn._desarme); btn.classList.remove('arme'); btn.textContent=btn.dataset.orig;
+  } else if(!confirm(`Effacer les données de cette séance pour la semaine ${nomSemaine(currentWeek)} ?`)) return;
   Object.entries(CONFIG[session]).forEach(([exo,count])=>{
     for(let s=1;s<=count;s++){
       localStorage.removeItem(getKey(session,exo,s,'kg',currentWeek));
@@ -1737,15 +1843,15 @@ updateWeekFills();
 <script src="commun/plus.js"></script>
 
 <!-- Chronomètre de repos (prototype) -->
-<div id="rest-chrono">
+<div id="rest-chrono" role="region" aria-label="Chrono de repos">
   <div class="rc-top">
     <span class="rc-label">Chrono repos</span>
     <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
   </div>
-  <div class="rc-time" id="rc-time">0:00</div>
+  <div class="rc-time" id="rc-time" role="timer" aria-live="off">0:00</div>
   <div class="rc-controls">
-    <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
-    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
+    <button class="rc-btn primary" id="rc-toggle" type="button" onclick="restChrono.toggle()">Départ</button>
+    <button class="rc-btn" type="button" onclick="restChrono.reset()">Remettre à 0</button>
   </div>
 </div>
 
@@ -1758,6 +1864,10 @@ updateWeekFills();
 const restChrono = (function(){
   const LS_KEY = 'rest-chrono-state';
   let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+  /* Le repos visé (21/12) : le bouton « Repos 2 min » le passe, le chrono l'affiche
+     et passe au vert une fois atteint. Il compte toujours à partir de zéro. */
+  let cible=0, cibleTxt='';
+  function secondes(t){ t=String(t||''); let m=t.match(/(\d+)\s*min/); if(m) return +m[1]*60; m=t.match(/(\d+)\s*s/); return m ? +m[1] : 0; }
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -1769,7 +1879,7 @@ const restChrono = (function(){
   function persist(){
     try {
       if(running || elapsed>0 || baseElapsed>0){
-        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible()}));
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible, cibleTxt}));
       } else {
         localStorage.removeItem(LS_KEY);
       }
@@ -1779,7 +1889,11 @@ const restChrono = (function(){
   function render(){
     const t=timeEl(); if(!t) return;
     t.textContent = fmt(elapsed);
-    t.classList.toggle('running', running);
+    const fini = cible>0 && elapsed>=cible;
+    t.classList.toggle('running', running && !fini);
+    t.classList.toggle('fini', fini);
+    const lab=document.querySelector('#rest-chrono .rc-label');
+    if(lab) lab.textContent = !cible ? 'Chrono repos' : fini ? `Repos de ${cibleTxt} fait : série suivante` : `Repos visé : ${cibleTxt}`;
   }
 
   function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
@@ -1789,7 +1903,8 @@ const restChrono = (function(){
   return {
     open(){ box().classList.add('visible'); persist(); },
     // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
-    startFor(){
+    startFor(txt){
+      cible=secondes(txt); cibleTxt=cible ? String(txt).trim() : '';
       this.open();
       elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
       toggleBtn().textContent='Stop';
@@ -1821,6 +1936,7 @@ const restChrono = (function(){
       let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
       if(!s) return;
       running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now();
+      cible=s.cible||0; cibleTxt=s.cibleTxt||'';
       if(running){
         recompute();
         toggleBtn().textContent='Stop';
@@ -1840,6 +1956,26 @@ const restChrono = (function(){
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restChrono.sync(); });
 window.addEventListener('pageshow', ()=>restChrono.sync());
 restChrono.restore();
+
+/* Saisie (21/12) : Entrée (« Suivant » sur le clavier de l'iPhone) passe au champ
+   suivant de la page : kg, reps, RIR, puis la série d'après. Après le dernier champ,
+   le clavier se ferme. Les cases des séances se touchent aussi au clavier.
+   Rien n'est enregistré ici : chaque champ garde son propre oninput. */
+document.addEventListener('keydown', ev=>{
+  const el=ev.target;
+  if(ev.key==='Enter' && el && el.tagName==='INPUT' && el.matches('.serie-input, .bilan-num, .mens-in')){
+    ev.preventDefault();
+    const page=el.closest('.session'); if(!page) return;
+    const champs=[...page.querySelectorAll('input.serie-input, input.bilan-num, input.mens-in')].filter(x=>x.offsetParent!==null);
+    const suiv=champs[champs.indexOf(el)+1];
+    if(!suiv){ el.blur(); return; }
+    suiv.focus();
+    const r=suiv.getBoundingClientRect(), h=window.visualViewport ? window.visualViewport.height : innerHeight;
+    if(r.top<80 || r.bottom>h-10) suiv.scrollIntoView({block:'center'});
+    return;
+  }
+  if((ev.key==='Enter' || ev.key===' ') && el && el.classList && el.classList.contains('summary-cell')){ ev.preventDefault(); el.click(); }
+});
 
 /* Rouvrir le dernier onglet consulté. La clé porte le nom du client :
    toutes les applis partagent la même origine, donc le même localStorage.

@@ -231,6 +231,138 @@
   .bilan-rappel .t b { color:var(--red); font-weight:400; }
   .bilan-rappel .s { margin-top:6px; font-size:11.5px; color:var(--muted); font-weight:400; }
 
+  /* ===== Ergonomie : au téléphone, d'une main, entre deux séries =====
+     Textes utiles à 12 px minimum, gris assez clairs sur le noir, champs à 16 px (sinon l'iPhone zoome),
+     cibles de 44 px, semaine toujours visible en haut. Le reste du style ne bouge pas. */
+  :root { --muted:#9a9a9a; --muted2:#787878; }
+  html { -webkit-text-size-adjust:100%; }
+  body { padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  body.chrono-on { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+  button { touch-action:manipulation; }
+  button:focus-visible, .tab:focus-visible, .week-btn:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+
+  .header { position:static; padding:calc(18px + env(safe-area-inset-top)) 16px 14px; }
+  .header { gap:12px; }
+  .eyebrow { font-size:10.5px; letter-spacing:0.14em; white-space:nowrap; }
+  .cycle-badge { font-size:11px; letter-spacing:0.08em; }
+  .cycle-badge strong { font-size:12.5px; letter-spacing:0.06em; }
+
+  /* La semaine reste collée en haut : c'est elle qui décide où la série s'enregistre. */
+  .week-selector { top:0; padding:calc(8px + env(safe-area-inset-top)) 12px 8px; gap:6px; }
+  .week-btn { min-width:48px; min-height:44px; padding:0; font-size:18px; color:var(--muted); border-color:#2a2a2a; }
+  .week-btn.active { background:var(--red); border-color:var(--red); color:#fff; }
+  .week-btn .wk-fill { width:6px; height:6px; margin-left:3px; }
+
+  .tabs { position:relative; gap:6px; padding:10px 12px 10px; }
+  .tab { position:relative; min-height:48px; padding:8px 13px; font-size:12px; color:var(--muted); border-color:#2a2a2a; }
+  .tab .tab-sub { display:block; margin-top:3px; font-size:11px; letter-spacing:0.05em; color:var(--muted2); }
+  .tab[class*="active-"] .tab-sub { color:inherit; opacity:0.85; }
+  .tab.fait::after { content:''; position:absolute; top:6px; right:6px; width:7px; height:7px; border-radius:50%; background:var(--green); }
+
+  .session-header { padding:18px 0 14px; }
+  .session-tag { font-size:11px; }
+  .session-title { font-size:26px; }
+  .session-week-pill { font-size:12px; padding:3px 8px; }
+  .session-sub { font-size:13px; line-height:1.45; }
+  .prog-rule, .maj-bloc, .repos-an { font-size:13.5px; }
+  .repos-an .ra-t, .maj-bloc .mb-date { font-size:11px; }
+  .repos-an .ra-l .v { font-size:16px; }
+
+  /* Carte d'exercice */
+  .exo-card { margin-top:12px; }
+  .exo-top { padding:12px 14px 10px; }
+  .exo-num { font-size:12px; color:var(--muted); }
+  .exo-name { font-size:16px; line-height:1.25; }
+  .exo-target { font-size:13px; line-height:1.45; color:var(--muted); margin-top:4px; }
+  .exo-target .t-meta { display:block; color:#cfcbc5; font-weight:400; }
+  .exo-target .t-tech { display:block; margin-top:3px; }
+  .exo-prescription { font-size:20px; }
+  /* En-tête de carte : le nom et la consigne sur toute la largeur, la prescription à droite,
+     puis les boutons Repos et Courbe en dessous, à portée de pouce. */
+  .exo-top { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; column-gap:8px; row-gap:10px; align-items:start; }
+  .exo-num { grid-column:1; grid-row:1; }
+  .exo-info { grid-column:2 / 4; grid-row:1; min-width:0; }
+  .exo-side { display:contents; }
+  .exo-side .exo-prescription { grid-column:4; grid-row:1; text-align:right; }
+  .exo-side .rest-chip { grid-column:2; grid-row:2; justify-self:start; }
+  .exo-side .plus-chip { grid-column:3 / 5; grid-row:2; justify-self:start; margin:0; }
+  .rest-chip { position:relative; min-height:34px; margin-top:2px; padding:6px 10px; font-size:12px; letter-spacing:0.06em; border-radius:3px; white-space:nowrap; }
+  .rest-chip::before { font-size:13px; }
+  .rest-chip::after { content:''; position:absolute; inset:-5px -3px; }
+  .pr-badge { font-size:12px; margin-top:6px; }
+  .last-week-ref { font-size:12.5px; color:var(--muted); font-style:normal; padding:0 14px 8px; }
+  .last-week-ref b { color:var(--white); font-weight:500; }
+
+  .col-header, .serie-row { grid-template-columns:34px 1fr 1fr 1fr 52px; }
+  .col-h { font-size:11px; color:var(--muted); padding:1px 0; }
+  .serie-num { font-size:12px; color:var(--muted); padding:0; align-self:stretch; display:flex; align-items:center; justify-content:center; }
+  .serie-row.rempli .serie-num { color:var(--green); }
+  .serie-input { font-size:16px; font-variant-numeric:tabular-nums; }
+  input.serie-input { min-height:50px; padding:13px 4px; }
+  .serie-input.rir { font-size:16px; color:#cfcbc5; }
+  .serie-input::placeholder { color:var(--muted2); font-size:15px; }
+  .serie-input:focus { background:rgba(230,50,50,0.08); box-shadow:inset 0 -2px 0 var(--red); }
+  .kg-wrap { align-self:stretch; }
+  .kbd-toggle { align-self:stretch; min-width:30px; padding:0 8px 0 2px; font-size:15px; color:var(--muted2); }
+  .serie-check { padding:6px 4px; }
+  .check-btn { position:relative; width:34px; height:34px; font-size:16px; border-color:var(--muted2); }
+  .check-btn::after { content:''; position:absolute; inset:-6px; }
+
+  .note-label { font-size:11px; padding:10px 14px 8px; }
+  .note-input { font-size:16px; min-height:80px; }
+  .save-btn { min-height:52px; font-size:18px; }
+  .reset-btn { min-height:44px; margin-top:10px; font-size:13px; color:var(--muted); }
+  .reset-btn.arme { background:var(--red-dim); border-color:var(--red); color:var(--white); font-weight:500; }
+
+  /* Bilan, pesées, corps */
+  .bilan-intro { font-size:14px; }
+  .bilan-rappel .s { font-size:13px; }
+  .bilan-label { font-size:11px; gap:10px; align-items:flex-start; }
+  .bilan-scale-hint { font-size:11px; text-align:right; line-height:1.35; color:var(--muted2); }
+  .bilan-num { font-size:24px; min-height:52px; }
+  .bilan-txt { font-size:16px; min-height:84px; }
+  .corp-section-title { font-size:11px; }
+  .mens-label { font-size:14px; padding:12px 10px; }
+
+  /* Diète, consignes, prépa */
+  .diete-intro, .cible { font-size:14px; }
+  .diete-sec { font-size:11px; color:var(--muted); }
+  .cs-top .w { font-size:18px; }
+  .cs-top .p { font-size:12px; color:var(--muted); }
+  .cs-c .k, .macro .k { font-size:11px; letter-spacing:0.1em; color:var(--muted); }
+  .cs-msg { font-size:14px; }
+  .dj-head .n { font-size:17px; }
+  .dj-head .m, .dj-head .d { font-size:12px; color:var(--muted); }
+  .dj-head .m.tot { font-size:13px; }
+  .dj-repas .r { font-size:11.5px; letter-spacing:0.1em; color:var(--muted); }
+  .dj-repas .a { font-size:14px; }
+  ul.courses li { font-size:14px; }
+  .copyright-note { font-size:11px !important; }
+
+  /* Chrono de repos : une barre basse et compacte qui ne cache pas les séries */
+  #rest-chrono { width:min(440px, calc(100vw - 16px)); bottom:calc(8px + env(safe-area-inset-bottom)); padding:10px 10px 10px 14px; border-color:#2a2a2a; }
+  .rc-main { display:grid; grid-template-columns:1fr auto auto auto; grid-template-areas:"label label label label" "time toggle reset close"; align-items:center; column-gap:8px; }
+  .rc-info { display:contents; }
+  .rc-label { grid-area:label; display:block; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rc-time { grid-area:time; font-size:40px; text-align:left; margin:2px 0 0; }
+  #rest-chrono.atteint .rc-time { color:var(--green); }
+  #rest-chrono.atteint .rc-label { color:var(--green); }
+  .rc-btn { min-height:48px; padding:0 14px; font-size:17px; color:var(--white); border-color:#2a2a2a; }
+  .rc-close { width:44px; height:48px; padding:0; font-size:28px; color:var(--muted); }
+  .rc-barre { height:3px; margin-top:8px; background:#222; border-radius:2px; overflow:hidden; }
+  .rc-barre span { display:block; height:100%; width:0; background:var(--red); transition:width 0.25s linear; }
+  #rest-chrono.atteint .rc-barre span { background:var(--green); }
+  #sync-status { bottom:calc(12px + env(safe-area-inset-bottom)); }
+  body.chrono-on #sync-status { bottom:calc(118px + env(safe-area-inset-bottom)); }
+
+  @media (max-width:370px){
+    .rc-time { font-size:34px; }
+    .rc-btn { padding:0 11px; }
+    .exo-top { padding:12px 12px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -257,17 +389,17 @@
 <div class="week-selector" id="week-selector"></div>
 
 <div class="tabs">
-  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span style="font-size:8px;color:var(--muted)">À lire</span></button>
-  <button class="tab" id="tab-upperA" onclick="switchTab('upperA')">Upper A<br><span style="font-size:8px;color:var(--muted)">Dos · Épaules · Pecs</span></button>
-  <button class="tab" id="tab-lowerA" onclick="switchTab('lowerA')">Lower A<br><span style="font-size:8px;color:var(--muted)">Ischios · Fessiers</span></button>
-  <button class="tab" id="tab-upperB" onclick="switchTab('upperB')">Upper B<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Épaules</span></button>
-  <button class="tab" id="tab-lowerB" onclick="switchTab('lowerB')">Lower B<br><span style="font-size:8px;color:var(--muted)">Fessiers · Quadris · Lombaires</span></button>
-  <button class="tab" id="tab-posterieur" onclick="switchTab('posterieur')">Postérieur<br><span style="font-size:8px;color:var(--muted)">Fessiers · Ischios · Épaules</span></button>
-  <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<br><span style="font-size:8px;color:var(--muted)">Macros · Repas</span></button>
-  <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<br><span style="font-size:8px;color:var(--muted)">Poids · Kcal</span></button>
-  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span style="font-size:8px;color:var(--muted)">Hebdo</span></button>
-  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<br><span style="font-size:8px;color:var(--muted)">Mensurations</span></button>
-  <button class="tab" id="tab-prepa" onclick="switchTab('prepa')">Prépa<br><span style="font-size:8px;color:var(--muted)">Scène 2027</span></button>
+  <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<span class="tab-sub">À lire</span></button>
+  <button class="tab" id="tab-upperA" onclick="switchTab('upperA')">Upper A<span class="tab-sub">Dos · Épaules · Pecs</span></button>
+  <button class="tab" id="tab-lowerA" onclick="switchTab('lowerA')">Lower A<span class="tab-sub">Ischios · Fessiers</span></button>
+  <button class="tab" id="tab-upperB" onclick="switchTab('upperB')">Upper B<span class="tab-sub">Pecs · Dos · Épaules</span></button>
+  <button class="tab" id="tab-lowerB" onclick="switchTab('lowerB')">Lower B<span class="tab-sub">Fessiers · Quadris · Lombaires</span></button>
+  <button class="tab" id="tab-posterieur" onclick="switchTab('posterieur')">Postérieur<span class="tab-sub">Fessiers · Ischios · Épaules</span></button>
+  <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<span class="tab-sub">Macros · Repas</span></button>
+  <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<span class="tab-sub">Poids · Kcal</span></button>
+  <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<span class="tab-sub">Hebdo</span></button>
+  <button class="tab" id="tab-corp" onclick="switchTab('corp')">Corps<span class="tab-sub">Mensurations</span></button>
+  <button class="tab" id="tab-prepa" onclick="switchTab('prepa')">Prépa<span class="tab-sub">Scène 2027</span></button>
 </div>
 
 <!-- CONSIGNES -->
@@ -630,7 +762,7 @@
   </div>
 
   <button class="save-btn" style="background:var(--gold);color:#000" onclick="saveSession('corp')">ENREGISTRER</button>
-  <button class="reset-btn" onclick="resetCorp()">Effacer les mensurations</button>
+  <button type="button" class="reset-btn" onclick="resetCorp(this)">Effacer les mensurations</button>
   <div class="spacer"></div>
 </div>
 
@@ -821,7 +953,8 @@ function showSyncStatus(ok){
   if(!el){
     el=document.createElement('div');
     el.id='sync-status';
-    el.style.cssText='position:fixed;bottom:12px;right:12px;z-index:200;font-size:10px;letter-spacing:0.05em;padding:6px 12px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    el.style.cssText='position:fixed;right:12px;z-index:310;font-size:12px;letter-spacing:0.05em;padding:6px 12px;border-radius:20px;font-family:DM Sans,sans-serif;transition:opacity 0.3s;pointer-events:none;';
+    el.setAttribute('role','status');
     document.body.appendChild(el);
   }
   if(ok){ el.textContent='✓ Synchronisé'; el.style.background='rgba(62,184,122,0.15)'; el.style.color='#3eb87a'; }
@@ -852,11 +985,63 @@ function toggleKbd(btn){
   input.focus();
 }
 
+/* ===== Ergonomie : aides d'affichage (aucune donnée, aucun envoi) ===== */
+// La cible « Muscle · RIR · repos · technique » : la ligne d'en-tête, puis la technique en dessous.
+function cibleHtml(t){
+  t=String(t||''); const p=t.split(' · ');
+  const k=p.findIndex((x,i)=>i<4 && /\d\s*(min|s)\b/.test(x));
+  if(k<0 || k===p.length-1) return t;
+  return `<span class="t-meta">${p.slice(0,k+1).join(' · ')}</span><span class="t-tech">${p.slice(k+1).join(' · ')}</span>`;
+}
+// Le repos écrit dans la cible (« 4 à 5 min », « 2 min 30 à 3 min ») et sa borne basse en secondes.
+function reposDe(t){
+  const x=String(t||'').split(' · ').find(x=>/\d\s*(min|s)\b/.test(x)); if(!x) return null;
+  const m=x.match(/^(\d+(?:[.,]\d+)?)\s*(min|s)?(?:\s*(\d+)(?!\s*min))?/); if(!m) return {txt:x.trim(),sec:null};
+  const unite=m[2] || (x.match(/(min|s)\b/)||[])[1];
+  let sec=parseFloat(m[1].replace(',','.'))*(unite==='s'?1:60); if(m[3] && unite==='min') sec+=parseInt(m[3],10);
+  return {txt:x.trim(), sec:Math.round(sec)};
+}
+function reposCourt(t){ const r=reposDe(t); return r ? 'Repos '+r.txt.replace(/ min 30\b/g,',5').replace(/\s*à\s*/g,'-') : 'Repos'; }
+function centrerDans(box,el){ if(!box||!el) return; try{ box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth)/2; }catch(e){} }
+function majRempli(sid,ei,s){
+  const k=document.getElementById(`${sid}-e${ei}-s${s}-kg`), row=k && k.closest('.serie-row'); if(!row) return;
+  const r=document.getElementById(`${sid}-e${ei}-s${s}-reps`);
+  row.classList.toggle('rempli', !!(r && String(r.value).trim()!==''));
+}
+function majTabsFaits(){
+  SESSIONS.forEach(sid=>{
+    const tab=document.getElementById('tab-'+sid); if(!tab) return;
+    const exos=PROGRAMME[sid].exos; let fait=false;
+    for(let ei=0; ei<exos.length && !fait; ei++) for(let s=1; s<=exos[ei].series; s++){ if((localStorage.getItem(getKey(sid,ei,s,'reps',currentWeek))||'')!==''){ fait=true; break; } }
+    tab.classList.toggle('fait', fait);
+  });
+}
+// Geste destructeur : une première touche arme le bouton, la seconde (dans les 4 s) confirme.
+function desarmer(btn){ if(btn.dataset.arme!=='1') return; clearTimeout(btn._t); btn.dataset.arme=''; btn.textContent=btn.dataset.orig; btn.classList.remove('arme'); }
+function confirmerDansLaPage(btn,texte){
+  if(btn.dataset.arme==='1'){ desarmer(btn); return true; }
+  btn.dataset.orig=btn.textContent; btn.dataset.arme='1'; btn.textContent=texte; btn.classList.add('arme');
+  btn._t=setTimeout(()=>desarmer(btn),4000);
+  return false;
+}
+// Changer de semaine ou d'onglet désarme : la 2e touche ne doit jamais effacer une autre semaine que celle annoncée.
+function desarmerTout(){ document.querySelectorAll('.reset-btn.arme').forEach(desarmer); }
+// Entrée passe au champ suivant de la même carte (Android, clavier) ; au dernier, le clavier se ferme.
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' || e.isComposing) return;
+  const t=e.target; if(!t || !t.matches || !t.matches('input.serie-input, input.bilan-num')) return;
+  e.preventDefault();
+  const zone=t.closest('.exo-card') || t.closest('.session') || document;
+  const champs=[...zone.querySelectorAll('input.serie-input, input.bilan-num')].filter(i=>i.offsetParent);
+  const suiv=champs[champs.indexOf(t)+1];
+  if(suiv) suiv.focus(); else t.blur();
+});
+
 function buildWeekSelector(){
   const sel=document.getElementById('week-selector');
   let html='';
   for(let w=1;w<=NB_SEMAINES;w++){
-    html+=`<button class="week-btn${w===1?' active':''}" data-week="${w}" onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
+    html+=`<button type="button" class="week-btn${w===1?' active':''}" data-week="${w}" aria-label="Semaine ${w}"${w===1?' aria-current="true"':''} onclick="switchWeek(${w})">S${w}<span class="wk-fill"></span></button>`;
   }
   sel.innerHTML=html;
 }
@@ -880,32 +1065,32 @@ function buildSessions(){
           <div class="exo-num" id="num-${sid}-e${ei}">${String(pos+1).padStart(2,'0')}</div>
           <div class="exo-info">
             <div class="exo-name" id="nom-${sid}-e${ei}">${exo.nom}</div>
-            <div class="exo-target" id="cib-${sid}-e${ei}">${exo.target}</div>
+            <div class="exo-target" id="cib-${sid}-e${ei}">${cibleHtml(exo.target)}</div>
             <div class="pr-badge" id="pr-${sid}-e${ei}"></div>
           </div>
-          <div style="text-align:right"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button class="rest-chip" onclick="restChrono.startFor()">Repos</button></div>
+          <div class="exo-side"><div class="exo-prescription pres-${s.couleur}" id="pres-${sid}-e${ei}">${exo.pres}</div><button type="button" class="rest-chip" id="repos-${sid}-e${ei}" onclick="restChrono.startFor('${sid}',${ei})" title="Lancer le chrono de repos">${reposCourt(exo.target)}</button></div>
         </div>
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
-        <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">✓</div></div>
+        <div class="col-header" aria-hidden="true"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RIR</div><div class="col-h">Fait</div></div>
         <div class="series-rows">`;
       for(let s2=1;s2<=exo.series;s2++){
         const en = exo.nom.replace(/'/g,"\\'");
         html+=`<div class="serie-row">
           <div class="serie-num">S${s2}</div>
           <div class="kg-wrap">
-            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
-            <button class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte">✎</button>
+            <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, charge en kg" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
+            <button type="button" class="kbd-toggle" onclick="toggleKbd(this)" title="Basculer clavier texte" aria-label="Clavier texte pour la charge">✎</button>
           </div>
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
-          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
-          <div class="serie-check"><button class="check-btn" id="chk-${sid}-e${ei}-s${s2}" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
+          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" aria-label="Série ${s2}, répétitions" id="${sid}-e${ei}-s${s2}-reps" oninput="save('${sid}',${ei},'${en}',${s2},'reps',this.value)">
+          <input type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" class="serie-input rir" placeholder="—" aria-label="Série ${s2}, RIR" id="${sid}-e${ei}-s${s2}-rir" oninput="save('${sid}',${ei},'${en}',${s2},'rir',this.value)">
+          <div class="serie-check"><button type="button" class="check-btn" id="chk-${sid}-e${ei}-s${s2}" aria-label="Série ${s2} faite" aria-pressed="false" onclick="toggleCheck('${sid}',${ei},${s2})"></button></div>
         </div>`;
       }
       html+=`</div></div>`;
     });
-    html+=`<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${sid}">Semaine 1</span></div><textarea class="note-input" id="note-${sid}" placeholder="Si tu changes un exercice, note-le ici. Ressenti, douleurs, ajustements..."></textarea></div>
+    html+=`<div class="note-area"><div class="note-label">Notes de séance · <span id="notelabel-${sid}">Semaine 1</span></div><textarea class="note-input" id="note-${sid}" aria-label="Notes de séance" placeholder="Si tu changes un exercice, note-le ici. Ressenti, douleurs, ajustements..."></textarea></div>
       <button class="save-btn" onclick="saveSession('${sid}')">ENREGISTRER LA SÉANCE</button>
-      <button class="reset-btn" onclick="resetSession('${sid}')">Effacer cette séance (semaine en cours)</button>
+      <button type="button" class="reset-btn" onclick="resetSession('${sid}',this)">Effacer cette séance (semaine en cours)</button>
       <div class="spacer"></div></div>`;
   });
   container.innerHTML=html;
@@ -916,6 +1101,7 @@ function save(session,exoIdx,exoName,serie,field,value){
   if(String(value).trim()!==''){ try{ localStorage.setItem(`ts-${session}-e${exoIdx}-s${serie}-w${currentWeek}`, String(Date.now())); }catch(e){} }
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
   if(field==='kg'||field==='reps') updatePR(session,exoIdx);
+  majRempli(session,exoIdx,serie);
   updateWeekFills();
 }
 
@@ -929,7 +1115,8 @@ function loadAll(){
         });
         const chk=localStorage.getItem(getKey(sid,ei,s,'chk',currentWeek))==='1';
         const chkEl=document.getElementById(`chk-${sid}-e${ei}-s${s}`);
-        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';}
+        if(chkEl){chkEl.className='check-btn'+(chk?' checked':'');chkEl.textContent=chk?'✓':'';chkEl.setAttribute('aria-pressed',chk?'true':'false');}
+        majRempli(sid,ei,s);
       }
       updateRef(sid,ei);
       updatePR(sid,ei);
@@ -1023,6 +1210,7 @@ function toggleCheck(session,exoIdx,serie){
   localStorage.setItem(key,cur?'0':'1');
   const btn=document.getElementById(`chk-${session}-e${exoIdx}-s${serie}`);
   if(!cur){btn.classList.add('checked');btn.textContent='✓';} else {btn.classList.remove('checked');btn.textContent='';}
+  btn.setAttribute('aria-pressed',cur?'false':'true');
   const exoName=exoVu(session,exoIdx,currentWeek).nom;
   syncField(session,exoIdx,exoName,serie,'chk',cur?'0':'1',currentWeek);
   updateWeekFills();
@@ -1040,8 +1228,9 @@ function saveSession(session){
   setTimeout(()=>{btn.textContent=orig;btn.classList.remove('saved');},1500);
 }
 
-function resetSession(session){
-  if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
+function resetSession(session,btn){
+  if(btn){ if(!confirmerDansLaPage(btn,`Touche encore pour effacer la semaine ${currentWeek}`)) return; }
+  else if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
   PROGRAMME[session].exos.forEach((exo,ei)=>{
     for(let s=1;s<=exo.series;s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
@@ -1069,6 +1258,7 @@ function updateWeekFills(){
     const w=parseInt(btn.dataset.week);
     if(weekHasData(w)) btn.classList.add('has-data'); else btn.classList.remove('has-data');
   });
+  majTabsFaits();
 }
 
 /* Un exercice changé en cours de cycle garde son ancien nom sur les semaines d'avant :
@@ -1091,15 +1281,18 @@ function majNomsSemaine(){
     if(!exo.depuis) return;
     const v=exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.innerHTML=t||''; };
-    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,cibleHtml(v.target)); set(`pres-${sid}-e${ei}`,v.pres);
+    set(`repos-${sid}-e${ei}`,reposCourt(v.target));
   }));
 }
 
 function switchWeek(week){
+  desarmerTout();
   currentWeek=week;
   try{ localStorage.setItem(CLIENT_ID+'-semaine', String(week)); }catch(e){}
-  document.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelector(`.week-btn[data-week="${week}"]`).classList.add('active');
+  document.querySelectorAll('.week-btn').forEach(b=>{ b.classList.remove('active'); b.removeAttribute('aria-current'); });
+  const wb=document.querySelector(`.week-btn[data-week="${week}"]`); wb.classList.add('active'); wb.setAttribute('aria-current','true');
+  centrerDans(document.getElementById('week-selector'), wb);
   SESSIONS.forEach(sid=>{
     const pill=document.getElementById(`pill-${sid}`); if(pill) pill.textContent=`Semaine ${week}`;
     const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
@@ -1108,11 +1301,15 @@ function switchWeek(week){
 }
 
 function switchTab(id){
+  desarmerTout();
   try{ localStorage.setItem(CLIENT_ID+'-onglet', id); }catch(e){}
   document.querySelectorAll('.session').forEach(s=>s.classList.remove('visible'));
   document.querySelectorAll('.tab').forEach(t=>t.className='tab');
   document.getElementById(`session-${id}`).classList.add('visible');
   document.getElementById(`tab-${id}`).className=`tab active-${id}`;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current', t.id===`tab-${id}`?'page':'false'));
+  majTabsFaits();
+  centrerDans(document.querySelector('.tabs'), document.getElementById(`tab-${id}`));
   document.getElementById('week-selector').style.display='flex';
   if(id==='prepa') majPrepa();
   window.scrollTo(0,0);
@@ -1143,8 +1340,9 @@ function loadCorpMens(){
   if(h) h.textContent=`Semaine ${currentWeek}`;
 }
 function saveCorp(){ /* déjà sauvé au fil de l'eau */ }
-function resetCorp(){
-  if(!confirm('Effacer toutes tes mensurations ?')) return;
+function resetCorp(btn){
+  if(btn){ if(!confirmerDansLaPage(btn,'Touche encore pour tout effacer, toutes semaines')) return; }
+  else if(!confirm('Effacer toutes tes mensurations ?')) return;
   MENSURATIONS.forEach((z,i)=>{for(let w=1;w<=NB_SEMAINES;w++) localStorage.removeItem(K(`corp-mens-${i}-${semKey(w)}`));});
   loadCorpMens();
 }
@@ -1472,6 +1670,7 @@ buildWeekSelector();
 buildSessions();
 buildMens();
 buildPesees();
+document.querySelectorAll('input.serie-input, input.bilan-num').forEach(i=>i.setAttribute('enterkeyhint','next'));
 loadAll();
 loadCorpMens();
 majPesees();
@@ -1489,16 +1688,17 @@ majPrepa();
 </script>
 
 <!-- Chronomètre de repos -->
-<div id="rest-chrono">
-  <div class="rc-top">
-    <span class="rc-label">Chrono repos</span>
-    <button class="rc-close" onclick="restChrono.hide()" aria-label="Fermer">×</button>
+<div id="rest-chrono" role="group" aria-label="Chrono de repos">
+  <div class="rc-main">
+    <div class="rc-info">
+      <span class="rc-label" id="rc-label">Chrono repos</span>
+      <div class="rc-time" id="rc-time" role="timer">0:00</div>
+    </div>
+    <button type="button" class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
+    <button type="button" class="rc-btn" onclick="restChrono.reset()" aria-label="Remettre le chrono à zéro">Reset</button>
+    <button type="button" class="rc-close" onclick="restChrono.hide()" aria-label="Fermer le chrono">×</button>
   </div>
-  <div class="rc-time" id="rc-time">0:00</div>
-  <div class="rc-controls">
-    <button class="rc-btn primary" id="rc-toggle" onclick="restChrono.toggle()">Départ</button>
-    <button class="rc-btn" onclick="restChrono.reset()">Reset</button>
-  </div>
+  <div class="rc-barre" aria-hidden="true"><span id="rc-fill"></span></div>
 </div>
 
 <script>
@@ -1510,6 +1710,8 @@ majPrepa();
 const restChrono = (function(){
   const LS_KEY = 'rest-chrono-state';
   let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0;
+  // repos prévu de l'exo lancé (en mémoire seulement : l'état gardé dans le stockage ne change pas)
+  let cible=null, cibleTxt='';
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -1532,16 +1734,25 @@ const restChrono = (function(){
     const t=timeEl(); if(!t) return;
     t.textContent = fmt(elapsed);
     t.classList.toggle('running', running);
+    const atteint = !!(cible && elapsed>=cible);
+    const b=box(); if(b) b.classList.toggle('atteint', atteint);
+    const l=document.getElementById('rc-label');
+    if(l) l.textContent = cible ? (atteint ? 'Repos fait · tu peux y aller' : 'Repos prévu · '+cibleTxt) : 'Chrono repos';
+    const f=document.getElementById('rc-fill');
+    if(f) f.style.width = cible ? Math.min(100, Math.round(elapsed/cible*100))+'%' : '0%';
   }
+  function marquer(){ document.body.classList.toggle('chrono-on', isVisible()); }
 
   function recompute(){ if(running) elapsed = baseElapsed + Math.round((Date.now()-startStamp)/1000); }
   function loop(){ recompute(); render(); }
   function startTick(){ clearInterval(tick); tick=setInterval(loop, 250); }
 
   return {
-    open(){ box().classList.add('visible'); persist(); },
-    // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre
-    startFor(){
+    open(){ box().classList.add('visible'); marquer(); persist(); },
+    // lancé depuis le bouton "Repos" d'un exo : ouvre + repart de zéro + démarre, avec le repos prévu de l'exo
+    startFor(sid,ei){
+      cible=null; cibleTxt='';
+      try{ if(sid && PROGRAMME[sid]){ const r=reposDe(exoVu(sid,ei,currentWeek).target); if(r && r.sec){ cible=r.sec; cibleTxt=r.txt; } } }catch(e){}
       this.open();
       elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true;
       toggleBtn().textContent='Stop';
@@ -1565,7 +1776,7 @@ const restChrono = (function(){
       toggleBtn().textContent='Départ';
       render(); persist();
     },
-    hide(){ box().classList.remove('visible'); persist(); },
+    hide(){ box().classList.remove('visible'); marquer(); persist(); },
     // rattrape l'affichage au retour d'arrière-plan (Safari gèle les timers)
     sync(){ if(running){ recompute(); render(); if(!tick) startTick(); } },
     // restaure l'état après un rechargement complet de l'onglet
@@ -1577,12 +1788,12 @@ const restChrono = (function(){
         recompute();
         toggleBtn().textContent='Stop';
         if(s.visible) box().classList.add('visible');
-        render(); startTick();
+        marquer(); render(); startTick();
       } else if(baseElapsed>0){
         elapsed=baseElapsed;
         toggleBtn().textContent='Reprendre';
         if(s.visible) box().classList.add('visible');
-        render();
+        marquer(); render();
       }
     }
   };
