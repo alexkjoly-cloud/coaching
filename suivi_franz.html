@@ -117,6 +117,14 @@
   .session-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.05em; line-height:1; }
   .session-week-pill { display:inline-block; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); background:var(--gold-dim); padding:2px 8px; border-radius:2px; margin-left:8px; vertical-align:middle; }
   .session-sub { font-size:11px; color:var(--muted); margin-top:4px; font-weight:300; }
+  /* Clubs (dès la S11) : le club de la séance, et un point vert sur celui où des séries sont notées cette semaine */
+  .club-bar { display:flex; gap:6px; margin-top:12px; }
+  .club-btn { flex:1; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:9px 8px; border-radius:3px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; }
+  .club-btn.actif { border-color:rgba(201,168,76,0.5); color:var(--gold); background:var(--gold-dim); }
+  .club-btn.a-series::after { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--green); margin-left:6px; vertical-align:middle; }
+  .club-ici { margin-top:10px; padding:10px 12px; background:var(--gold-dim); border-left:2px solid var(--gold); font-size:11.5px; line-height:1.5; color:var(--white); font-weight:300; }
+  .tab-club { display:block; font-size:8px; color:var(--green); letter-spacing:0.04em; }
+  .tab-club:empty { display:none; }
 
   .exo-card { margin-top:10px; background:var(--card); border:1px solid var(--border); border-radius:2px; overflow:hidden; }
   .exo-top { padding:10px 14px 8px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
@@ -258,11 +266,11 @@
 
 <div class="tabs">
   <button class="tab active-consignes" id="tab-consignes" onclick="switchTab('consignes')">Consignes<br><span style="font-size:8px;color:var(--muted)">À lire</span></button>
-  <button class="tab" id="tab-upperA" onclick="switchTab('upperA')">Upper A<br><span style="font-size:8px;color:var(--muted)">Dos · Épaules · Pecs</span></button>
-  <button class="tab" id="tab-lowerA" onclick="switchTab('lowerA')">Lower A<br><span style="font-size:8px;color:var(--muted)">Ischios · Fessiers</span></button>
-  <button class="tab" id="tab-upperB" onclick="switchTab('upperB')">Upper B<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Épaules</span></button>
-  <button class="tab" id="tab-lowerB" onclick="switchTab('lowerB')">Lower B<br><span style="font-size:8px;color:var(--muted)">Fessiers · Quadris · Lombaires</span></button>
-  <button class="tab" id="tab-posterieur" onclick="switchTab('posterieur')">Postérieur<br><span style="font-size:8px;color:var(--muted)">Fessiers · Ischios · Épaules</span></button>
+  <button class="tab" id="tab-upperA" onclick="switchTab('upperA')">Upper A<br><span style="font-size:8px;color:var(--muted)">Dos · Épaules · Pecs</span><span class="tab-club" id="tclub-upperA"></span></button>
+  <button class="tab" id="tab-lowerA" onclick="switchTab('lowerA')">Lower A<br><span style="font-size:8px;color:var(--muted)">Ischios · Fessiers</span><span class="tab-club" id="tclub-lowerA"></span></button>
+  <button class="tab" id="tab-upperB" onclick="switchTab('upperB')">Upper B<br><span style="font-size:8px;color:var(--muted)">Pecs · Dos · Épaules</span><span class="tab-club" id="tclub-upperB"></span></button>
+  <button class="tab" id="tab-lowerB" onclick="switchTab('lowerB')">Lower B<br><span style="font-size:8px;color:var(--muted)">Fessiers · Quadris · Lombaires</span><span class="tab-club" id="tclub-lowerB"></span></button>
+  <button class="tab" id="tab-posterieur" onclick="switchTab('posterieur')">Postérieur<br><span style="font-size:8px;color:var(--muted)">Fessiers · Ischios · Épaules</span><span class="tab-club" id="tclub-posterieur"></span></button>
   <button class="tab" id="tab-diete" onclick="switchTab('diete')">Diète<br><span style="font-size:8px;color:var(--muted)">Macros · Repas</span></button>
   <button class="tab" id="tab-pesees" onclick="switchTab('pesees')">Pesées<br><span style="font-size:8px;color:var(--muted)">Poids · Kcal</span></button>
   <button class="tab" id="tab-bilan" onclick="switchTab('bilan')">Bilan<br><span style="font-size:8px;color:var(--muted)">Hebdo</span></button>
@@ -289,7 +297,7 @@
   <div class="diete-intro">
     Objectif : la scène fin septembre 2027, <b>en Classic Physique</b>. Les jambes y sont jugées, au même titre que le haut. Le plan complet jusqu'à la scène est dans l'onglet <b>Prépa</b>.<br>
     <b>Fessiers, ischios, arrière d'épaule, haut du dos et bas du dos</b> passent en priorité. Les quadriceps aussi : ton haut du corps est en avance, on fait remonter tout le bas. <b>Mollets et abdos</b> sont jugés sur scène, ils ont leurs séries.<br>
-    <b>Depuis la semaine 11</b>, les pecs et les bras ont plus de séries, parce qu'en Classic ils comptent autant que le reste : un pec fly en plus dans l'Upper A, une 3e série de pec fly dans l'Upper B, un triceps dans l'Upper A et un curl dans l'Upper B. L'incliné passe à la Smith, avec la technique revue. Le reste ne bouge pas.
+    <b>Depuis la semaine 11</b>, les pecs et les bras ont plus de séries, parce qu'en Classic ils comptent autant que le reste : un pec fly en plus dans l'Upper A, une 3e série de pec fly dans l'Upper B, un triceps dans l'Upper A et un curl dans l'Upper B. L'incliné passe à la Smith avec la technique revue, l'archer row (ou le low row Iso-Lateral à Brotteaux) remplace le rowing coudes ouverts, et le rear delt fly repasse en tête des Upper. Le reste ne bouge pas.
   </div>
 
   <span class="diete-sec">Avant chaque exercice : la montée en charge</span>
@@ -315,6 +323,7 @@
   <div class="diete-intro">
     <b>Note chaque série au moment où tu la fais</b>, pas toute la séance à la fin : l'appli calcule tes temps de repos à partir de l'heure de chaque saisie.<br>
     Vérifie que tu es <b>sur la bonne semaine</b> en haut avant de noter.<br>
+    <b>Tes deux salles, dès la semaine 11.</b> En haut de chaque séance, tu choisis <b>Bron</b> ou <b>Brotteaux</b> avant de noter. Chaque salle garde ses propres charges, parce que les machines ne sont pas les mêmes. Le choix vaut pour la journée. Une séance déjà commencée s'ouvre sur la salle où tu l'as notée, et le nom de la salle s'affiche sous l'onglet de la séance. Seule différence de programme : l'archer row à Bron, le low row Hammer Iso-Lateral à Brotteaux.<br>
     <b>Une machine est prise ou n'existe pas dans ta salle ?</b> Tu prends l'équivalent le plus proche, tu l'écris dans les notes de séance, et tu gardes le même la semaine d'après. Sinon tes charges ne se comparent plus.
   </div>
 
@@ -735,11 +744,12 @@ const K = cle => CLIENT_ID + '-' + cle;
 const PR_DEPUIS = 5;
 const PROGRAMME = {
   'upperA': {
-    nom:'UPPER A', couleur:'ua', tag:'Haut du corps · accent dos',
+    nom:'UPPER A', titre:'Upper A', couleur:'ua', tag:'Haut du corps · accent dos', club:'bron',
+    parClub:{brot:{remplace:{3:{nom:'Low row Hammer Iso-Lateral', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Poitrine collée à l&rsquo;appui, toujours le même cran de siège. Coudes écartés du corps, tu tires vers le bas de la poitrine et tu serres les omoplates, une seconde de pause en fin de tirage. Les deux bras ensemble. Chargée en disques : note la charge d&rsquo;un seul côté", pres:'3 × 8-12', repos:'3,5 min'}}}},
     // 30/11 : l'incliné passe en premier (il stagne à 8-8-6, la charge monte plus vite sur l'exercice fait en premier).
     // Seul l'affichage change : le stockage garde l'ordre d'origine des exos.
-    // 21/12 : pec fly après les tirages, triceps après le curl (S11)
-    ordre:[2,0,1,3,7,4,5,8,6],
+    // 21/12 : pec fly après les tirages, triceps après le curl (S11), et le rear delt fly repasse en premier
+    ordre:[0,2,1,3,7,4,5,8,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       // 19/10 : tractions prévues dès la S2. En S2, pas de ceinture de lest : il a fait le tirage vertical.
@@ -748,7 +758,10 @@ const PROGRAMME = {
         depuis:3, avant:{nom:'Tirage vertical prise large', target:"Grand dorsal · RIR 1-2 · 4 à 5 min · Tu pars bras tendus, puis tu tires les coudes vers les hanches, poitrine vers la barre", pres:'3 × 8-12', repos:'4,5 min'}},
       {nom:'Développé incliné à la Smith', series:3, target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc à 30°, pas plus haut. Coudes à 45° du buste, pas plus ouverts : la barre descend sur le haut de la poitrine. Dos plat, poitrine sortie. Toujours le même banc, le même cran, et la charge notée de la même façon", pres:'3 × 8-12', repos:'4,5 min',
         depuis:11, avant:{nom:'Développé incliné (Smith ou machine)', target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc vers 30°, coudes à 45° du buste, dos plat. Toujours le même matériel et le même cran, sinon tes charges ne se comparent plus", pres:'3 × 8-12', repos:'4,5 min'}},
-      {nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
+      // 21/12 : archer row à la place du rowing coudes ouverts dès la S11 (décision d'Alexandre). À Brotteaux,
+      // le low row Hammer Iso-Lateral (parClub). L'exception d'Alexandre ne vaut que pour l'ancien rowing.
+      {nom:'Archer row à la poulie, un bras', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 à 3 min · Poulie à hauteur de poitrine. Tu tires le coude vers l&rsquo;arrière et vers l&rsquo;extérieur, à hauteur d&rsquo;épaule, comme pour tendre un arc, et tu serres l&rsquo;omoplate en fin de tirage. Le buste ne tourne pas. Tu notes la charge et les reps d&rsquo;un bras, le bras faible en premier, l&rsquo;autre fait pareil", pres:'3 × 10-15', repos:'2,5 min',
+        depuis:11, avant:{nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min'}},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Curl pupitre', series:2, target:"Biceps · RIR 0-1 · 2 min · Bras calés sur le pupitre, tu redescends jusqu&rsquo;en bas à chaque répétition", pres:'2 × 8-12', repos:'2 min'},
       {nom:'Crunch à la poulie haute', series:3, target:"Abdominaux · RIR 0-1 · 2 min · À genoux face à la poulie, tu enroules le buste vers les cuisses, le bassin ne bouge pas", pres:'3 × 10-15', repos:'2 min'},
@@ -758,7 +771,7 @@ const PROGRAMME = {
     ]
   },
   'lowerA': {
-    nom:'LOWER A', couleur:'la', tag:'Bas du corps · accent ischios',
+    nom:'LOWER A', titre:'Lower A', couleur:'la', tag:'Bas du corps · accent ischios', club:'bron',
     exos:[
       {nom:'Soulevé de terre roumain', series:3, target:"Ischios et fessiers · RIR 1-2 · 4 à 5 min · Genoux à peine fléchis et figés, barre collée aux cuisses, tu t&rsquo;arrêtes avant que le bas du dos s&rsquo;arrondisse. Semaine 1 léger : il donne de grosses courbatures", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Leg curl assis', series:3, target:"Ischios · RIR 0-1 · 2 à 3 min · Bassin calé contre le dossier, tu contrôles la remontée", pres:'3 × 8-12', repos:'2,5 min'},
@@ -771,9 +784,10 @@ const PROGRAMME = {
     ]
   },
   'upperB': {
-    nom:'UPPER B', couleur:'ub', tag:'Haut du corps · accent pecs',
-    // 30/11 : couché en premier, haussements après les tirages (S7). 21/12 : curl incliné en dernier (S11)
-    ordre:[1,0,2,3,7,4,5,6,8],
+    nom:'UPPER B', titre:'Upper B', couleur:'ub', tag:'Haut du corps · accent pecs', club:'bron',
+    // 30/11 : couché en premier, haussements après les tirages (S7). 21/12 : curl incliné en dernier (S11),
+    // et le rear delt fly repasse avant le couché
+    ordre:[0,1,2,3,7,4,5,6,8],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Développé couché machine', series:3, target:"Pectoraux · RIR 1-2 · 4 à 5 min · Omoplates serrées contre le dossier, tu descends jusqu&rsquo;à l&rsquo;étirement", pres:'3 × 8-12', repos:'4,5 min'},
@@ -792,7 +806,7 @@ const PROGRAMME = {
     ]
   },
   'lowerB': {
-    nom:'LOWER B', couleur:'lb', tag:'Fessiers · Quadriceps · Bas du dos',
+    nom:'LOWER B', titre:'Lower B', couleur:'lb', tag:'Fessiers · Quadriceps · Bas du dos', club:'bron',
     exos:[
       {nom:'Hip thrust (machine ou barre)', series:3, target:"Fessiers · RIR 1-2 · 4 à 5 min · Menton rentré, tibias verticaux en haut, tu bloques une seconde en serrant. Toujours le même matériel", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Presse à cuisses', series:3, target:"Quadriceps et fessiers · RIR 1-2 · 4 à 5 min · Pieds au milieu de la plateforme, largeur de bassin, le bas du dos ne décolle jamais", pres:'3 × 8-12', repos:'4,5 min'},
@@ -804,14 +818,18 @@ const PROGRAMME = {
     ]
   },
   'posterieur': {
-    nom:'POSTÉRIEUR', couleur:'post', tag:'Fessiers · Ischios · Arrière d&rsquo;épaule · Haut du dos',
+    nom:'POSTÉRIEUR', titre:'Postérieur', couleur:'post', tag:'Fessiers · Ischios · Arrière d&rsquo;épaule · Haut du dos', club:'bron',
+    parClub:{brot:{remplace:{3:{nom:'Low row Hammer Iso-Lateral', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Poitrine collée à l&rsquo;appui, toujours le même cran de siège. Coudes écartés du corps, tu tires vers le bas de la poitrine et tu serres les omoplates, une seconde de pause en fin de tirage. Les deux bras ensemble. Chargée en disques : note la charge d&rsquo;un seul côté", pres:'3 × 8-12', repos:'3,5 min'}}}},
     // 30/11 : haussements après le rowing (S7)
     ordre:[0,1,2,3,7,4,5,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Presse à cuisses, pieds hauts et écartés', series:3, target:"Fessiers et adducteurs · RIR 1-2 · 4 à 5 min · Pieds en haut de la plateforme, un peu plus larges que le bassin. Tu descends les genoux vers les épaules aussi bas que possible sans que le bassin décolle du dossier. La charge sera différente de la presse du Lower B, c&rsquo;est normal", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Leg curl assis', series:3, target:"Ischios · RIR 0-1 · 2 à 3 min · Bassin calé contre le dossier, tu contrôles la remontée", pres:'3 × 8-12', repos:'2,5 min'},
-      {nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
+      // 21/12 : archer row à la place du rowing coudes ouverts dès la S11 (décision d'Alexandre). À Brotteaux,
+      // le low row Hammer Iso-Lateral (parClub). L'exception d'Alexandre ne vaut que pour l'ancien rowing.
+      {nom:'Archer row à la poulie, un bras', series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 2 à 3 min · Poulie à hauteur de poitrine. Tu tires le coude vers l&rsquo;arrière et vers l&rsquo;extérieur, à hauteur d&rsquo;épaule, comme pour tendre un arc, et tu serres l&rsquo;omoplate en fin de tirage. Le buste ne tourne pas. Tu notes la charge et les reps d&rsquo;un bras, le bras faible en premier, l&rsquo;autre fait pareil", pres:'3 × 10-15', repos:'2,5 min',
+        depuis:11, avant:{nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min'}},
       {nom:'Hyperextension buste très penché', series:3, target:"Fessiers · RIR 0-1 · 2 à 3 min · Haut du dos arrondi, menton rentré, pieds tournés vers l&rsquo;extérieur : tu montes avec les fessiers, pas avec le bas du dos. Un disque contre la poitrine pour charger", pres:'3 × 10-15', repos:'2,5 min'},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Mollets debout à la machine', series:3, target:"Mollets · RIR 0-1 · 2 min · Une seconde de pause en bas, talons au plus bas", pres:'3 × 10-15', repos:'2 min'},
@@ -821,6 +839,24 @@ const PROGRAMME = {
     ]
   },
 };
+
+/* Clubs (21/12, dès la S11, comme l'appli d'Alexandre) : chaque séance a son club habituel (club : Bron,
+   où il a fait presque tout le bloc 1, donc ses charges d'avant sont celles de Bron). Pour l'autre club, une
+   variante « séance_club » est créée ici : même séance, sauf les exos remplacés (parClub[club].remplace,
+   par numéro d'exo). Ses charges sont stockées à part (autre identifiant de séance), jamais mélangées. */
+const CLUBS = [['bron','Bron'],['brot','Brotteaux']];
+const CLUBS_DES = 11;
+const NOM_CLUB = Object.fromEntries(CLUBS);
+for(const sid of Object.keys(PROGRAMME)){
+  const s=PROGRAMME[sid]; if(!s.club || s.base) continue;
+  for(const [c] of CLUBS){
+    if(c===s.club) continue;
+    const o=(s.parClub||{})[c]||{}, r=o.remplace||{};
+    const v={...s, ...o, club:c, base:sid, exos:s.exos.map((e,i)=>r[i]||e)};
+    delete v.parClub; delete v.remplace;
+    PROGRAMME[`${sid}_${c}`]=v;
+  }
+}
 
 const MENSURATIONS = ['Poitrine','Taille','Hanches','Bras G','Bras D','Cuisse G','Cuisse D','Mollet G'];
 const BILAN_FIELDS = ['poids','calories','taille','pas','nutrition','sommeil','energie','fatigue','ecarts','ressenti','difficultes','modifs','question'];
@@ -888,6 +924,8 @@ function buildSessions(){
         <div class="session-tag tag-${s.couleur}">${s.tag}</div>
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
         <div class="session-sub" id="sub-${sid}">${ordreExos(sid).map(i=>s.exos[i].nom.split(' ')[0]).join(' · ')}</div>
+        ${s.club ? `<div class="club-bar" id="clubbar-${sid}">${CLUBS.map(([c,n])=>`<button class="club-btn${c===s.club?' actif':''}" data-club="${c}" onclick="choisirClub('${s.base||sid}','${c}')">${n}</button>`).join('')}</div>` : ''}
+        ${s.base ? `<div class="club-ici" id="ici-${sid}"><b>À ${NOM_CLUB[s.club]}.</b> Tes charges ici sont notées à part de celles de ${NOM_CLUB[PROGRAMME[s.base].club]}.${s.ici?' '+s.ici:''} Si une machine manque, prends la plus proche, note-le dans les notes de séance, et garde la même la fois d&rsquo;après.</div>` : ''}
       </div>
       <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis RIR 1-2 sur les gros, RIR 0-1 sur l'isolation. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans l'onglet <b>Consignes</b>.</div>`;
     ordreExos(sid).forEach((ei,pos)=>{
@@ -934,6 +972,7 @@ function save(session,exoIdx,exoName,serie,field,value){
   syncField(session,exoIdx,exoVu(session,exoIdx,currentWeek).nom,serie,field,value,currentWeek);
   if(field==='kg'||field==='reps') updatePR(session,exoIdx);
   updateWeekFills();
+  majClubs();
 }
 
 function loadAll(){
@@ -1124,6 +1163,7 @@ function majNomsSemaine(){
   });
   const bloc=document.getElementById('cycle-bloc');
   if(bloc) bloc.textContent = currentWeek>=11 ? 'Bloc 2 · S11 à S22' : 'Bloc 1 · S1 à S10';
+  majClubs();
 }
 
 function switchWeek(week){
@@ -1136,17 +1176,78 @@ function switchWeek(week){
     const nl=document.getElementById(`notelabel-${sid}`); if(nl) nl.textContent=`Semaine ${week}`;
   });
   loadAll(); loadCorpMens(); majPesees(); majCible(); majReposAnalyse(); majNomsSemaine();
+  if(PROGRAMME[_ongletActif] && document.getElementById(`session-${idAffiche(_ongletActif)}`)) switchTab(_ongletActif, true);
+  majClubs();
 }
 
-function switchTab(id){
-  try{ localStorage.setItem(CLIENT_ID+'-onglet', id); }catch(e){}
+/* ===== CLUBS (dès la S11, comme l'appli d'Alexandre) =====
+   Le club choisi vaut pour la journée : le lendemain, chaque séance revient à son club
+   habituel. Une séance s'ouvre sur le club où elle a déjà des séries cette semaine-là ;
+   un club choisi à la main pour cette séance et cette semaine passe avant. */
+let _ongletActif = 'consignes';
+const _choixClub = {};
+function aujourdhui(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+function clubDuJour(){
+  try{ const o=JSON.parse(localStorage.getItem(CLIENT_ID+'-club')||'null'); if(o && o.d===aujourdhui() && NOM_CLUB[o.c]) return o.c; }catch(e){}
+  return null;
+}
+function idClub(base,c){ return c===PROGRAMME[base].club ? base : `${base}_${c}`; }
+function aDesSeries(sid,w){
+  const exos=PROGRAMME[sid] ? PROGRAMME[sid].exos : [];
+  for(let ei=0;ei<exos.length;ei++) for(let s=1;s<=exos[ei].series;s++){
+    if((localStorage.getItem(getKey(sid,ei,s,'kg',w))||'')!=='') return true;
+    if((localStorage.getItem(getKey(sid,ei,s,'reps',w))||'')!=='') return true;
+    if(localStorage.getItem(getKey(sid,ei,s,'chk',w))==='1') return true;
+  }
+  return false;
+}
+function clubsNotes(base,w){
+  const def=PROGRAMME[base]; if(!def || !def.club || w<CLUBS_DES) return [];
+  return CLUBS.map(([c])=>c).filter(c=>aDesSeries(idClub(base,c),w));
+}
+function idAffiche(base){
+  const def=PROGRAMME[base]; if(!def || !def.club || def.base || currentWeek<CLUBS_DES) return base;
+  let c=_choixClub[base+'|'+currentWeek];
+  if(!c){
+    c=clubDuJour()||def.club;
+    const notes=clubsNotes(base,currentWeek);
+    if(notes.length && !notes.includes(c)) c=notes[0];
+  }
+  return idClub(base,c);
+}
+function choisirClub(base,c){
+  try{ localStorage.setItem(CLIENT_ID+'-club', JSON.stringify({c, d:aujourdhui()})); }catch(e){}
+  _choixClub[base+'|'+currentWeek]=c;
+  switchTab(base, true);
+}
+// Sous chaque onglet de séance, le ou les clubs où elle a des séries cette semaine ; dans la séance,
+// un point vert sur ces clubs. Avant la S11, rien : tout le bloc 1 est à Bron.
+function majClubs(){
+  SESSIONS.filter(sid=>PROGRAMME[sid].club && !PROGRAMME[sid].base).forEach(base=>{
+    const notes=clubsNotes(base,currentWeek);
+    const t=document.getElementById(`tclub-${base}`); if(t) t.textContent=notes.map(c=>NOM_CLUB[c]).join(' + ');
+    CLUBS.forEach(([c])=>{
+      const sid=idClub(base,c);
+      document.querySelectorAll(`#clubbar-${sid} .club-btn`).forEach(b=>b.classList.toggle('a-series', notes.includes(b.dataset.club)));
+      const bar=document.getElementById(`clubbar-${sid}`); if(bar) bar.style.display = currentWeek>=CLUBS_DES ? '' : 'none';
+    });
+  });
+}
+
+function switchTab(id, garderHaut){
+  const base = (PROGRAMME[id] && PROGRAMME[id].base) || id;
+  const vue = PROGRAMME[base] ? idAffiche(base) : base;
+  if(!document.getElementById(`session-${vue}`)) return;
+  _ongletActif = base;
+  try{ localStorage.setItem(CLIENT_ID+'-onglet', base); }catch(e){}
   document.querySelectorAll('.session').forEach(s=>s.classList.remove('visible'));
   document.querySelectorAll('.tab').forEach(t=>t.className='tab');
-  document.getElementById(`session-${id}`).classList.add('visible');
-  document.getElementById(`tab-${id}`).className=`tab active-${id}`;
+  document.getElementById(`session-${vue}`).classList.add('visible');
+  const tab=document.getElementById(`tab-${base}`); if(tab) tab.className=`tab active-${base}`;
   document.getElementById('week-selector').style.display='flex';
   if(id==='prepa') majPrepa();
-  window.scrollTo(0,0);
+  majClubs();
+  if(!garderHaut) window.scrollTo(0,0);
 }
 
 /* ===== CORPOREL ===== */
@@ -1353,7 +1454,7 @@ function majReposAnalyse(){
       total++;
       let cls='ok', ratio=null;
       if(pres){ nCompare++; ratio=reel/pres; if(ratio<0.7){cls='court';nCourt++;} else if(ratio>1.5){cls='long';nLong++;} } else { cls=''; }
-      lignes.push(`<div class="ra-l ${cls}"><span class="n">${PROGRAMME[sid].nom} · ${v.nom}</span>`
+      lignes.push(`<div class="ra-l ${cls}"><span class="n">${PROGRAMME[sid].nom}${PROGRAMME[sid].base?' ('+NOM_CLUB[PROGRAMME[sid].club]+')':''} · ${v.nom}</span>`
         +`<span class="v">${fmtRepos(reel)}${pres?(' / '+fmtRepos(pres)):''}</span></div>`);
     });
   });

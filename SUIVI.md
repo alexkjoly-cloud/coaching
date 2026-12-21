@@ -1050,6 +1050,18 @@ corrige que ce qui manque. Mêmes 5 séances, mêmes exercices, mêmes fourchett
   sur le pec fly de l'Upper B (même exo, une série de plus, sa progression continue). Le moteur
   commun et « Aujourd'hui » le comprennent (`commun/analyse.js`, `commun/plus.js`).
 - Le point des 4-6 semaines : S15-S16. Postérieur sauté en S8 (validé) et S9 : à suivre.
+- 🔁 **21/12, demandes d'Alexandre** :
+  - **archer row à la poulie, un bras** (3 × 10-15) à la place du rowing appui poitrine coudes ouverts, en
+    Upper A et au Postérieur, dès la S11 (`depuis:11`). L'exception sur l'ancien rowing (rester plus léger)
+    ne vaut plus : elle reste attachée aux semaines d'avant ;
+  - **rear delt fly de nouveau en premier** dans l'Upper A et l'Upper B (`ordre`) ;
+  - **deux clubs, comme l'appli d'Alexandre : Bron et Brotteaux**, dès la S11. Il faisait presque tout le
+    bloc 1 à Bron : ses charges d'avant sont celles de Bron (club habituel de chaque séance). Brotteaux a ses
+    propres séances (`upperA_brot`…), ses charges à part, et le **low row Hammer Iso-Lateral** à la place de
+    l'archer row. Le club choisi vaut pour la journée ; une séance s'ouvre sur le club où elle a des séries
+    cette semaine ; le club noté s'affiche sous l'onglet de la séance, avec un point vert sur son bouton.
+    Le bilan affiche « Upper A · Bron », « Upper A · Brotteaux ». Les semaines 1 à 10 sont toutes lues comme
+    Bron, même les quelques séances faites à Brotteaux.
 
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
