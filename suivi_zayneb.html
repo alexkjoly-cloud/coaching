@@ -9,7 +9,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Suivi · Zayneb</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -375,6 +375,8 @@
     .rc-btn { min-width:56px; }
     .exo-top .rest-chip, .exo-card .exo-top .plus-chip { padding:0 10px; letter-spacing:0.03em; }
   }
+  /* Zoom à deux doigts permis ; le double-tap sur un bouton ne zoome pas. */
+  button, input, select, textarea, a, label { touch-action: manipulation; }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
