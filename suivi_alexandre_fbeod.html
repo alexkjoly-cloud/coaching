@@ -967,6 +967,21 @@ for(const b of BLOCS){
   }
 }
 
+/* 21/12 : au Torse B, élévations latérales AVANT les haussements (sa demande :
+   après les shrugs, les trapèzes prennent le relais sur les latérales). Les
+   épaules font partie des priorités, les trapèzes non. Depuis S9. */
+for(const b of BLOCS){
+  const tb=b.sessions.torseB; if(b.desDe<19 || !tb?.club) continue;
+  const i=tb.exos.findIndex(x=>x.exo==="exo7"), j=tb.exos.findIndex(x=>x.exo==="exo8");
+  if(i<0 || j<0 || j<i) continue;
+  const lat=tb.exos.splice(j,1)[0];
+  lat.cible="Avant les haussements depuis S9 (21/12) : épaules fraîches, trapèzes pas encore cuits, ils prennent moins le relais. "+lat.cible;
+  tb.exos.splice(i,0,lat);
+  const inv=t=>t&&t.replace("Haussements · Latéral buste en appui","Latéral buste en appui · Haussements");
+  tb.sub=inv(tb.sub);
+  for(const o of Object.values(tb.parClub||{})) if(o.sub) o.sub=inv(o.sub);
+}
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
