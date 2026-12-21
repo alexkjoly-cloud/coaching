@@ -630,6 +630,22 @@ latérales 5 · presse 80 · mollets 15.
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
 
+### Philippe · semaine 7 · bilan le 21/12
+
+**4 séances, avec un décalage** : le Bas 2 de la S6, fait en retard le 14/12, est noté en S7. Haut 1 en
+deux fois (14 et 15/12), Bas 1 le 17/12, Haut 2 le 19/12. La rotation repart juste : Haut 1 de la S8
+fait aujourd'hui. Des lignes du Bas 2 de la S6 ont été saisies le 20/12 : à confirmer, rien de grave.
+- **Ça monte partout ou presque** : tirage vertical large 45 × 15 ×3 → 50 × 12 ×3 · LOW ROW 60 × 15 ×3
+  → 65 × 12 ×3 · développé 60 × 12 ×3 (en haut de la fourchette) · presse 90 × 15 ×3 (on monte de 5) ·
+  leg extension 40 → 45 × 15 ×3 · mollets 60 → 70 × 15 · adducteurs et crunch 50 × 15 · leg curl
+  **débloqué** : 50 × 12-15
+- **Monté trop tôt** : développé 55 → 60 sans 12 partout (repris 60 × 12 ×3 le 21/12, donc sans
+  conséquence) · **latérales 5 × 12 → 7,5 × 12**, alors que la règle disait 15 d'abord et que le geste a
+  été corrigé à 2,5 kg en S3 · curl 10 × 15 → 12,5 × 8, sous la fourchette
+- Écarté : la machine saute de 35 à 40, 40 × 10 · coudes écartés 15 × 12 depuis 4 séances
+- Ses ajouts reviennent : une série de crunch, une d'écarté, 2 séries de mollets en attendant une machine
+- Durée : ~1 h 10 à 1 h 25 de la 1re à la dernière série
+
 ### Philippe · semaine 6 · bilan le 13/12
 
 **3 séances sur 4** au 13/12 : Haut 1 le 07/12, Bas 1 le 08/12, Haut 2 le 10/12. Bas 2 pas encore faite.
