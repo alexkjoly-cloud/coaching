@@ -989,6 +989,17 @@ Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépô
   part de la S11, le lundi 28/12** (et non le 21/12 comme écrit plus haut) : à construire et à
   mettre en ligne avant.
 
+### Franz · semaine 9 · bilan du 21/12
+
+Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépôt public).
+- 4 séances sur 5 (Postérieur pas fait, deuxième semaine de suite : à voir avec Alexandre).
+- Point du bloc (S5 → S9) : ça monte, on ne touche à rien d'ici la fin du cycle (S10).
+- Montent au prochain passage (règle) : fente, haussements, rear delt du Upper B, rowing serré,
+  hip thrust. Couché machine enfin au-dessus de son plateau ; incliné toujours bloqué.
+- Diète : on garde le +150 posé en S9, relu à deux semaines. Le palier n'est toujours pas sur `main`.
+- Tour de taille à remesurer dans les mêmes conditions avant toute décision.
+- Bloc S11 (28/12) à construire : incliné à changer de variante, pecs vers 12 séries.
+
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
 Elles repartaient toujours en semaine 1 : c'est ce qui a fait noter Jean et Alexia
