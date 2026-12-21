@@ -8,7 +8,7 @@ n'ont rien à faire ici non plus : voir la section « Confidentialité » plus b
 **Ce fichier est la mémoire du suivi.** Une conversation qui démarre sans contexte
 lit ce fichier et sait quoi faire. Il se met à jour à chaque décision.
 
-Dernière mise à jour : **10/12/2026**
+Dernière mise à jour : **21/12/2026**
 Méthode appliquée : skill `methode-alex`.
 
 🔴🔴 **LE SKILL SE REMET À ZÉRO, PAS CE FICHIER.** Le 20/09 j'ai écrit trois règles
@@ -663,6 +663,131 @@ la fourchette de 0,25 à 0,5 % du poids par semaine, lue au mois (décidé le 07
   séance contraction). Pour la séance 3, la nouvelle version démarre en S15 (la S14 a été
   faite buste penché)
 
+
+### Julie · S16 (semaine du 21/12) · salle Panatta, programme refait le 14/12
+
+**Demande d'Alexandre** : elle s'entraîne surtout sur des machines Panatta (plus de glute
+builder). Objectif : **la largeur des fessiers vue de dos et leur volume** (le profil est déjà
+bon). Méthode Alexandre, Hersovyac en lecture secondaire.
+
+**Ses consignes (14/12)** :
+- plus de soulevé de terre roumain ;
+- **chaque polyarticulaire qui peut charger le dos arrive après une isolation qui pré-fatigue le
+  muscle** : charges plus légères, séances peu nerveuses (la croissance n'en souffre pas) ;
+- **back extension et hyperextension** pour consolider le bas du dos.
+
+| Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
+|---|---|---|
+| Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
+| Leg extension 2 × 12-15 | Kickback en diagonale poulie 2 × 12-15 | Hyperextension (bias fessier) 2 × 12-15 |
+| Fente bulgare buste penché Smith 2 × 10-12 | Leg curl assis 3 × 10-15 | Hip thrust 2 × 10-12 |
+| Hip thrust 2 × 10-12 | Hip thrust 2 × 12-15 | Fente inversée en déficit Smith 2 × 10-12 |
+| Back extension 2 × 12-15 | Hack squat pieds hauts 2 × 10-15 | Back extension isométrique 2 × 30-60 s |
+| Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
+
+- **Le moyen fessier ouvre chaque séance** (Hersovyac : on commence par le point faible), une
+  position par séance (décision du 10/12). 9 séries directes par semaine, plus les fentes
+- **Hip thrust 3 fois par semaine** (décision du 10/12), 6 séries, toujours après une isolation
+- **Hack squat pieds hauts en séance 2** (14/12, Alexandre : la salle a un bon hack squat Olympe), seul
+  polyarticulaire jambes de la séance, après trois isolations : charge modérée. Le reste de la
+  salle : machines Panatta, presse et machine adducteurs/abducteurs Olympe
+- **14/12, réglages et bas du dos** (questions d'Alexandre) : hyperextension fessiers = support
+  sous le pli de la hanche, pointes de pieds vers l'extérieur, haut du dos arrondi ; back
+  extension lombaires = support au bassin, pieds droits, dos neutre. Le support bas se justifie
+  par la mécanique (le bassin peut plier) ; les pieds vers l'extérieur sont un repère de terrain,
+  aucune étude trouvée qui le mesure. **Séance 3 : back extension isométrique**, idée
+  d'Alexandre, 2 × 30-60 s (secondes notées dans la case reps), à 2 × 60 s on ajoute 2,5 kg et on
+  repart à 30 s (`exception` dans l'appli). Séance 1 : back extension dynamique, légère
+- **14/12, dernière version : elle a un banc à back extension** (Alexandre). Retour à la version
+  « réglages » : séance 1 back extension dynamique légère ; séance 3 hyperextension bias fessier
+  (support sous le pli de la hanche, pieds vers l'extérieur) puis back extension isométrique
+  2 × 30-60 s. On garde l'intensité de confirmée (machines à 0-1 rep de l'échec). **Les puces
+  suivantes sur le bird dog, la reverse hyperextension et le RDL léger ne valent plus**
+- **14/12, reverse hyperextension retirée** (Alexandre : elle serait gênée). Séance 1 : **RDL très
+  léger aux haltères** 2 × 12-15, 3 reps en réserve, amplitude limitée à un dos plat, 2 s de tenue
+  en bas (ce qui reste de l'idée d'isométrique), après la fente et le hip thrust. Séance 3 :
+  **leg curl allongé** 2 × 10-15 (le step-up à la poulie aurait porté la séance à 8 séries de
+  fessiers et doublé la fente inversée). Plus d'exercice d'isométrique pur
+- **14/12, « ne pas oublier les objectifs, ce n'est pas une débutante »** (Alexandre) : la reverse
+  hyperextension de la séance 1 devient un vrai exercice fessiers (2 × 10-15, lestée, 1 à 2 reps
+  de l'échec) ; le kickback de la séance 3 passe en diagonale comme en séance 2 (largeur) ;
+  machines et isolations à 0-1 rep de l'échec, écrit sur chaque exo. Seule la tenue isométrique
+  de la séance 3 reste du renforcement pur
+- **14/12, bird dog et gainage au sol refusés par Alexandre** (« un peu nul ») : remplacés par la
+  **reverse hyperextension sur banc** (hanches au bord d'un banc plat, on monte les jambes) :
+  2 × 12-15 en séance 1, tenue isométrique 2 × 30-60 s en séance 3 (à 2 × 60 s : petit poids
+  entre les pieds ou chevillères, on repart à 30 s). Fessiers et bas du dos, buste posé, sans
+  charge sur la colonne. Pas d'étude solide sur l'exercice : on ne lui prête aucun effet de
+  « décompression ». Le kickback poulie de la séance 3 reste
+- **14/12, pas de banc à lombaires ni d'hyperextension dans sa salle** (Alexandre) : séance 1,
+  back extension → **bird dog** 2 × 8-10 par côté (tenue 5 s) ; séance 3, hyperextension →
+  **kickback à la poulie** jambe droite vers l'arrière (pré-fatigue avant le hip thrust), et
+  back extension isométrique → **gainage dorsal au sol tenu** 2 × 30-60 s (à 2 × 60 s : bras
+  tendus devant, repartir à 30 s ; `exception` dans l'appli). Les lignes ci-dessous sur la back
+  extension et l'hyperextension ne valent plus
+- **Back extension en fin de séance**, loin de l'échec (2 à 3 reps en réserve) : renforcement,
+  pas performance. Hyperextension bias fessier (exercice fessiers) en séance 3
+- Grand fessier ~16 séries par semaine, 6 max par séance · ischios : leg curl + hyperextension
+  · quadriceps en entretien · haut du dos 9 séries (3 par exercice, décision du 10/12)
+
+**Dans l'appli** : `depuis:16` sur tout le programme ; l'ancien programme (S15) est gardé dans
+`PROGRAMME_S15` et sert d'`avant` à chaque créneau, donc les semaines 5 à 15 gardent leurs
+exercices. Les lignes de séries suivent le maximum des versions (`maxSeries`), celles en trop
+sont cachées selon la semaine (`seriesVu`).
+
+### Julie · programme final (18/12) · méthode ultime
+
+**Demande d'Alexandre** : « Utilise la méthode ultime pour faire le programme final de Julie. Mets-le
+à jour à partir d'aujourd'hui. » **Séance 3 dès la S15** (pas encore faite cette semaine), séances 1
+et 2 dès la S16 (déjà faites en S15 à l'ancienne salle). Toutes ses consignes du 10/12 et du 14/12
+restent.
+
+| Séance 1 · position longue | Séance 2 · largeur | Séance 3 · contraction |
+|---|---|---|
+| Abducteurs buste penché 3 × 10-15 | Abducteurs buste droit 3 × 10-15 | Abducteurs buste en arrière 3 × 10-15 |
+| Leg extension 2 × 12-15 | Leg curl couché 3 × 10-15 | Hyperextension (bias fessier) 2 × 12-15 |
+| Fente bulgare buste penché Smith **3 × 8-10** | Hack squat pieds hauts 2 × 10-12 | Hip thrust 2 × 10-12 |
+| Hip thrust **3 × 8-12** | Hip thrust 2 × 12-15 | **Step-up haut Smith buste penché 2 × 10-12** |
+| Back extension 2 × 12-15 | **Kickback diagonale poulie, en dernier** 2 × 12-15 | Back extension isométrique 2 × 30-60 s |
+| Tractions 3 × 6-10 | Seated row coudes ouverts 3 × 10-12 | Face pull 3 × 12-15 |
+
+- **Comptage ultime** : grand fessier 6 séries par séance, ~18 par semaine ; abducteurs 9 directes.
+  Chaque séance a un exercice où le fessier s'étire (fente bulgare, hack squat, hyperextension) et un
+  où il se contracte (hip thrust)
+- **Séance 1 = la séance lourde** : fente bulgare et hip thrust passent à 3 séries (Jacks : la fente
+  plus lourde, 8-10 plutôt que 6-8 pour garder une séance peu nerveuse)
+- **Séance 3 = une jambe et l'équilibre** : le step-up haut remplace la fente inversée en déficit
+  (moins nerveux, et la fente est déjà en séance 1)
+- **Kickback en dernier exo fessier de la séance 2** (🟡 méthode ultime : jamais à la place d'un
+  exercice qui étire)
+- **Leg curl couché à la place du leg curl assis** : sa note de S15 (elle a déjà basculé sur la
+  machine couchée)
+- **Hip thrust** : 3 s tenues en haut sur la dernière rep ; pieds plus loin si les cuisses brûlent
+- **Abducteurs gardés en premier**, alors que la méthode ultime les met en fin de séance : la
+  largeur est la priorité et l'isolation passe avant les polyarticulaires (consigne d'Alexandre).
+  L'ordre change la force, pas la croissance. **Validé par Alexandre le 18/12 : abducteurs en premier**
+- **21/12, dès la S16 (Alexandre)** : elle aime le RDL et n'aime pas le step-up.
+  - **Séance 2 : le RDL remplace le hack squat**, 2 × 8-12, après le leg curl couché (pré-fatigue),
+    arrêt avant que le dos s'arrondisse. Plus de hack squat ni de presse dans le programme (choix
+    d'Alexandre)
+  - **Séance 3 : le step-up reste, plus léger**, 2 × 12-15, descente en 3 s, pour voir s'il lui
+    convient bien contrôlé (`depuis:16`). En S15 elle l'avait remplacé par des fentes, et la tenue de
+    back extension par un RDL (sa note) : ces deux lignes de S15 ne se comparent pas
+  - **Séance 1 : hip thrust juste après les abducteurs**, avant le leg extension et la fente (sa
+    demande). Écrit dans la consigne de l'exo ; l'ordre des cartes n'a pas bougé pour ne pas mélanger
+    une séance qu'elle aurait commencé à noter
+  - Comptage inchangé : 6 séries de grand fessier par séance, ~18 par semaine
+- **21/12, deuxième retouche (Alexandre), dès la S16** :
+  - **Séance 1** : abducteurs 3 · hip thrust 2 × 8-12 · leg extension 2 · fente bulgare Smith 2 × 8-10 ·
+    **hack squat pieds hauts 2 × 10-12** (après les isolations, le hip thrust et la fente : charge
+    modérée, arrêt si ça tire dans le dos) · back extension 2 · tractions 3. Grand fessier toujours 6
+    séries ; les quadriceps gagnent le hack squat. Les cartes sont dans cet ordre dans l'appli (aucune
+    séance S16 notée au moment du changement) ; le 7e créneau (tractions) n'existe pas avant la S16
+  - **Séance 2 : hip thrust avant le RDL** (abducteurs, leg curl couché, hip thrust, RDL, kickback,
+    seated row) : le RDL arrive encore plus pré-fatigué, donc plus léger
+  - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
+    `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
+
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
 **6 séances en deux semaines, dans l'ordre A, B, C**, avec un jour de repos entre deux
@@ -948,7 +1073,9 @@ vont **pas** ici. Ils sont dans son formulaire, dans la Sheet et dans la convers
 | Physique de départ | **09/12 : vidéo reçue (face, profil, dos), gardée hors du dépôt**, lecture dans la conversation. Elle sert de repère visuel, pas de base de comparaison : téléphone tenu à la main par moments, jambes coupées, conditions (heure, à jeun) inconnues. Base de comparaison = ses photos de départ selon le protocole (matin à jeun, téléphone posé, retardateur, en pied) |
 | Ses réponses (10/12) | **2 séances par semaine, 3 peut-être** · salle : **On Air a priori**, inscription à sa paie (date à confirmer) · il ira **vers 20 h** · bureau 8 h 30 - 18 h, midi 12 h 30, **le soir vers 21-22 h, pas tous les jours** · mange de tout, sait cuisiner mais **n'aime pas cuisiner** · **pas de mètre ruban** pour l'instant · **bilans le dimanche : OK**. Sa journée alimentaire envoyée : dans la conversation, pas ici |
 | Mis à jour le 10/12 | `PROGRAMME_PRET = true`, `DEBUT = '2026-12-14'` (fin S13 : 14/03/2027). Programme inchangé, A/B/C sert aussi à 2 par semaine ; « 2 au minimum, 3 quand tu peux », `seancesSemaine:2` dans `CLIENTS`. Diète : journée calée sur ses horaires (encas 16-17 h avant la salle, repas après la salle à ne pas sauter), **soirs sans cuisine** (plats Picard ou traiteur à 25 g de protéines au moins, assiette riz express + poulet cuit + légumes surgelés), **ce qu'il boit** (coca ≈ 140 kcal, caféine des boissons énergisantes 8-9 h avant le coucher), mètre ruban à acheter. **Semaines des fêtes S2 et S3 (`FETES`) : notées, pas jugées**, sorties de la tendance. Séances : si sa 1re séance tombe après la S1, mettre `PREMIERE_SEMAINE = N` pour que la semaine de calage suive |
-| Semaine type (10/12) | Dans l'onglet Diète, à la place de la journée type : 7 jours dépliables (séances lun, mer, ven), **≈ 13 300 kcal, ≥ 145 g de protéines et ≈ 60 g de lipides par jour**, aliments génériques (valeurs CIQUAL courantes, table d'Alexandre pour skyr, fromage blanc, avoine, jambon, emmental, steak haché, beurre de cacahuète), presque sans cuisine, pas de whey obligatoire, samedi soir resto compté ~950 kcal, liste de courses. Le détail est dans le fichier ; calcul dans la conversation du 10/12 |
+| Repas en options (14/12) | Remplace la semaine type, à la demande d'Alexandre : **3 options par moment** (matin, midi, encas 16 h 30, soir), une par moment au choix. Toute combinaison tient **1 840 à 1 990 kcal, ≥ 146 g de protéines, ≥ 60 g de lipides** (vérifié sur les 81 combinaisons). Valeurs : étiquettes de la table d'Alexandre (skyr, fromage blanc, avoine, jambon, emmental, steak haché, beurre de cacahuète, riz, pâtes, œuf), Ciqual relu en ligne via des sites qui la citent (banane, clémentine, amandes, pain complet, thon, pain au chocolat), arrondi vers le haut quand les sources divergent (poulet cuit, tortillas, pomme, thon). Moyenne ≈ 1 910/j : avec le resto du samedi (≈ 950, sans encas) la semaine type fait ≈ 13 450, soit ~150 au-dessus du budget ; l'appli compte au réel. Fichier Ciqual officiel pas encore relu (accès bloqué) |
+| 3e série facultative (17/12) | Décision d'Alexandre : sur **chaque exo**, une 3e série facultative, dès la S1. Dans l'appli : `series:3, decide:2`, `pres:'2-3 × …'`, la 3e ligne marquée « bonus ». Consigne au client : 1re RIR 1-2, 2e à l'échec, 3e à l'échec aussi si l'énergie est là, sinon exo suivant. **La montée de charge se décide sur les 2 premières**, la 3e ne compte pas (elle arrive fatiguée). Volume d'un tour : 42 séries, jusqu'à 63 avec les 3es. Au bilan : regarder s'il les fait, et si la récup suit. `commun/plus.js` passe désormais `decide` à la règle dans « Aujourd'hui » et la Courbe (sans effet sur les applis sans `decide`) |
+| Bilan S1 (21/12) | Séance A du 15/12 faite **avec Alexandre** (séries notées d'un coup : normal), B seul. Message envoyé par Alexandre (sa version). Décisions : montée au prochain passage sur tirage vertical, rowing appui poitrine, leg extension, leg curl allongé, extension triceps ; le reste gardé, presse et curl machine sur une seule charge. 2e série (et 3e si faite) **jusqu'à l'échec même au-delà du haut de la fourchette**, noter le vrai chiffre. Noter chaque série au moment où il la fait, chrono de repos en entier. **Élévations latérales aux haltères dès la S2** (choix fait par Alexandre en présentiel le 15/12 : la machine le déséquilibrait, les haltères lui conviennent mieux) : `depuis:2` et `exception` dans l'appli = mêmes 2 kg, excentrique lent, 1 s de pause en haut, il monte si trop facile et que l'épaule ne dit rien. **Calories : rien ne bouge avant la lecture d'après les fêtes (S4)** ; s'il a faim, légumes, fruits, skyr. Sa réponse sur la diète : le plus dur pour lui, c'est de tenir le budget ; pistes données dans la conversation du 21/12. Il n'a pas de mètre ruban : tour de taille si un jour il en achète un. Les pesées et les calories jour par jour ne remontent pas dans la Sheet (aucun client) : le bilan n'a que ce que son appli reporte |
 | Triceps (10/12, Alexandre) | **Corde et extension au-dessus de la tête retirées.** Ses raisons : la corde, le débutant resserre les mains en remontant ; l'extension au-dessus de la tête est dure à placer, et longue et courte portion travaillent déjà sur une extension simple, donc peu à gagner chez lui. B : poulie haute à la barre, mains fixes à largeur d'épaules ; C : poulie haute à un bras. 🔑 **Sa règle pour un débutant : la version la plus simple à bien exécuter d'abord, les variantes plus dures viendront avec les améliorations.** |
 | Encore sans réponse | Le « je t'explique en pv », photos de départ (protocole), balance de cuisine et pèse-personne, prêt pour 3 séances ?, ce qui ferait que ça colle à sa vie, la date d'inscription, l'heure de sa boisson énergisante et de son coucher |
 | Questions envoyées | 2 ou 3 séances, salle et machines, quand il s'inscrit et à quelle heure il ira, horaires de travail et de repas, journée type, ce qu'il aime ou pas, s'il cuisine, le « je t'explique en pv », photos de départ + tour de taille, balance de cuisine et pèse-personne, ce qui ferait que ça colle à sa vie. Bilan proposé le dimanche |

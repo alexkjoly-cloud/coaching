@@ -307,7 +307,7 @@ const PREMIERE_SEMAINE = 5;
    (→ seated row) changent d'exercice. « depuis » marque le changement de salle : les charges
    d'avant ne se comparent plus. La séance 3 de la S14 a déjà été faite dans la nouvelle salle
    (10/12), d'où depuis:14 sur la séance 3. */
-const PROGRAMME = {
+const PROGRAMME_S15 = {
   'lower-a': {
     nom:'SÉANCE 1', couleur:'upper-a', tag:'Fessiers · position longue',
     exos:[
@@ -351,11 +351,63 @@ const PROGRAMME = {
   },
 };
 
+
+/* Programme final (18/12/2026, méthode ultime) : séance 3 dès la S15 (pas encore faite cette
+   semaine-là), séances 1 et 2 dès la S16. Objectif : la largeur des fessiers (moyen fessier en
+   premier) et leur volume. Par semaine : ~18 séries de grand fessier (6 par séance), 9 d'abducteurs.
+   Chaque séance : un exercice où le fessier s'étire, un où il se contracte. Choix d'Alexandre : le RDL
+   revient en séance 2 (21/12), plus de hack squat ni de presse, chaque polyarticulaire arrive après une isolation qui pré-fatigue (charges plus
+   légères, séances peu nerveuses), back extension et hyperextension pour le bas du dos, un exo
+   de haut du dos à 3 séries par séance, hip thrust 3 fois. Chaque créneau garde dans « avant »
+   ce qui s'y faisait jusqu'à la S15. */
+const MACHINE = ' Sur machine, tu vas près de l\'échec : 0 à 1 rep en réserve.';
+const HT = ' Pieds un peu écartés, pointes un peu dehors, tibias droits en haut. Si ce sont les cuisses qui brûlent, avance les pieds. Menton rentré, côtes basses : c\'est la hanche qui monte, pas les reins. Sur la dernière rep, tu tiens 3 secondes en haut.';
+const PROGRAMME = {
+  'lower-a': {
+    nom:'SÉANCE 1', couleur:'upper-a', tag:'Fessiers · position longue',
+    exos:[
+      {nom:'Abducteurs buste penché (machine)', target:'Moyen fessier · c\'est lui qui fait la largeur du fessier vu de dos. Penchée en avant, hanches en arrière : c\'est la version qui l\'étire le plus. Les séances 2 et 3 font buste droit et buste en arrière.'+MACHINE, series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[0]},
+      {nom:'Hip thrust', target:'Grand fessier · ton hip thrust le plus lourd de la semaine, juste après les abducteurs.'+HT, series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[1]},
+      {nom:'Leg extension', target:'Quadriceps · en isolation avant la fente et le hack squat : la cuisse arrive déjà fatiguée, donc ils se font plus légers et le dos est moins chargé.'+MACHINE, series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[2]},
+      {nom:'Fente bulgare buste penché à la Smith (par jambe)', target:'Grand fessier en position longue. Tu commences par la jambe la plus faible. Cheville arrière au bord du banc, pied avant un peu loin, buste penché, poitrine vers la cuisse, dos droit. Le poids reste sur la jambe avant et tu descends le plus bas possible. 1 à 2 reps en réserve.', series:2, pres:'2 × 8-10', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[3]},
+      {nom:'Hack squat, pieds hauts', target:'Fessiers · Quadriceps · il arrive après le hip thrust, le leg extension et la fente : charge modérée. Pieds en haut de la plateforme et un peu écartés, pointes un peu dehors. Dos et bassin collés au dossier, tu descends tant que le bas du dos ne décolle pas. 1 à 2 reps en réserve. Si ça tire dans le bas du dos, tu arrêtes et tu le notes.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[4]},
+      {nom:'Back extension (lombaires)', target:'Bas du dos · pour le renforcer, pas pour aller lourd. Support au niveau du bassin, pour que le bassin reste bloqué et que ce soit le dos qui bouge. Pieds droits, tu descends en contrôlant et tu remontes jusqu\'à l\'alignement du corps, sans cambrer au-dessus. 2 à 3 reps en réserve. Si ça tire dans le bas du dos, tu arrêtes et tu le notes.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-a'].exos[5]},
+      {nom:'Tractions', target:'Dos · largeur et posture : un dos plus large fait paraître la taille plus fine. Tu pars bras tendus, épaules basses, et tu tires les coudes vers les hanches.', series:3, pres:'3 × 6-10', repos:'Repos 2 min', depuis:16},
+    ]
+  },
+  'lower-b': {
+    nom:'SÉANCE 2', couleur:'lower-a', tag:'Fessiers · largeur',
+    exos:[
+      {nom:'Abducteurs assise, buste droit (machine)', target:'Moyen fessier · la largeur d\'abord. Dos calé contre le dossier, tu ouvres en contrôlant et tu serres 1 seconde jambes ouvertes.'+MACHINE, series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[0]},
+      {nom:'Leg curl couché', target:'Ischios · avant le RDL, pour qu\'il se fasse plus léger. Couchée sur le ventre, bassin collé au banc. Tu contrôles la descente, tu ne laisses pas la charge retomber.'+MACHINE, series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[1]},
+      {nom:'Hip thrust', target:'Grand fessier · la séance en reps plus hautes : charge un peu plus légère, tu vas près de l\'échec.'+HT, series:2, pres:'2 × 12-15', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[2]},
+      {nom:'Soulevé de terre roumain', target:'Ischios · grand fessier en position longue · barre ou haltères. Il arrive après le leg curl et le hip thrust, donc la charge reste modérée. Pieds un peu écartés, poids sur tout le pied, genoux un peu fléchis. Les mains glissent le long des cuisses et tu pousses les hanches vers le mur derrière toi. Tu t\'arrêtes avant que le dos s\'arrondisse, vers le milieu du tibia. 1 à 2 reps en réserve. Si ça tire dans le bas du dos, tu arrêtes et tu le notes.', series:2, pres:'2 × 8-12', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[3]},
+      {nom:'Kickback en diagonale à la poulie (par jambe)', target:'Grand fessier, partie basse · en dernier, léger. Sangle à la cheville, buste penché en appui. Tu pousses avec le talon, vers l\'arrière et un peu sur le côté, et tu serres 1 seconde. Bassin fixe, sans cambrer. Tu vas près de l\'échec.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[4]},
+      {nom:'Seated row, coudes ouverts', target:'Haut et milieu du dos · poitrine contre l\'appui, coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates 1 seconde.', series:3, pres:'3 × 10-12', repos:'Repos 2 min', depuis:16, avant:PROGRAMME_S15['lower-b'].exos[5]},
+    ]
+  },
+  'lower-c': {
+    nom:'SÉANCE 3', couleur:'upper-b', tag:'Fessiers · contraction',
+    exos:[
+      {nom:'Abducteurs assise, buste en arrière (machine)', target:'Moyen fessier · dos penché en arrière contre le dossier, ou les mains en appui derrière toi : le muscle travaille raccourci. Tu serres 1 seconde jambes ouvertes.'+MACHINE, series:3, pres:'3 × 10-15', repos:'Repos 90 s', depuis:15, avant:PROGRAMME_S15['lower-c'].exos[0]},
+      {nom:'Hyperextension (bias fessier)', target:'Grand fessier · support plus bas que pour la back extension, juste sous l\'os de la hanche, pour que le bassin puisse plier par-dessus. Pointes de pieds vers l\'extérieur, haut du dos arrondi, menton rentré. Tu descends par la hanche jusqu\'à l\'étirement et tu remontes en serrant les fesses, jusqu\'au corps droit, pas plus. Ce n\'est pas un exercice de lombaires.', series:2, pres:'2 × 12-15', repos:'Repos 90 s', depuis:15, avant:PROGRAMME_S15['lower-c'].exos[1]},
+      {nom:'Hip thrust', target:'Grand fessier · contraction.'+HT, series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:15, avant:PROGRAMME_S15['lower-c'].exos[2]},
+      {nom:'Step-up haut à la Smith, buste penché (par jambe)', target:'Grand fessier · une jambe et l\'équilibre. Plus léger qu\'avant, pour bien contrôler et sentir le fessier. Tu commences par la jambe la plus faible. Marche haute, à peu près à hauteur du genou, buste penché, hanches en arrière. Tu pousses dans le talon avant, il ne décolle pas, sans t\'aider de l\'autre pied. Tu redescends en 3 secondes. 1 à 2 reps en réserve.', series:2, pres:'2 × 12-15', repos:'Repos 2 min', depuis:16,
+        avant:{nom:'Step-up haut à la Smith, buste penché (par jambe)', target:'Grand fessier · une jambe et l\'équilibre. Tu commences par la jambe la plus faible. Marche haute, buste penché, hanches en arrière. Tu pousses dans le talon avant sans t\'aider de l\'autre pied, et tu redescends lentement. 1 à 2 reps en réserve.', series:2, pres:'2 × 10-12', repos:'Repos 2 min', depuis:15, avant:PROGRAMME_S15['lower-c'].exos[3]}},
+      {nom:'Back extension isométrique (bas du dos)', target:'Bas du dos · renforcement en tenue, sans mouvement. Sur le banc à 45°, support au niveau du bassin, tu montes jusqu\'à ce que le corps soit aligné et tu restes immobile, dos neutre, fesses serrées, sans cambrer. Tu notes les secondes dans la case reps.', series:2, pres:'2 × 30-60 s', repos:'Repos 90 s', depuis:15, exception:'Tu tiens chaque série le plus longtemps possible jusqu\'à 60 secondes, sans douleur, et tu notes les secondes dans la case reps. Quand tu tiens 60 secondes sur les deux séries, tu prends un petit disque de 2,5 kg contre la poitrine et tu repars à 30 secondes. Si ça fait mal au bas du dos, tu arrêtes la série.', avant:PROGRAMME_S15['lower-c'].exos[4]},
+      {nom:'Face pull', target:'Arrière d\'épaule · haut du dos · posture. Poulie à hauteur du visage, tu tires la corde vers le front en écartant les mains.', series:3, pres:'3 × 12-15', repos:'Repos 90 s', depuis:15, avant:PROGRAMME_S15['lower-c'].exos[5]},
+    ]
+  },
+};
+
 const MENSURATIONS = ['Poitrine','Taille','Hanches','Bras G','Bras D','Cuisse G','Cuisse D','Mollet G'];
 const BILAN_FIELDS = ['poids','calories','nutrition','sommeil','energie','fatigue','ressenti','difficultes','modifs','question'];
 const SESSIONS = Object.keys(PROGRAMME);
 let currentWeek = PREMIERE_SEMAINE;
 
+/* Nombre de lignes de séries d'un créneau : le maximum sur toutes ses versions (avant),
+   pour que les anciennes semaines restent lisibles en entier. */
+function maxSeries(exo){ let n=0, v=exo; while(v){ n=Math.max(n,v.series||0); v=v.avant; } return n; }
 function getKey(s,exoIdx,serie,field,week){ return `${s}-e${exoIdx}-s${serie}-${field}-w${week}`; }
 
 let syncStatusTimer=null;
@@ -416,7 +468,7 @@ function buildSessions(){
       </div>`;
     s.exos.forEach((exo,ei)=>{
       const en = exo.nom.replace(/'/g, "\\'");
-      html+=`<div class="exo-card${exo.adapted?' adapted':''}">
+      html+=`<div class="exo-card${exo.adapted?' adapted':''}" id="card-${sid}-e${ei}">
         <div class="exo-top">
           <div class="exo-num">${String(ei+1).padStart(2,'0')}</div>
           <div class="exo-info">
@@ -429,8 +481,8 @@ function buildSessions(){
         <div class="last-week-ref" id="ref-${sid}-e${ei}"></div>
         <div class="col-header"><div class="col-h"></div><div class="col-h">Kg</div><div class="col-h">Reps</div><div class="col-h">RPE</div><div class="col-h">✓</div></div>
         <div class="series-rows">`;
-      for(let s2=1;s2<=exo.series;s2++){
-        html+=`<div class="serie-row">
+      for(let s2=1;s2<=maxSeries(exo);s2++){
+        html+=`<div class="serie-row" id="row-${sid}-e${ei}-s${s2}">
           <div class="serie-num">S${s2}</div>
           <div class="kg-wrap">
             <input type="text" inputmode="decimal" autocapitalize="off" autocomplete="off" class="serie-input" placeholder="—" id="${sid}-e${ei}-s${s2}-kg" oninput="save('${sid}',${ei},'${en}',${s2},'kg',this.value)">
@@ -461,7 +513,7 @@ function save(session,exoIdx,exoName,serie,field,value){
 function loadAll(){
   SESSIONS.forEach(sid=>{
     PROGRAMME[sid].exos.forEach((exo,ei)=>{
-      for(let s=1;s<=exo.series;s++){
+      for(let s=1;s<=maxSeries(exo);s++){
         ['kg','reps','rir'].forEach(f=>{
           const el=document.getElementById(`${sid}-e${ei}-s${s}-${f}`);
           if(el) el.value=localStorage.getItem(getKey(sid,ei,s,f,currentWeek))||'';
@@ -550,7 +602,7 @@ function saveSession(session){
 function resetSession(session){
   if(!confirm(`Effacer les données de cette séance pour la semaine ${currentWeek} ?`)) return;
   PROGRAMME[session].exos.forEach((exo,ei)=>{
-    for(let s=1;s<=exo.series;s++){
+    for(let s=1;s<=maxSeries(exo);s++){
       ['kg','reps','rir','chk'].forEach(f=>localStorage.removeItem(getKey(session,ei,s,f,currentWeek)));
     }
   });
@@ -587,7 +639,7 @@ function weekHasData(week){
   for(const sid of SESSIONS){
     const exos=PROGRAMME[sid].exos;
     for(let ei=0;ei<exos.length;ei++){
-      for(let s=1;s<=exos[ei].series;s++){
+      for(let s=1;s<=maxSeries(exos[ei]);s++){
         if((localStorage.getItem(getKey(sid,ei,s,'kg',week))||'')!=='') return true;
         if((localStorage.getItem(getKey(sid,ei,s,'reps',week))||'')!=='') return true;
         if(localStorage.getItem(getKey(sid,ei,s,'chk',week))==='1') return true;
@@ -611,13 +663,21 @@ function exoVu(sid,ei,w){
   while(v.depuis && w<v.depuis && v.avant) v=v.avant;
   return v;
 }
+/* Séries de la version affichée ; une ancienne version sans « series » garde celles de la version suivante. */
+function seriesVu(sid,ei,w){
+  let v=PROGRAMME[sid].exos[ei], n=v.series;
+  while(v.depuis && w<v.depuis && v.avant){ v=v.avant; if(v.series) n=v.series; }
+  return n;
+}
 function majNomsSemaine(){
   SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
     if(!exo.depuis) return;
     const v = exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.textContent=t||''; };
+    const carte=document.getElementById(`card-${sid}-e${ei}`); if(carte) carte.style.display = (currentWeek<exo.depuis && !exo.avant) ? 'none' : '';
     set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target);
     set(`pres-${sid}-e${ei}`,v.pres); set(`rep-${sid}-e${ei}`,v.repos);
+    for(let s=1;s<=maxSeries(exo);s++){ const r=document.getElementById(`row-${sid}-e${ei}-s${s}`); if(r) r.style.display = s<=seriesVu(sid,ei,currentWeek) ? '' : 'none'; }
   }));
 }
 

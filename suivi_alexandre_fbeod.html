@@ -69,6 +69,9 @@
   .s-dot { width:8px; height:8px; border-radius:50%; background:var(--sep); margin:0 auto; transition:background 0.2s; }
   .s-dot.done { background:var(--green); }
   .s-dot.partial { background:var(--orange); }
+  .s-club { font-size:9.5px; font-weight:600; color:var(--text2); margin-top:4px; min-height:11px; line-height:1.15; }
+  .tab.club-btn.a-series::after { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--green); margin-left:6px; vertical-align:middle; }
+  .tab.club-btn.active-club.a-series::after { background:#fff; }
 
   .bandeau { margin:10px 0 0; padding:11px 14px; background:var(--card2,#f7f4ef); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:6px; font-size:12.5px; line-height:1.55; }
   .bandeau.derniere { border-left-color:#c0392b; }
@@ -899,6 +902,28 @@ const BLOCS = [
     cible:"Haut des pecs · depuis S9 (11/12), banc au cran 4 au lieu du cran 5 : au cran 5 tu étais presque en développé militaire, donc surtout l'épaule, qui est déjà ton point fort. Le haut des pecs travaille le mieux entre 30 et 45°. Le cran 3 reste pour l'autre incliné. Barre vers le haut de la poitrine, coudes à environ 45° du buste, dos plat (trop cambrer te ramène à plat). Descente contrôlée, stop avant le verrouillage complet. Ton épaule : au-dessus de 3/10, tu arrêtes et tu le notes. Première fois à ce cran : RIR 2 pour trouver ta charge"};
   ta.sub=ta.sub.replace("Incliné haut","Incliné 40°");
   const m=ta.parClub.bron.modifie; m.exo8={reglage:"banc cran 4"}; delete m.exo3;
+  /* 17/12 : à Jean Macé, le tirage arc remplace le face pull (sa demande). Bron
+     garde le face pull. Nouvel identifiant exo10. */
+  const j=ta.exos.findIndex(x=>x.exo==="exo7"), fp=ta.exos[j];
+  ta.exos[j]={exo:"exo10", nom:"Tirage arc, arrière d'épaule", cible:"Arrière d'épaule · depuis S9 (17/12), à la place du face pull à Jean Macé : la machine que tu as testée à Appart Fitness. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos. Première fois : RIR 3 pour trouver ta charge, et note ton cran", pres:"2 × 10–15", presclass:fp.presclass, rpe:"RIR 2–3 · jamais à l'échec", repos:"2 min", series:2, reglage:"cran 4 visible"};
+  (ta.parClub.bron.remplace=ta.parClub.bron.remplace||{}).exo10=fp;
+  ta.sub=ta.sub.replace("Face pull","Tirage arc");
+  ta.parClub.bron.sub=(ta.parClub.bron.sub||ta.sub.replace("Tirage arc","Face pull"));
+  /* 20/12 : Membres A à Bron allégé, à sa demande (« elle me détruit nerveusement,
+     je n'arrive pas à la finir »). Hip thrust en premier (3 séries), plus
+     d'hyperextensions, leg curls à 2 + 2. Les bras restent à 3 (sa demande).
+     17 séries au lieu de 19.
+     S9 n'avait pas encore de Membres A noté : rien n'est réécrit. */
+  const MA=b.sessions.membresA, B=MA.parClub.bron, lc=MA.exos.find(x=>x.exo==="exo1");
+  const ht={...B.remplace.exo4, series:3, pres:"3 × 6–10",
+    cible:"Fessiers · EN PREMIER à Bron depuis S9 (20/12) : c'est l'exo qui te coûte le plus nerveusement, tu le fais frais. 3 séries, et plus d'hyperextensions après : la séance passe de 19 à 17 séries pour que tu la finisses. Pieds un peu plus loin si tu le sens dans les quadriceps, tibias verticaux en haut, bassin basculé vers l'arrière, menton rentré"};
+  B.remplace={exo1:ht};
+  B.insere={exo1:[{...lc, reglage:undefined, series:2, pres:"2 × 6–10", cible:"Ischio-jambiers · 2 séries à Bron depuis S9 (20/12), au lieu de 3 : avec le leg curl assis, ça fait 4 séries de leg curl dans la séance, et tes ischios rattrapent leur retard. "+lc.cible.replace(/^[^·]*· /,"")}]};
+  B.retire=["exo4","exo5"];
+  B.modifie={exo2:{series:2, pres:"2 × 6–10"}};
+  B.sub="Hip thrust · Leg curl allongé · Leg curl assis · Leg extension · Triceps overhead · Curl marteau · Mollets";
+  B.ici="À Bron, séance focus fessiers, allégée depuis S9 : hip thrust en premier, puis 2 leg curls à 2 séries, leg extension, puis les bras. Plus d'hyperextensions. 17 séries au lieu de 19. Tes charges ici sont notées à part.";
+  b.note+=" Depuis S9 : Membres A à Bron allégé (17 séries, hip thrust en premier).";
   BLOCS.push(b);
 })();
 
@@ -907,18 +932,46 @@ const BLOCS = [
 for(const b of BLOCS){
   const a=b.sessions.membresA?.parClub?.bron, bb=b.sessions.membresB?.parClub;
   const ht="cran 5 visible · épaules au min", hy="support cran 3 · poignées cran 5";
-  if(a?.remplace?.exo4?.nom?.startsWith("Hip thrust")) a.remplace.exo4.reglage=ht;
+  for(const e of Object.values(a?.remplace||{})) if(e.nom?.startsWith("Hip thrust")) e.reglage=ht;
   for(const e of a?.insere?.exo4||[]) if(e.nom.startsWith("Hyperextensions")) e.reglage=hy;
   for(const e of Object.values(bb?.bron?.remplace||{})) if(e.nom?.startsWith("Hip thrust")) e.reglage=ht;
   const cp=b.sessions.membresB?.exos.find(x=>x.nom==="Curl pupitre");
   if(bb?.jm && cp){ const m=bb.jm.modifie=bb.jm.modifie||{}; m[cp.exo]={...(m[cp.exo]||{}), reglage:"cran 4 visible"}; }
 }
 
+/* 14/12 : Appart Fitness devient un club (Torse B fait là-bas le 08/12 et le 14/12).
+   Ses machines remplacent celles de Brotteaux ; ses charges sont notées à part. */
+for(const b of BLOCS){
+  const tb=b.sessions.torseB; if(!tb?.parClub) continue;
+  const P={presclass:"pres-pull", repos:"2 min", series:2};
+  tb.parClub.af={
+    sub:"Chest press · Pec fly · Tirage arc · Coudes ouverts · Vertical large · Coudes serrés · Haussements · Latéral buste en appui",
+    ici:"À Appart Fitness : chest press à la place du décliné Hammer, tirage arc pour l'arrière d'épaule, tirage coudes ouverts à la place du pullover, tirage coudes serrés à la place du Low Row. Tes charges ici sont notées à part.",
+    remplace:{
+      exo1:{...P, exo:"exo1", nom:"Chest press machine", cible:"Pectoraux · à Appart Fitness, à la place du décliné Hammer. Une série de montée avant, qui ne se note pas. Omoplates serrées, poitrine sortie, poignées à hauteur du bas des pecs", pres:"3 × 6–10", rpe:"RIR 1–2", series:3},
+      exo2:{...P, exo:"exo2", nom:"Pec fly", cible:"Pectoraux · la machine d'Appart Fitness, ses charges ne se comparent pas avec les autres clubs. Bras légèrement fléchis, tu vas chercher l'étirement sans laisser l'épaule partir en avant", pres:"2 × 6–10", rpe:"RIR 0–1"},
+      exo3:{...P, exo:"exo3", nom:"Tirage arc, arrière d'épaule", reglage:"cran 16", cible:"Arrière d'épaule · testé le 14/12. C'est ta zone douloureuse : léger, jamais à l'échec, stop à la moindre gêne. Tu ouvres les bras en arc, sans tirer avec le dos", pres:"2 × 10–15", rpe:"RIR 2–3 · jamais à l'échec"},
+      exo4:{...P, exo:"exo4", nom:"Tirage coudes ouverts", cible:"Haut du dos et arrière d'épaule · à la place du pullover. Coudes ouverts, à hauteur d'épaule, tu tires vers le haut de la poitrine", pres:"2 × 10–15", rpe:"RIR 1–2"},
+      exo6:{...P, exo:"exo6", nom:"Tirage coudes serrés", cible:"Dos, grand dorsal · à la place du Low Row. Coudes le long du corps, tu tires vers le bas du ventre", pres:"2 × 6–10", rpe:"RIR 1–2", repos:"3 min"}
+    }
+  };
+  /* Depuis S9 : le pullover à la poulie remplace le tirage coudes ouverts. Le
+     dorsal (le V) est une priorité, le haut du dos non, et l'arrière d'épaule a
+     déjà le tirage arc et le face pull du Torse A. Nouvel identifiant exo9 : les
+     coudes ouverts notés en S8 gardent leur nom. */
+  if(b.desDe>=19){
+    const af=tb.parClub.af;
+    af.remplace.exo4={...P, exo:"exo9", nom:"Pullover à la poulie, bras tendus", cible:"Grand dorsal · depuis S9, à la place du tirage coudes ouverts : à Appart Fitness il n'y a pas de pullover machine, et le dorsal est une de tes priorités. Poulie haute, corde ou barre droite, buste un peu penché en avant, bras presque tendus : tu ramènes les mains jusqu'aux cuisses en pensant coudes vers les hanches, puis tu remontes jusqu'à sentir le dorsal s'étirer. Première fois : RIR 2 pour trouver ta charge", pres:"2 × 10–15", rpe:"RIR 1–2"};
+    af.sub=af.sub.replace("Coudes ouverts","Pullover poulie");
+    af.ici=af.ici.replace("tirage coudes ouverts à la place du pullover","pullover à la poulie à la place du pullover machine");
+  }
+}
+
 /* Clubs (depuis le 01/12) : chaque séance a son club habituel (club). Pour les
    autres clubs, une variante « séance_club » est créée ici : même séance, sauf
    les exercices remplacés (parClub[club].remplace). Ses charges sont stockées à
    part (autre identifiant de séance), donc jamais mélangées entre clubs. */
-const CLUBS=[['bron','Bron'],['jm','Jean Macé'],['brot','Brotteaux']];
+const CLUBS=[['bron','Bron'],['jm','Jean Macé'],['brot','Brotteaux'],['af','Appart Fitness']];
 const NOM_CLUB=Object.fromEntries(CLUBS);
 for(const b of BLOCS){
   for(const sid of Object.keys(b.sessions)){
@@ -1078,7 +1131,7 @@ function buildChrome(){
   const bar=document.getElementById('summary-bar');
   bar.innerHTML = SESSIONS.map(s=>{
     const t=BLOC.sessions[s].titre;
-    return `<div class="summary-cell" id="cell-${s}" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div></div>`;
+    return `<div class="summary-cell" id="cell-${s}" onclick="switchTab('${s}')"><div class="s-label">${t}</div><div class="s-dot" id="dot-${s}"></div><div class="s-club" id="sclub-${s}"></div></div>`;
   }).join('');
   const tabs=document.getElementById('tabs');
   [...tabs.querySelectorAll('.tab')].forEach(t=>{ if(t.id!=='tab-bilan' && t.id!=='tab-corp') t.remove(); });
@@ -1523,7 +1576,10 @@ function updateDots(){
     });
     const dot=document.getElementById(`dot-${base}`);
     if(dot) dot.className='s-dot'+(p.checked===p.total&&p.total>0?' done':p.checked>0?' partial':'');
+    const sc=document.getElementById(`sclub-${base}`);
+    if(sc) sc.textContent=clubsNotes(base,currentWeek).map(c=>CLUB_COURT[c]||c).join(' + ');
   });
+  if(SESSIONS.includes(_ongletActif)) majClubs(_ongletActif);
   TOUS_IDS.forEach(session=>{
     const{total,checked}=getProgress(session);
     const bar=document.getElementById(`prog-${session}`);
@@ -1571,6 +1627,8 @@ function switchWeek(week){
   });
   buildChrome();
   loadAll();
+  const surPage=['bilan','corp'].some(p=>document.getElementById('session-'+p)?.classList.contains('visible'));
+  if(!surPage) switchTab(_ongletActif);
 }
 
 /* Le club choisi vaut pour la journée : le lendemain, chaque séance revient
@@ -1580,13 +1638,42 @@ function clubDuJour(){
   try{ const o=JSON.parse(localStorage.getItem(CLIENT_ID+'-club')||'null'); if(o && o.d===aujourdhui()) return o.c; }catch(e){}
   return null;
 }
+/* 20/12 : une séance s'ouvre sur le club où elle a déjà des séries cette
+   semaine-là, pour ne plus tomber sur un club vide et croire qu'elle n'a pas
+   été faite. Un club choisi à la main pour cette séance et cette semaine passe
+   avant (une séance coupée en deux clubs, par exemple). */
+const CLUB_COURT={bron:'Bron', jm:'J. Macé', brot:'Brotteaux', af:'Appart'};
+const _choixClub={};
+function aDesSeries(sid, w){
+  const conf=CONFIG[sid]; if(!conf) return false;
+  for(const [exo,n] of Object.entries(conf)) for(let s=1;s<=n;s++){
+    if((localStorage.getItem(getKey(sid,exo,s,'kg',w))||'')!=='') return true;
+    if((localStorage.getItem(getKey(sid,exo,s,'reps',w))||'')!=='') return true;
+    if(localStorage.getItem(getKey(sid,exo,s,'chk',w))==='1') return true;
+  }
+  return false;
+}
+function clubsNotes(base, w){
+  const def=BLOC.sessions[base]; if(!def || !def.club) return [];
+  return CLUBS.map(([c])=>c).filter(c=>aDesSeries(c===def.club?base:`${base}_${c}`, w));
+}
 function idAffiche(base){
   const def=BLOC.sessions[base]; if(!def || !def.club) return base;
-  const c=clubDuJour()||def.club;
+  let c=_choixClub[base+'|'+currentWeek];
+  if(!c){
+    c=clubDuJour()||def.club;
+    const notes=clubsNotes(base,currentWeek);
+    if(notes.length && !notes.includes(c)) c=notes[0];
+  }
   return c===def.club ? base : `${base}_${c}`;
+}
+function majClubs(base){
+  const notes=clubsNotes(base,currentWeek);
+  CLUBS.forEach(([c])=>{ const b=document.getElementById('club-'+c); if(b) b.classList.toggle('a-series', notes.includes(c)); });
 }
 function choisirClub(c){
   try{ localStorage.setItem(CLIENT_ID+'-club', JSON.stringify({c, d:aujourdhui()})); }catch(e){}
+  _choixClub[_ongletActif+'|'+currentWeek]=c;
   switchTab(_ongletActif);
 }
 function switchTab(id){
@@ -1603,7 +1690,7 @@ function switchTab(id){
   document.getElementById(`session-${vue}`).classList.add('visible');
   const t=document.getElementById(`tab-${base}`); if(t) t.className=`tab active-${base}`;
   document.querySelectorAll('.summary-cell').forEach(c=>c.classList.toggle('actif', c.id===`cell-${base}`));
-  if(!page){ const cb=document.getElementById('club-'+BLOC.sessions[vue].club); if(cb) cb.classList.add('active-club'); }
+  if(!page){ const cb=document.getElementById('club-'+BLOC.sessions[vue].club); if(cb) cb.classList.add('active-club'); majClubs(base); }
   document.getElementById('week-selector').style.display='flex';
   window.scrollTo(0,0);
 }
