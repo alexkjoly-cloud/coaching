@@ -1025,6 +1025,11 @@ Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépô
 - Diète : on garde le +150 posé en S9, relu à deux semaines. Le palier n'est toujours pas sur `main`.
 - Tour de taille à remesurer dans les mêmes conditions avant toute décision.
 - Bloc S11 (28/12) à construire : incliné à changer de variante, pecs vers 12 séries.
+- 🎯 **21/12, décision d'Alexandre : l'incliné passe à la Smith au bloc S11**, avec une technique
+  revue (détail à écrire dans la consigne) et une charge recalée. Exo nouveau dans l'appli
+  (`depuis:11`) : pas une baisse. Rien ne change avant le 28/12.
+- Fêtes : il part, peu ou pas de salle d'ici le 28/12. Les pesées des fêtes ne servent pas à la règle
+  des calories.
 
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
