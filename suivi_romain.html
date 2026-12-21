@@ -169,11 +169,35 @@
   .kg-wrap .serie-input { border-right:none; flex:1; }
   .kbd-toggle { background:none; border:none; color:var(--muted2); font-size:13px; padding:0 6px 0 2px; cursor:pointer; flex-shrink:0; line-height:1; }
   .kbd-toggle.text-mode { color:var(--gold); }
+  /* Accès coupé (21/12/2026) : appli verrouillée, données gardées. Pour rouvrir, retirer ce bloc, l'overlay et le script qui le suit. */
+  body.locked > *:not(#lock-overlay):not(script) { filter:blur(9px); pointer-events:none; user-select:none; }
+  #lock-overlay { display:none; position:fixed; inset:0; z-index:1000; background:rgba(10,10,10,0.55); align-items:center; justify-content:center; padding:24px; }
+  #lock-overlay.visible { display:flex; }
+  .lock-card { max-width:340px; background:#141414; border:1px solid #262626; border-radius:4px; padding:28px 24px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6); color:#f0ede8; font-family:'DM Sans',system-ui,sans-serif; }
+  .lock-eyebrow { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:#e63232; margin-bottom:10px; font-weight:500; }
+  .lock-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.04em; line-height:1.05; margin-bottom:14px; }
+  .lock-text { font-size:13px; color:#9a958e; font-weight:300; line-height:1.65; }
+  .lock-text + .lock-text { margin-top:10px; }
+  .lock-text b { color:#f0ede8; font-weight:500; }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
 </head>
 <body>
+<div id="lock-overlay" class="visible">
+  <div class="lock-card">
+    <div class="lock-eyebrow">Suivi terminé</div>
+    <div class="lock-title">Merci pour ce suivi</div>
+    <div class="lock-text">L'accès à l'appli est fermé pour le moment. <b>Tu as fait du super boulot.</b></div>
+    <div class="lock-text">Tes séances restent sauvegardées : si tu veux reprendre, écris-moi et je rouvre tout.</div>
+  </div>
+</div>
+<script>
+// Accès coupé le 21/12/2026. Pour rouvrir : false (et retirer le verrou en haut du fichier).
+const CLIENT_LOCKED = true;
+if(CLIENT_LOCKED) document.body.classList.add('locked');
+</script>
+
 
 <div class="header">
   <div>
