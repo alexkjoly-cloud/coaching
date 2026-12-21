@@ -785,6 +785,16 @@ restent.
     séance S16 notée au moment du changement) ; le 7e créneau (tractions) n'existe pas avant la S16
   - **Séance 2 : hip thrust avant le RDL** (abducteurs, leg curl couché, hip thrust, RDL, kickback,
     seated row) : le RDL arrive encore plus pré-fatigué, donc plus léger
+- **21/12, troisième retouche (Alexandre), dès la S16 : le leg extension quitte la séance 1** (elle a
+  déjà fente bulgare et hack squat). Il va en **séance 3, juste avant le step-up** plutôt qu'en séance 2 :
+  il pré-fatigue la cuisse (sa règle), donc le step-up se fait plus léger et plus fessier, ce qu'il
+  voulait pour le réessayer ; la séance 2 reste celle de l'arrière de la cuisse (leg curl, RDL), où il
+  ne servirait à aucun polyarticulaire. Même volume de quadriceps sur la semaine
+  - Séance 1 : abducteurs 3 · hip thrust 2 · fente bulgare 2 · hack squat 2 · back extension 2 · tractions 3
+  - Séance 3 : abducteurs 3 · hyperextension 2 · hip thrust 2 · **leg extension 2 × 12-15** · step-up 2 ·
+    back extension isométrique 2 · face pull 3
+  - Dans l'appli, la séance 3 passe à 7 créneaux ; la tenue de back extension et le face pull ont
+    `depuis:16` pour garder lisible la S15 déjà notée : leur comparaison repart en S16
   - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
     `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
 
@@ -803,6 +813,22 @@ latérales 5 · presse 80 · mollets 15.
 - Leg extension redescendu de lui-même à 30 (genoux) : bien, on garde
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
+
+### Philippe · semaine 7 · bilan le 21/12
+
+**4 séances, avec un décalage** : le Bas 2 de la S6, fait en retard le 14/12, est noté en S7. Haut 1 en
+deux fois (14 et 15/12), Bas 1 le 17/12, Haut 2 le 19/12. La rotation repart juste : Haut 1 de la S8
+fait aujourd'hui. Des lignes du Bas 2 de la S6 ont été saisies le 20/12 : à confirmer, rien de grave.
+- **Ça monte partout ou presque** : tirage vertical large 45 × 15 ×3 → 50 × 12 ×3 · LOW ROW 60 × 15 ×3
+  → 65 × 12 ×3 · développé 60 × 12 ×3 (en haut de la fourchette) · presse 90 × 15 ×3 (on monte de 5) ·
+  leg extension 40 → 45 × 15 ×3 · mollets 60 → 70 × 15 · adducteurs et crunch 50 × 15 · leg curl
+  **débloqué** : 50 × 12-15
+- **Monté trop tôt** : développé 55 → 60 sans 12 partout (repris 60 × 12 ×3 le 21/12, donc sans
+  conséquence) · **latérales 5 × 12 → 7,5 × 12**, alors que la règle disait 15 d'abord et que le geste a
+  été corrigé à 2,5 kg en S3 · curl 10 × 15 → 12,5 × 8, sous la fourchette
+- Écarté : la machine saute de 35 à 40, 40 × 10 · coudes écartés 15 × 12 depuis 4 séances
+- Ses ajouts reviennent : une série de crunch, une d'écarté, 2 séries de mollets en attendant une machine
+- Durée : ~1 h 10 à 1 h 25 de la 1re à la dernière série
 
 ### Philippe · semaine 6 · bilan le 13/12
 
