@@ -766,6 +766,19 @@ restent.
 - **Abducteurs gardés en premier**, alors que la méthode ultime les met en fin de séance : la
   largeur est la priorité et l'isolation passe avant les polyarticulaires (consigne d'Alexandre).
   L'ordre change la force, pas la croissance. **Validé par Alexandre le 18/12 : abducteurs en premier**
+- **21/12, dès la S16 (Alexandre)** : elle aime le RDL et n'aime pas le step-up.
+  - **Séance 2 : le RDL remplace le hack squat**, 2 × 8-12, après le leg curl couché (pré-fatigue),
+    arrêt avant que le dos s'arrondisse. Plus de hack squat ni de presse dans le programme (choix
+    d'Alexandre)
+  - **Séance 3 : le step-up reste, plus léger**, 2 × 12-15, descente en 3 s, pour voir s'il lui
+    convient bien contrôlé (`depuis:16`). En S15 elle l'avait remplacé par des fentes, et la tenue de
+    back extension par un RDL (sa note) : ces deux lignes de S15 ne se comparent pas
+  - **Séance 1 : hip thrust juste après les abducteurs**, avant le leg extension et la fente (sa
+    demande). Écrit dans la consigne de l'exo ; l'ordre des cartes n'a pas bougé pour ne pas mélanger
+    une séance qu'elle aurait commencé à noter
+  - Comptage inchangé : 6 séries de grand fessier par séance, ~18 par semaine
+  - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
+    `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
 
 ### Philippe · semaines 1 et 2 · premier bilan, le 15/11
 
