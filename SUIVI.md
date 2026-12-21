@@ -777,6 +777,14 @@ restent.
     demande). Écrit dans la consigne de l'exo ; l'ordre des cartes n'a pas bougé pour ne pas mélanger
     une séance qu'elle aurait commencé à noter
   - Comptage inchangé : 6 séries de grand fessier par séance, ~18 par semaine
+- **21/12, deuxième retouche (Alexandre), dès la S16** :
+  - **Séance 1** : abducteurs 3 · hip thrust 2 × 8-12 · leg extension 2 · fente bulgare Smith 2 × 8-10 ·
+    **hack squat pieds hauts 2 × 10-12** (après les isolations, le hip thrust et la fente : charge
+    modérée, arrêt si ça tire dans le dos) · back extension 2 · tractions 3. Grand fessier toujours 6
+    séries ; les quadriceps gagnent le hack squat. Les cartes sont dans cet ordre dans l'appli (aucune
+    séance S16 notée au moment du changement) ; le 7e créneau (tractions) n'existe pas avant la S16
+  - **Séance 2 : hip thrust avant le RDL** (abducteurs, leg curl couché, hip thrust, RDL, kickback,
+    seated row) : le RDL arrive encore plus pré-fatigué, donc plus léger
   - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
     `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
 
