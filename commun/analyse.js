@@ -250,14 +250,22 @@ function programmeObjets(html, defaut){
       S=res.seances[sid]={label, exos:new Map(), ordre:[], versions:new Map(), ordres:new Map(), club, base:base||sid};
     }
     const ordre=[];
-    const poser=(k,d)=>{
-      ordre.push(k);
+    // dv : la semaine où commence cette version (par défaut celle du bloc)
+    const poser=(k,d,dv)=>{
+      if(dv===undefined){ ordre.push(k); dv=des; } else if(!ordre.includes(k)) ordre.push(k);
       const vs=S.versions.get(k)||S.versions.set(k,[]).get(k);
-      const i=vs.findIndex(x=>x.des===des); if(i>=0) vs[i].def=d; else { vs.push({des, def:d}); vs.sort((a,b)=>a.des-b.des); }
+      const i=vs.findIndex(x=>x.des===dv); if(i>=0) vs[i].def=d; else { vs.push({des:dv, def:d}); vs.sort((a,b)=>a.des-b.des); }
       S.exos.set(k, vs[vs.length-1].def);   // par défaut : la version la plus récente
     };
     exos.forEach(e=>{
       const d=defDepuisObjet(e, defaut); if(!d) return;
+      // evolue:N (appli de Franz) : le même exo, sur la même machine, change de séries ou de fourchette en
+      // semaine N. Avant N, il se lit avec les champs de avant ; la comparaison continue (pas comme depuis).
+      const ev=+e.evolue;
+      if(ev>0 && !e.depuis && e.avant && typeof e.avant==='object'){
+        const a=defDepuisObjet(Object.assign({}, e, e.avant, {nom:e.nom}), defaut);
+        if(a){ poser(norm(d.nom), a, des); poser(norm(d.nom), d, Math.max(des, ev)); return; }
+      }
       poser(norm(d.nom), d);
       // l'ancienne version d'un exo remplacé en cours de cycle (avant) garde sa propre fourchette
       if(e.avant && typeof e.avant==='object'){ const a=defDepuisObjet(Object.assign({}, e, e.avant, {depuis:null}), defaut); if(a && !ordre.includes(norm(a.nom))) poser(norm(a.nom), a); }

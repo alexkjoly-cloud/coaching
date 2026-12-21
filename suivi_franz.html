@@ -251,7 +251,7 @@
     <div class="eyebrow">Suivi d'entraînement</div>
     <h1>FRANZ<span>.</span></h1>
   </div>
-  <div class="cycle-badge">Bloc 1 · 10 semaines<strong id="cycle-label">Upper · Lower · Postérieur</strong></div>
+  <div class="cycle-badge"><span id="cycle-bloc">Bloc 1 · S1 à S10</span><strong id="cycle-label">Upper · Lower · Postérieur</strong></div>
 </div>
 
 <div class="week-selector" id="week-selector"></div>
@@ -288,7 +288,8 @@
   <span class="diete-sec">Tes priorités</span>
   <div class="diete-intro">
     Objectif : la scène fin septembre 2027, <b>en Classic Physique</b>. Les jambes y sont jugées, au même titre que le haut. Le plan complet jusqu'à la scène est dans l'onglet <b>Prépa</b>.<br>
-    <b>Fessiers, ischios, arrière d'épaule, haut du dos et bas du dos</b> passent en priorité. Les quadriceps aussi : ton haut du corps est en avance, on fait remonter tout le bas. <b>Mollets et abdos</b> sont jugés sur scène, ils ont leurs séries.
+    <b>Fessiers, ischios, arrière d'épaule, haut du dos et bas du dos</b> passent en priorité. Les quadriceps aussi : ton haut du corps est en avance, on fait remonter tout le bas. <b>Mollets et abdos</b> sont jugés sur scène, ils ont leurs séries.<br>
+    <b>Depuis la semaine 11</b>, les pecs et les bras ont plus de séries, parce qu'en Classic ils comptent autant que le reste : un pec fly en plus dans l'Upper A, une 3e série de pec fly dans l'Upper B, un triceps dans l'Upper A et un curl dans l'Upper B. L'incliné passe à la Smith, avec la technique revue. Le reste ne bouge pas.
   </div>
 
   <span class="diete-sec">Avant chaque exercice : la montée en charge</span>
@@ -709,7 +710,8 @@ if(CLIENT_LOCKED){
   document.getElementById('lock-overlay').classList.add('visible');
 }
 
-const NB_SEMAINES = 10;
+// 21/12 : bloc 2 de la S11 (28/12) à la S22 (21/03/2027), le point des 4-6 semaines en S15-S16.
+const NB_SEMAINES = 22;
 /* Les clés du bilan et du suivi corporel portent le nom du client : toutes les applis
    partagent le même localStorage, et sans préfixe le bilan d'un autre s'afficherait ici. */
 const K = cle => CLIENT_ID + '-' + cle;
@@ -724,24 +726,35 @@ const K = cle => CLIENT_ID + '-' + cle;
 // 07/12 : rowing appui poitrine coudes ouverts, exception décidée par Alexandre (bilan S7) : il peut rester plus léger
 // s'il sent mieux le muscle, la progression passe alors par le repos, le tempo et la pause en contraction. Champ
 // exception : « Aujourd'hui » l'affiche à la place de la règle, et l'outil de bilan ne le compte plus comme une faute.
+// 21/12 : bloc 2 dès la S11 (décisions d'Alexandre, détail dans SUIVI.md). Le reste ne bouge pas : ça monte.
+//  - incliné à la Smith, technique revue (banc à 30°, coudes moins ouverts) : depuis:11, il repart de zéro ;
+//  - pecs à 12 séries par semaine (plancher d'un muscle qui compte) : pec fly ajouté en Upper A (3 séries),
+//    pec fly de l'Upper B de 2 à 3 séries (evolue:11 : même exo, même machine, la comparaison continue) ;
+//  - un 2e créneau bras : extension triceps poulie haute en Upper A, curl incliné en Upper B.
+//  Les nouveaux exos sont ajoutés en fin de liste avec des:11 (le stockage suit le numéro de l'exercice).
 const PR_DEPUIS = 5;
 const PROGRAMME = {
   'upperA': {
     nom:'UPPER A', couleur:'ua', tag:'Haut du corps · accent dos',
     // 30/11 : l'incliné passe en premier (il stagne à 8-8-6, la charge monte plus vite sur l'exercice fait en premier).
     // Seul l'affichage change : le stockage garde l'ordre d'origine des exos.
-    ordre:[2,0,1,3,4,5,6],
+    // 21/12 : pec fly après les tirages, triceps après le curl (S11)
+    ordre:[2,0,1,3,7,4,5,8,6],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       // 19/10 : tractions prévues dès la S2. En S2, pas de ceinture de lest : il a fait le tirage vertical.
       // En S3 (02/11), tractions lestées à 20 kg × 12, 12, 11 : tractions dès la S3, tirage en S1 et S2.
       {nom:'Tractions', series:3, target:"Grand dorsal · RIR 1-2 · 4 à 5 min · Prise un peu plus large que les épaules, tu pars bras tendus et tu tires les coudes vers les hanches, poitrine vers la barre, sans élan. Au-delà de 12 au poids du corps, lest à la ceinture ou haltère entre les pieds : note le lest dans la case kg, 0 = poids du corps", pres:'3 × 8-12', repos:'4,5 min',
         depuis:3, avant:{nom:'Tirage vertical prise large', target:"Grand dorsal · RIR 1-2 · 4 à 5 min · Tu pars bras tendus, puis tu tires les coudes vers les hanches, poitrine vers la barre", pres:'3 × 8-12', repos:'4,5 min'}},
-      {nom:'Développé incliné (Smith ou machine)', series:3, target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc vers 30°, coudes à 45° du buste, dos plat. Toujours le même matériel et le même cran, sinon tes charges ne se comparent plus", pres:'3 × 8-12', repos:'4,5 min'},
+      {nom:'Développé incliné à la Smith', series:3, target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc à 30°, pas plus haut. Coudes à 45° du buste, pas plus ouverts : la barre descend sur le haut de la poitrine. Dos plat, poitrine sortie. Toujours le même banc, le même cran, et la charge notée de la même façon", pres:'3 × 8-12', repos:'4,5 min',
+        depuis:11, avant:{nom:'Développé incliné (Smith ou machine)', target:"Haut des pectoraux · RIR 1-2 · 4 à 5 min · Banc vers 30°, coudes à 45° du buste, dos plat. Toujours le même matériel et le même cran, sinon tes charges ne se comparent plus", pres:'3 × 8-12', repos:'4,5 min'}},
       {nom:'Rowing appui poitrine coudes ouverts', exception:"Reprends ta charge d'avant. Si tu sens vraiment mieux le haut du dos plus léger, reste plus léger : tu progresses alors par le repos, le tempo et une seconde de pause en contraction, pas par la charge.", series:3, target:"Haut du dos et arrière d&rsquo;épaule · RIR 1-2 · 3 à 4 min · Coudes écartés du corps, tu tires vers le sternum et tu serres les omoplates", pres:'3 × 8-12', repos:'3,5 min', depuis:2},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Curl pupitre', series:2, target:"Biceps · RIR 0-1 · 2 min · Bras calés sur le pupitre, tu redescends jusqu&rsquo;en bas à chaque répétition", pres:'2 × 8-12', repos:'2 min'},
       {nom:'Crunch à la poulie haute', series:3, target:"Abdominaux · RIR 0-1 · 2 min · À genoux face à la poulie, tu enroules le buste vers les cuisses, le bassin ne bouge pas", pres:'3 × 10-15', repos:'2 min'},
+      // 21/12 : ajoutés dès la S11 (bloc 2), en fin de liste pour ne pas décaler les données déjà saisies.
+      {nom:'Pec fly à la machine', series:3, target:"Pectoraux · RIR 0-1 · 2 min · Siège réglé pour que tes mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, grand étirement à l&rsquo;ouverture. La même machine que dans l&rsquo;Upper B", pres:'3 × 10-15', repos:'2 min', des:11},
+      {nom:'Extension triceps à la poulie haute, barre', series:2, target:"Triceps · RIR 0-1 · 2 min · Coudes collés au corps et fixes. Tu tends complètement les bras en bas, et tu remontes jusqu&rsquo;à ce que tes avant-bras dépassent l&rsquo;horizontale. Toujours la même barre", pres:'2 × 10-15', repos:'2 min', des:11},
     ]
   },
   'lowerA': {
@@ -759,19 +772,23 @@ const PROGRAMME = {
   },
   'upperB': {
     nom:'UPPER B', couleur:'ub', tag:'Haut du corps · accent pecs',
-    // 30/11 : couché en premier, haussements après les tirages (S7)
-    ordre:[1,0,2,3,7,4,5,6],
+    // 30/11 : couché en premier, haussements après les tirages (S7). 21/12 : curl incliné en dernier (S11)
+    ordre:[1,0,2,3,7,4,5,6,8],
     exos:[
       {nom:'Rear delt fly à la machine', series:3, target:"Arrière d&rsquo;épaule · RIR 0-1 · 2 min · Prise neutre, bras presque tendus, tu ouvres en arc large et tu serres les omoplates en fin de mouvement", pres:'3 × 10-15', repos:'2 min'},
       {nom:'Développé couché machine', series:3, target:"Pectoraux · RIR 1-2 · 4 à 5 min · Omoplates serrées contre le dossier, tu descends jusqu&rsquo;à l&rsquo;étirement", pres:'3 × 8-12', repos:'4,5 min'},
       {nom:'Rowing prise serrée neutre, vers les hanches', series:3, target:"Grand dorsal · RIR 1-2 · 3 à 4 min · Coudes collés au corps, tu tires vers les hanches, pas vers la poitrine", pres:'3 × 8-12', repos:'3,5 min'},
       {nom:'Tirage vertical prise neutre', series:2, target:"Grand dorsal · RIR 1-2 · 3 à 4 min · Tu tires les coudes vers les hanches", pres:'2 × 8-12', repos:'3,5 min'},
-      {nom:'Pec fly à la machine', series:2, target:"Pectoraux · RIR 0-1 · 2 min · Siège réglé pour que tes mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, grand étirement à l&rsquo;ouverture", pres:'2 × 10-15', repos:'2 min'},
+      // 21/12 : 3 séries dès la S11. evolue : même exo, même machine, sa progression continue (2 séries avant).
+      {nom:'Pec fly à la machine', series:3, target:"Pectoraux · RIR 0-1 · 2 min · Siège réglé pour que tes mains arrivent à hauteur de poitrine. Bras légèrement fléchis et figés, grand étirement à l&rsquo;ouverture", pres:'3 × 10-15', repos:'2 min',
+        evolue:11, avant:{series:2, pres:'2 × 10-15'}},
       {nom:'Élévations latérales à la poulie', series:3, target:"Deltoïde latéral · RIR 0-1 · 2 min · Charge légère, tu montes jusqu&rsquo;à l&rsquo;horizontale sans élan", pres:'3 × 12-20', repos:'2 min', depuis:2},
       {nom:'Extension triceps au-dessus de la tête à la poulie', series:2, target:"Triceps · RIR 0-1 · 2 min · Coudes fixes, tu descends loin derrière la tête", pres:'2 × 10-15', repos:'2 min'},
       // 30/11 : haussements ajoutés dès la S7 (trapèzes, point faible). Mis en fin de liste pour ne pas
       // décaler les données déjà saisies (le stockage suit le numéro de l'exercice) ; l'ordre affiché est dans ordre.
       {nom:'Haussements (Smith ou machine)', series:3, target:"Trapèzes · RIR 1-2 · 2 min 30 à 3 min · Lourd, avec des sangles pour que ta prise ne lâche pas avant. Tu descends bien bas pour étirer, tu montes les épaules vers les oreilles et tu tiens une seconde en haut. Pas de rotation des épaules. Toujours le même matériel", pres:'3 × 6-10', repos:'3 min', des:7},
+      // 21/12 : ajouté dès la S11 (bloc 2), en fin de liste.
+      {nom:'Curl incliné aux haltères', series:2, target:"Biceps · RIR 0-1 · 2 min · Banc entre 45 et 60°, dos et tête collés au dossier, bras pendants. Tu montes sans avancer les coudes et tu redescends jusqu&rsquo;à avoir les bras tendus. Les deux bras en même temps. Fourchette 10-15 parce que les haltères montent de 2 kg en 2 kg", pres:'2 × 10-15', repos:'2 min', des:11},
     ]
   },
   'lowerB': {
@@ -870,7 +887,7 @@ function buildSessions(){
       <div class="session-header">
         <div class="session-tag tag-${s.couleur}">${s.tag}</div>
         <div class="session-title">${s.nom}<span class="session-week-pill" id="pill-${sid}">Semaine 1</span></div>
-        <div class="session-sub">${ordreExos(sid).map(i=>s.exos[i].nom.split(' ')[0]).join(' · ')}</div>
+        <div class="session-sub" id="sub-${sid}">${ordreExos(sid).map(i=>s.exos[i].nom.split(' ')[0]).join(' · ')}</div>
       </div>
       <div class="prog-rule"><b>Rappel.</b> Montée en charge avant chaque exercice, puis RIR 1-2 sur les gros, RIR 0-1 sur l'isolation. Tu montes la charge quand <b>toutes</b> tes séries touchent le haut de la fourchette. Les repos se prennent en entier. Le détail est dans l'onglet <b>Consignes</b>.</div>`;
     ordreExos(sid).forEach((ei,pos)=>{
@@ -1075,7 +1092,9 @@ function updateWeekFills(){
    les données de ces semaines restent sous le bon exercice, dans l'appli et dans la Sheet. */
 function exoVu(sid,ei,w){
   const e=PROGRAMME[sid].exos[ei];
-  return (e.depuis && w<e.depuis) ? Object.assign({},e,e.avant) : e;
+  // depuis : autre machine ou autre version, on repart de zéro. evolue : le même exo change de séries
+  // ou de fourchette en semaine N, sa progression continue. Avant N, les deux se lisent avec avant.
+  return ((e.depuis && w<e.depuis) || (e.evolue && w<e.evolue)) ? Object.assign({},e,e.avant) : e;
 }
 function majNomsSemaine(){
   // un exercice ajouté en cours de cycle (des) est caché avant sa semaine, et la numérotation suit
@@ -1088,11 +1107,23 @@ function majNomsSemaine(){
     });
   });
   SESSIONS.forEach(sid=>PROGRAMME[sid].exos.forEach((exo,ei)=>{
-    if(!exo.depuis) return;
+    if(!exo.depuis && !exo.evolue) return;
     const v=exoVu(sid,ei,currentWeek);
     const set=(id,t)=>{ const el=document.getElementById(id); if(el) el.innerHTML=t||''; };
     set(`nom-${sid}-e${ei}`,v.nom); set(`cib-${sid}-e${ei}`,v.target); set(`pres-${sid}-e${ei}`,v.pres);
+    // une série ajoutée (evolue) n'apparaît pas dans les semaines d'avant
+    for(let s=1;s<=exo.series;s++){
+      const inp=document.getElementById(`${sid}-e${ei}-s${s}-reps`), row=inp && inp.closest('.serie-row');
+      if(row) row.style.display = s<=(v.series||exo.series) ? '' : 'none';
+    }
   }));
+  // la ligne sous le titre de chaque séance : les exos de la semaine affichée
+  SESSIONS.forEach(sid=>{
+    const sub=document.getElementById(`sub-${sid}`);
+    if(sub) sub.textContent=ordreExos(sid).filter(ei=>exoActif(sid,ei,currentWeek)).map(ei=>exoVu(sid,ei,currentWeek).nom.split(' ')[0]).join(' · ');
+  });
+  const bloc=document.getElementById('cycle-bloc');
+  if(bloc) bloc.textContent = currentWeek>=11 ? 'Bloc 2 · S11 à S22' : 'Bloc 1 · S1 à S10';
 }
 
 function switchWeek(week){

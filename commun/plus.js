@@ -298,7 +298,10 @@ function demarrerAppli(){
       else if(cw<=PREMIERE) html = `<div class="pg-l pg-obj"><span class="pg-k">Première semaine</span>Tu cales tes charges : ${f?`entre ${f.bas} et ${f.haut} répétitions, `:''}${phraseCalage()}.</div>`;
       else html = `<div class="pg-l pg-obj"><span class="pg-k">Aujourd'hui</span>${Regle.consigne(null,f)}</div>`;
     } else {
-      const v = Regle.verdict(d.series, f, exo.series, {decide:exo.decide});   // decide : la 3e série est facultative
+      // La dernière fois se juge avec ses propres séries (un exo qui passe de 2 à 3 séries, evolue) :
+      // 15 · 15 sur 2 séries prévues, c'est le haut partout.
+      const exD = vu(sid,ei,d.w);
+      const v = Regle.verdict(d.series, Regle.fourchette(exD.pres) || f, exD.series, {decide:exD.decide});   // decide : la 3e série est facultative
       // La ligne de l'appli montre déjà la semaine d'avant ; on ne répète que si elle est vide.
       if(!ref.textContent.trim() || d.w!==cw-1){
         html += `<div class="pg-l"><span class="pg-k">La dernière fois · semaine ${d.w}</span>${seriesAff(d.series)}</div>`;

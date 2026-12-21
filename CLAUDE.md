@@ -63,6 +63,9 @@ L'espace coach (`coach.html`) affiche les mêmes chiffres : il utilise le même 
     repartent de là, et la 1re semaine d'un programme sert à caler les charges ;
   - un exo sur une nouvelle machine ou une nouvelle version : `depuis:N` sur l'exo (avec
     `avant:{…}` si le nom change) ;
+  - le même exo, sur la même machine, qui change de séries ou de fourchette : `evolue:N` avec
+    `avant:{series:2, pres:'2 × 10-15'}` (appli de Franz) : la comparaison continue, et la
+    dernière fois se juge avec ses propres séries ;
   - `min:N` : le nombre de séries à faire (la dernière est facultative), et toutes celles
     qui sont notées comptent pour la règle (appli de Philippe) ;
   - `decide:N` : seules les N premières séries décident de la montée, la suivante est en

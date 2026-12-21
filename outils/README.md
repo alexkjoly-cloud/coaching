@@ -103,6 +103,9 @@ Utilisé par `coach.html` et par `bilan.js` : les deux voient les mêmes chiffre
   comparée ni prise comme référence.
 - **Exo changé** : `depuis:N` sur un exo (nouvelle machine, même nom ou non) : ses
   comparaisons repartent de la semaine N, la baisse de charge n'est pas une baisse.
+- **Exo qui évolue** : `evolue:N` avec `avant:{…}` (même nom, même machine, séries ou
+  fourchette changées en semaine N) : chaque semaine se lit avec sa version, et la
+  comparaison continue d'une semaine à l'autre (pas de nouveau départ comme avec `depuis`).
 - **Exception** : `exception:"…"` sur un exo (décision d'Alexandre) : pas de jugement de la
   règle de charge, rappel en tête du rapport, « Aujourd'hui » affiche la consigne.
 - **Charges différentes** : la référence des comparaisons est la plus lourde qui a atteint

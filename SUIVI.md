@@ -1031,6 +1031,26 @@ Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépô
 - Fêtes : il part, peu ou pas de salle d'ici le 28/12. Les pesées des fêtes ne servent pas à la règle
   des calories.
 
+### Franz · bloc 2, de la S11 (28/12) à la S22 (21/03/2027) · écrit le 21/12
+
+Demandé par Alexandre : « fais la prog », avec la méthode ultime (sa méthode, Hersovyac, fitKANGA).
+Point du bloc 1 : ça monte (25 exos sur 34). Donc on garde tout, et on ne
+corrige que ce qui manque. Mêmes 5 séances, mêmes exercices, mêmes fourchettes, sauf :
+- **Incliné à la Smith** (décision d'Alexandre) : banc à 30°, coudes à 45°, pas plus ouverts. Il était
+  bloqué à la même charge depuis la S5. `depuis:11` : il repart de zéro, la charge recalée n'est pas une baisse.
+- **Pecs de 8 à 12 séries par semaine** (le plancher d'un muscle qui compte) : pec fly ajouté en Upper A
+  (3 séries, après les tirages), pec fly de l'Upper B de 2 à 3 séries. 6 séries de pecs par séance au plus.
+- **Bras, un 2e créneau** : extension triceps à la poulie haute, barre (Upper A, 2 × 10-15, le geste
+  bras le long du corps, l'Upper B garde celui au-dessus de la tête) et curl incliné aux haltères
+  (Upper B, 2 × 10-15, à cause des crans de 2 kg). Biceps vers 11 séries avec les tirages, triceps vers 7
+  avec les développés (secondaires).
+- Volume total vers 117 séries si les 5 séances sont faites (109 avant). Upper A 25 séries, Upper B 24.
+  Si la récupération baisse (sommeil, énergie, perfs), les deux créneaux bras partent en premier.
+- Appli : `NB_SEMAINES = 22`, nouveaux exos en fin de liste (`des:11`), nouveau champ `evolue:11`
+  sur le pec fly de l'Upper B (même exo, une série de plus, sa progression continue). Le moteur
+  commun et « Aujourd'hui » le comprennent (`commun/analyse.js`, `commun/plus.js`).
+- Le point des 4-6 semaines : S15-S16. Postérieur sauté en S8 (validé) et S9 : à suivre.
+
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
 Elles repartaient toujours en semaine 1 : c'est ce qui a fait noter Jean et Alexia
