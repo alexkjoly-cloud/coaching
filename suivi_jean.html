@@ -9,7 +9,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Suivi — Jean</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -218,6 +218,8 @@
   #paywall { display:none; position:fixed; left:0; right:0; top:42%; z-index:900; justify-content:center; padding:0 20px; pointer-events:none; }
   body.semaine-verrouillee #paywall { display:flex; }
   #paywall .lock-card { pointer-events:auto; }
+  /* anti-zoom : ni pincement ni double-tap (choix d'Alexandre, 23/12) */
+  html { touch-action: pan-x pan-y; }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -1177,5 +1179,7 @@ restChrono.restore();
 <div class="copyright-note" style="text-align:center;font-size:10px;letter-spacing:0.04em;color:#6b6b6b;padding:22px 16px 30px;font-family:inherit">© 2026 Alexandre Joly · Tous droits réservés · Reproduction interdite</div>
 <!-- Module commun : « Aujourd'hui » sous chaque exercice (la règle de progression) et le bouton Courbe. Il ne fait que lire. -->
 <script src="commun/plus.js"></script>
+<script>/* anti-zoom : le pincement de Safari sur iPhone ignore user-scalable=no */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>

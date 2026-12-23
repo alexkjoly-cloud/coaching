@@ -9,7 +9,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Suivi — Romain</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -179,6 +179,8 @@
   .lock-text { font-size:13px; color:#9a958e; font-weight:300; line-height:1.65; }
   .lock-text + .lock-text { margin-top:10px; }
   .lock-text b { color:#f0ede8; font-weight:500; }
+  /* anti-zoom : ni pincement ni double-tap (choix d'Alexandre, 23/12) */
+  html { touch-action: pan-x pan-y; }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -845,5 +847,7 @@ restChrono.restore();
 </script>
 
 <div class="copyright-note" style="text-align:center;font-size:10px;letter-spacing:0.04em;color:#6b6b6b;padding:22px 16px 30px;font-family:inherit">© 2026 Alexandre Joly · Tous droits réservés · Reproduction interdite</div>
+<script>/* anti-zoom : le pincement de Safari sur iPhone ignore user-scalable=no */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>

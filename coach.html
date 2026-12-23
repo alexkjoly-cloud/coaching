@@ -14,7 +14,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -205,6 +205,8 @@
     .ibtn:active,.bouton:active{transform:none}
   }
   @media (min-width:700px){ main{padding:6px 20px 0} .onglets{margin:0 -20px;padding-left:20px;padding-right:20px} }
+  /* anti-zoom : ni pincement ni double-tap (choix d'Alexandre, 23/12) */
+  html { touch-action: pan-x pan-y; }
 </style>
 </head>
 <body>
@@ -903,5 +905,7 @@ window.addEventListener('resize', hauteurTete); hauteurTete();
   if(ST.get('cle')) actualiser();
 })();
 </script>
+<script>/* anti-zoom : le pincement de Safari sur iPhone ignore user-scalable=no */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>

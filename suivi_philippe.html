@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Philippe · Haut et bas</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -141,6 +141,8 @@
   .rc-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+  /* anti-zoom : ni pincement ni double-tap (choix d'Alexandre, 23/12) */
+  html { touch-action: pan-x pan-y; }
 </style>
 <meta name="author" content="Alexandre Joly">
 </head>
@@ -840,5 +842,7 @@ restChrono.restore();
 </script>
 
 <div class="copyright-note" style="text-align:center;font-size:12px;letter-spacing:0.04em;color:#8a857b;padding:22px 16px 30px;font-family:inherit">© 2026 Alexandre Joly · Tous droits réservés · Reproduction interdite</div>
+<script>/* anti-zoom : le pincement de Safari sur iPhone ignore user-scalable=no */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
 </body>
 </html>
