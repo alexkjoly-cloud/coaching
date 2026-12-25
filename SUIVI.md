@@ -814,6 +814,18 @@ latérales 5 · presse 80 · mollets 15.
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
 
+### Philippe · bloc 3 à partir de la S9 (28/12), choix d'Alexandre du 25/12
+
+- **Haut 2** : le développé machine plus léger devient **développé militaire prise neutre** 2 × 10-15
+  (avant des épaules, haut des pectoraux ; machine à poignées face à face, sinon haltères assis
+  avec dossier) · le tirage coudes écartés (ou face pull) devient **archer row, un bras** 2 × 10-15
+  (poulie à hauteur de poitrine, coude monté sur le côté)
+- Réglages qu'il a notés, ajoutés dans l'appli : développé siège cran 3, LOW ROW siège cran 3,
+  adducteurs cran 3
+- Appli : troisième bloc (`PROG_HB3`), S1 à S8 inchangées. « La dernière fois » ne reprend plus
+  l'ancien exercice qui occupait la même place
+- Le 23/12, avec Alexandre : presse remplacée par du leg extension 50 × 13. La presse reste dans l'appli
+
 ### Philippe · semaine 7 · bilan le 21/12
 
 **4 séances, avec un décalage** : le Bas 2 de la S6, fait en retard le 14/12, est noté en S7. Haut 1 en
