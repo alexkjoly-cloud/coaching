@@ -816,10 +816,10 @@ latérales 5 · presse 80 · mollets 15.
 
 ### Philippe · bloc 3 à partir de la S9 (28/12), choix d'Alexandre du 25/12
 
-- **Haut 2** : le développé machine plus léger devient **développé militaire prise neutre** 2 × 10-15
-  (avant des épaules, haut des pectoraux ; machine à poignées face à face, sinon haltères assis
-  avec dossier) · le tirage coudes écartés (ou face pull) devient **archer row, un bras** 2 × 10-15
-  (poulie à hauteur de poitrine, coude monté sur le côté)
+- **Haut 2** (6 exercices, ~1 h 10) : tirage vertical serré 3 · développé machine plus léger 2 ·
+  **archer row, un bras** 2 × 10-15 (remplace le tirage coudes écartés ou face pull) · **développé
+  militaire prise neutre** 2 × 10-15, **en plus** (Alexandre : on ne remplace pas les exercices
+  pectoraux) · écarté 2 · triceps 2
 - Réglages qu'il a notés, ajoutés dans l'appli : développé siège cran 3, LOW ROW siège cran 3,
   adducteurs cran 3
 - Appli : troisième bloc (`PROG_HB3`), S1 à S8 inchangées. « La dernière fois » ne reprend plus
