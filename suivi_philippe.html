@@ -376,22 +376,30 @@ const PROG_HB = {
 
 
 // Bloc 3, à partir de la S9 (28/12/2026), choix d'Alexandre : même rotation, Haut 2 changé.
-// Le développé plus léger laisse la place au développé militaire prise neutre, et le tirage
-// coudes écartés (ou face pull) à l'archer row. Les réglages qu'il a notés sont ajoutés.
+// Le tirage coudes écartés (ou face pull) devient l'archer row, et le développé militaire
+// prise neutre s'ajoute (les exercices pectoraux restent). Les réglages qu'il a notés sont ajoutés.
 const PROG_HB3 = JSON.parse(JSON.stringify(PROG_HB));
 PROG_HB3.H1.exos[1].note = "Réglage : siège au cran 3, tu sens mieux les pectoraux et moins les épaules.";
 PROG_HB3.H1.exos[2].note = "Réglage : siège au cran 3.";
 PROG_HB3.B1.exos[2].note = "Réglage : cran 3. La 2e série si tu te sens bien.";
-PROG_HB3.H2.resume = 'Dos · épaules · pectoraux · arrière des épaules · triceps';
-PROG_HB3.H2.exos[1] = { nom:'Développé militaire, prise neutre', muscles:'Avant des épaules · haut des pectoraux',
-  comment:"Assis, le dos bien calé contre le dossier, les paumes face à face : tu pousses les poignées au-dessus de ta tête jusqu'à avoir les bras presque tendus, puis tu redescends doucement jusqu'à hauteur du menton.",
-  ou:"À la machine si ta salle en a une avec des poignées face à face, sinon avec des haltères, assis sur un banc avec dossier. Choisis une des deux et garde-la.",
-  note:"Si ton épaule pince en haut, arrête-toi un peu avant d'avoir les bras tendus, et note-le.",
-  series:2, min:2, reps:[10,15], pas:1 };
-PROG_HB3.H2.exos[2] = { nom:'Archer row, un bras', muscles:'Haut du dos · arrière des épaules',
-  comment:"Face à la poulie réglée à hauteur de poitrine, une poignée dans une main : tu tires vers toi en montant le coude sur le côté, à hauteur d'épaule, comme si tu tendais un arc. Puis tu tends le bras doucement. Ton buste reste face à la poulie, il ne tourne pas.",
-  note:"Un bras puis l'autre, avec le même nombre de répétitions : ça fait une série. Tu notes la charge et les répétitions d'un seul bras.",
-  series:2, min:2, reps:[10,15], pas:2.5 };
+PROG_HB3.H2.resume = 'Dos · pectoraux · arrière des épaules · avant des épaules · triceps';
+PROG_HB3.H2.duree = 'environ 1 h 10';
+{
+  const [tirage, devLeger, , ecarte, triceps] = PROG_HB.H2.exos.map(e=>JSON.parse(JSON.stringify(e)));
+  // Écarté et triceps changent de place : on leur indique où était leur historique.
+  ecarte.suit = (ecarte.suit||[]).concat([['H2',3]]);
+  triceps.suit = (triceps.suit||[]).concat([['H2',4]]);
+  const archer = { nom:'Archer row, un bras', muscles:'Haut du dos · arrière des épaules',
+    comment:"Face à la poulie réglée à hauteur de poitrine, une poignée dans une main : tu tires vers toi en montant le coude sur le côté, à hauteur d'épaule, comme si tu tendais un arc. Puis tu tends le bras doucement. Ton buste reste face à la poulie, il ne tourne pas.",
+    note:"Un bras puis l'autre, avec le même nombre de répétitions : ça fait une série. Tu notes la charge et les répétitions d'un seul bras.",
+    series:2, min:2, reps:[10,15], pas:2.5 };
+  const militaire = { nom:'Développé militaire, prise neutre', muscles:'Avant des épaules · haut des pectoraux',
+    comment:"Assis, le dos bien calé contre le dossier, les paumes face à face : tu pousses les poignées au-dessus de ta tête jusqu'à avoir les bras presque tendus, puis tu redescends doucement jusqu'à hauteur du menton.",
+    ou:"À la machine si ta salle en a une avec des poignées face à face, sinon avec des haltères, assis sur un banc avec dossier. Choisis une des deux et garde-la.",
+    note:"Si ton épaule pince en haut, arrête-toi un peu avant d'avoir les bras tendus, et note-le.",
+    series:2, min:2, reps:[10,15], pas:1 };
+  PROG_HB3.H2.exos = [tirage, devLeger, archer, militaire, ecarte, triceps];
+}
 
 const BLOCS = [
   { desDe:1, ordre:['A','B','C'], prog:PROG_ABC },
