@@ -270,7 +270,7 @@
      Saisie d'une main entre deux séries : cibles de 44 px, champs à 16 px (sinon l'iPhone
      zoome), textes lisibles sur fond noir, rien de caché par l'encoche ou la barre du bas. */
   body { padding-bottom:calc(40px + env(safe-area-inset-bottom)); overflow-x:hidden; }
-  body.chrono-on { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+  body.chrono-on { padding-bottom:calc(140px + env(safe-area-inset-bottom)); }
   .header { position:static; padding-top:calc(20px + env(safe-area-inset-top)); padding-left:calc(16px + env(safe-area-inset-left)); padding-right:calc(16px + env(safe-area-inset-right)); }
   .eyebrow { font-size:11px; }
   .cycle-badge { font-size:11px; color:var(--muted); }
@@ -377,6 +377,10 @@
   }
   /* anti-zoom : ni pincement ni double-tap (choix d'Alexandre, 23/12) */
   html { touch-action: pan-x pan-y; }
+  /* L'exo auquel appartient le chrono (29/12) */
+  .rc-exo { display:block; flex:0 0 100%; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; line-height:1.3; color:var(--white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px; }
+  .rc-exo:empty { display:none; }
+  #rest-chrono { flex-wrap:wrap; }
 </style>
 <meta name="author" content="Alexandre Joly">
 <meta name="copyright" content="© 2026 Alexandre Joly. Tous droits réservés.">
@@ -1606,6 +1610,7 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
 
 <!-- Chronomètre de repos -->
 <div id="rest-chrono" role="region" aria-label="Chrono de repos">
+  <span class="rc-exo" id="rc-exo"></span>
   <div class="rc-top">
     <span class="rc-label" id="rc-label">Chrono repos</span>
     <div class="rc-time" id="rc-time" role="timer" aria-live="off">0:00</div>
@@ -1624,8 +1629,20 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) majCart
    iOS recharge la page Safari quand on la quitte — c'est ce qui remettait le
    chrono à zéro. On stocke l'heure de départ pour reprendre pile où on en était. */
 const restChrono = (function(){
-  const LS_KEY = 'rest-chrono-state';
+  const LS_KEY = CLIENT_ID+'-rest-chrono';   // un par appli : elles partagent le même stockage
   let elapsed=0, running=false, tick=null, startStamp=0, baseElapsed=0, cible=0;
+
+  /* L'exo auquel appartient le chrono (29/12) : son nom est affiché, et le bouton de la barre
+     ne reprend plus le repos d'un exo d'avant. cle = « séance-eN », comme les champs de saisie. */
+  let cle='', nomExo='';
+  const CIBLE_DEFAUT = 120;
+  const objectif = () => cible;
+  const depasse = () => { const o=objectif(); return o>0 && elapsed>=o; };
+  function lireCarte(carte){
+    const champ=carte && carte.querySelector('input[id$="-s1-kg"]'), nom=carte && carte.querySelector('.exo-name');
+    return champ ? {cle:champ.id.replace(/-s1-kg$/,''), nom:nom ? (nom.firstChild ? nom.firstChild.textContent : nom.textContent).trim() : ''} : null;
+  }
+  function boutonDe(k){ const ch=k && document.getElementById(k+'-s1-kg'), carte=ch && ch.closest('.exo-card'); return carte ? carte.querySelector('.rest-chip') : null; }
 
   const box = () => document.getElementById('rest-chrono');
   const timeEl = () => document.getElementById('rc-time');
@@ -1637,7 +1654,7 @@ const restChrono = (function(){
   function persist(){
     try {
       if(running || elapsed>0 || baseElapsed>0){
-        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible}));
+        localStorage.setItem(LS_KEY, JSON.stringify({running, startStamp, baseElapsed, visible:isVisible(), cible, cle, nomExo}));
       } else {
         localStorage.removeItem(LS_KEY);
       }
@@ -1647,6 +1664,8 @@ const restChrono = (function(){
   function render(){
     const t=timeEl(); if(!t) return;
     t.textContent = fmt(elapsed);
+    const ne=document.getElementById('rc-exo'); if(ne) ne.textContent = nomExo;
+    const tb=toggleBtn(); if(tb) tb.textContent = depasse() ? 'Relancer' : (running ? 'Stop' : (elapsed>0 ? 'Reprendre' : 'Départ'));
     // Le repos prescrit est atteint : le chrono passe au vert, on peut repartir.
     const fini = cible>0 && elapsed>=cible;
     t.classList.toggle('running', running && !fini);
@@ -1669,7 +1688,19 @@ const restChrono = (function(){
       toggleBtn().textContent='Stop';
       render(); startTick(); persist();
     },
+    // quel exo : appelé juste avant startFor, quand on touche son bouton « Repos »
+    pour(carte){ const x=lireCarte(carte); cle=x?x.cle:''; nomExo=x?x.nom:''; },
+    // une série notée sur un autre exo : si le repos d'avant est fini ou arrêté, la barre passe à cet exo, à zéro
+    suivre(carte){
+      const x=lireCarte(carte); if(!x || x.cle===cle || !isVisible()) return;
+      if(running){ recompute(); if(elapsed<(objectif()||CIBLE_DEFAUT)) return; }
+      cle=x.cle; nomExo=x.nom; cible=0;
+      this.reset();
+    },
     toggle(){
+      if(running) recompute();
+      if(depasse()){ this.repartir(); return; }          // repos déjà fait : on repart de zéro, on ne reprend pas l'ancien temps
+      if(!running && !elapsed){ const b=boutonDe(cle); if(b){ b.click(); return; } }   // à zéro : le repos de l'exo affiché
       if(running){
         running=false; clearInterval(tick); tick=null;
         recompute(); baseElapsed=elapsed;
@@ -1681,6 +1712,7 @@ const restChrono = (function(){
         startTick(); render(); persist();
       }
     },
+    repartir(){ elapsed=0; baseElapsed=0; startStamp=Date.now(); running=true; render(); startTick(); persist(); },
     reset(){
       running=false; clearInterval(tick); tick=null;
       elapsed=0; baseElapsed=0;
@@ -1694,7 +1726,7 @@ const restChrono = (function(){
     restore(){
       let s=null; try { s=JSON.parse(localStorage.getItem(LS_KEY)||'null'); } catch(e){}
       if(!s) return;
-      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now(); cible=s.cible||0;
+      running=!!s.running; baseElapsed=s.baseElapsed||0; startStamp=s.startStamp||Date.now(); cle=s.cle||''; nomExo=s.nomExo||''; cible=s.cible||0;
       if(s.visible) document.body.classList.add('chrono-on');
       if(running){
         recompute();
@@ -1714,6 +1746,9 @@ const restChrono = (function(){
 /* Reprend là où on en était : au retour dans l'onglet et au rechargement de la page. */
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restChrono.sync(); });
 window.addEventListener('pageshow', ()=>restChrono.sync());
+// Touché « Repos » sous un exo : le chrono est à lui. Une série notée sur un autre exo : la barre le suit.
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('.rest-chip'); if(b) restChrono.pour(b.closest('.exo-card')); }, true);
+document.addEventListener('input', e=>{ const t=e.target; if(t && /-s\d+-(kg|reps|rir)$/.test(t.id||'')) restChrono.suivre(t.closest('.exo-card')); });
 restChrono.restore();
 
 /* Rouvrir le dernier onglet consulté. La clé porte le nom du client :
