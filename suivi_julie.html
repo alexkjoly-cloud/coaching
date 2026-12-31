@@ -1039,9 +1039,9 @@ const restChrono = (function(){
 /* Reprend là où on en était : au retour dans l'onglet et au rechargement de la page. */
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restChrono.sync(); });
 window.addEventListener('pageshow', ()=>restChrono.sync());
-// Touché « Repos » sous un exo : le chrono est à lui. Une série notée sur un autre exo : la barre le suit.
+// Touché « Repos » sous un exo : le chrono est à lui.
 document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('.rest-chip'); if(b) restChrono.pour(b.closest('.exo-card')); }, true);
-document.addEventListener('input', e=>{ const t=e.target; if(t && /-s\d+-(kg|reps|rir)$/.test(t.id||'')) restChrono.suivre(t.closest('.exo-card')); });
+/* Julie (31/12) : le chrono tourne toute la séance, une série notée sur un autre exo ne le remet plus à zéro. */
 restChrono.restore();
 
 /* Rouvrir le dernier onglet consulté. La clé porte le nom du client :

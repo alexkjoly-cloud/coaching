@@ -795,6 +795,13 @@ restent.
     back extension isométrique 2 · face pull 3
   - Dans l'appli, la séance 3 passe à 7 créneaux ; la tenue de back extension et le face pull ont
     `depuis:16` pour garder lisible la S15 déjà notée : leur comparaison repart en S16
+- **31/12, bilan S16** : 3 séances sur 3 (séance 3 faite dans son ancienne salle : charges non
+  comparables). Montées : abducteurs buste penché, hack squat, fente bulgare plus lourde à la Smith ;
+  une seule charge sur les abducteurs buste droit et le kickback. Calories inchangées : la prise de
+  poids du mois reste dans la fourchette de la règle du 07/12. Point des 4-6 semaines vers la S20
+  (programme refait en S16)
+  - **Chrono** (sa demande) : il tourne toute la séance, une série notée sur un autre exo ne le
+    remet plus à zéro (changement du 29/12 retiré de son appli seulement)
   - Outil de bilan : il ne relisait pas le programme depuis le 14/12 (un appel de fonction dans
     `PROGRAMME`), corrigé : `avant:PROGRAMME_S15[…].exos[i]`
 
