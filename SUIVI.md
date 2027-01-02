@@ -821,6 +821,21 @@ latérales 5 · presse 80 · mollets 15.
 - Ajouts de lui : low row après le face pull, une série de crunch en plus, des élévations
   « vers le ciel » avec les haltères de 5 kg alternées avec les latérales. Aucune douleur notée
 
+### Philippe · semaine 8 · bilan le 28/12
+
+**3 séances** : Haut 1 le 21/12, Bas 1 le 23/12 et Haut 2 le 24/12, ces deux-là avec Alexandre
+(Haut 2 noté en partie seulement, repos longs : normal à deux). Presse remplacée par du leg
+extension 50 × 13 ×2 le 23/12.
+- **Ça monte** : développé 60 × 12 ×3 puis 65 (10, 10, 6) le 28/12 · LOW ROW 65 puis 70 × 12 ×3 ·
+  leg curl 55 × 15 ×3 (on monte) · mollets 80 × 15 ×2 (on monte) · écarté 40 × 10 → 12
+- **Latérales** : revenu à 5 kg le 28/12, 15 × 15 : on monte du plus petit cran, même geste
+- **Curl** 12,5 × 8 ×2 : on garde, retour à 10 kg s'il n'atteint pas 10 · adducteurs 55 (14, 8)
+  avec le réglage au cran 3 : on garde
+- **À confirmer** : tirage vertical large 60-65 × 15 le 28/12 contre 50 × 12 en S8, sans doute une
+  autre machine (question posée)
+- Point des 4 semaines du bloc Haut / Bas : 14 exos en hausse sur 17, on ne touche à rien
+- Suite après la S12 (semaine du 18/01) : à décider
+
 ### Philippe · bloc 3 à partir de la S9 (28/12), choix d'Alexandre du 25/12
 
 - **Haut 2** (6 exercices, ~1 h 10) : tirage vertical serré 3 · développé machine plus léger 2 ·
