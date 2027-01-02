@@ -1041,7 +1041,8 @@ Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépô
 - Point du bloc (S5 → S9) : ça monte, on ne touche à rien d'ici la fin du cycle (S10).
 - Montent au prochain passage (règle) : fente, haussements, rear delt du Upper B, rowing serré,
   hip thrust. Couché machine enfin au-dessus de son plateau ; incliné toujours bloqué.
-- Diète : on garde le +150 posé en S9, relu à deux semaines. Le palier n'est toujours pas sur `main`.
+- Diète : on garde le +150 posé en S9, relu à deux semaines. Le palier n'est toujours pas sur `main`
+  (en ligne depuis le 28/12, avec le bloc 2).
 - Tour de taille à remesurer dans les mêmes conditions avant toute décision.
 - Bloc S11 (28/12) à construire : incliné à changer de variante, pecs vers 12 séries.
 - 🎯 **21/12, décision d'Alexandre : l'incliné passe à la Smith au bloc S11**, avec une technique
@@ -1081,6 +1082,25 @@ corrige que ce qui manque. Mêmes 5 séances, mêmes exercices, mêmes fourchett
     cette semaine ; le club noté s'affiche sous l'onglet de la séance, avec un point vert sur son bouton.
     Le bilan affiche « Upper A · Bron », « Upper A · Brotteaux ». Les semaines 1 à 10 sont toutes lues comme
     Bron, même les quelques séances faites à Brotteaux.
+
+### Franz · semaine 10 (fêtes) · bilan du 28/12
+
+Chiffres et contenu du bilan : dans la Sheet et la conversation, pas ici (dépôt public).
+- 3 séances sur 5, semaine des fêtes : pas une absence à relever. Récupération bonne.
+- Point du bloc 1 (S7 → S10) : ça monte. Le bloc 2 part le 28/12 tel qu'écrit plus haut.
+- Montent au prochain passage (règle) : mollets debout, haussements, tirage vertical, et le hip thrust
+  resté de la S9.
+- Pas des baisses : tractions et couché (un jour sans, pendant les fêtes) ; extension triceps au-dessus
+  de la tête faite sur une autre poulie (sa note) : sur sa poulie habituelle, il reprend sa charge de la S9.
+- Curl pupitre qui ne monte plus depuis la S5 : le curl incliné du bloc 2 est là pour ça, on juge au
+  point S15-S16.
+- Diète : **3 440 en S11**. La semaine des fêtes ne compte pas pour la règle. **+150 dès la S12** si la
+  règle des deux semaines le demande au bilan S11 (proposé à Alexandre).
+- Tour de taille à remesurer en S11, mêmes conditions.
+- Postérieur pas fait depuis la S7 (S8 validé par Alexandre, S9, S10 fêtes) : on lui demande si
+  5 séances tiennent dans sa semaine. Alexandre tranche selon sa réponse.
+- 🟢 **28/12 : l'appli est sur `main`** (22 semaines, bloc 2, deux clubs, palier de la S9). Il ne voyait que
+  10 semaines avant.
 
 ### Les deux applis rouvrent sur la dernière semaine consultée (05/10)
 
